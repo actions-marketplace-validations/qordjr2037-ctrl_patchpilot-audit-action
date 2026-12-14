@@ -1,0 +1,10 @@
+title: patchpilot-audit-action
+description: Readable npm audit table in the GitHub Actions job summary, plus fix notes for common npm advisories.
+url: https://qordjr2037-ctrl.github.io
+baseurl: /patchpilot-audit-action
+plugins:
+  - jekyll-sitemap
+exclude:
+  - test
+  - summary.js
+  - action.yml
