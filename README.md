@@ -31,6 +31,10 @@ Output `total` holds the number of vulnerable packages.
 
 This action only reports. When a fix needs a major upgrade and your code breaks, [PatchPilot](https://4eok.185.8.106.224.sslip.io/h/O108?utm_source=github&utm_medium=action&utm_campaign=audit-summary) (paid, made with AI) opens a pull request that upgrades the package, changes the code that broke, and waits for your CI to pass.
 
+## Fix notes for common advisories
+
+[FIXES.md](FIXES.md) lists fix notes for 100 npm advisories (fixed version, install commands, breaking-change risk).
+
 ## License
 
 MIT
