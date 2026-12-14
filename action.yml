@@ -1,0 +1,28 @@
+name: 'npm audit summary (PatchPilot)'
+description: 'Runs npm audit and writes a readable table of vulnerable npm packages, severity and the version that fixes each, to the job summary.'
+author: 'PatchPilot'
+branding:
+  icon: 'shield'
+  color: 'green'
+inputs:
+  working-directory:
+    description: 'Folder that holds package.json and package-lock.json'
+    required: false
+    default: '.'
+  fail-on:
+    description: 'Fail the job when a vulnerability at this level or higher exists: none, low, moderate, high, critical'
+    required: false
+    default: 'none'
+outputs:
+  total:
+    description: 'Number of vulnerable packages'
+    value: ${{ steps.summary.outputs.total }}
+runs:
+  using: 'composite'
+  steps:
+    - id: summary
+      shell: bash
+      working-directory: ${{ inputs.working-directory }}
+      run: |
+        npm audit --json > "$RUNNER_TEMP/audit.json" || true
+        node "${{ github.action_path }}/summary.js" "$RUNNER_TEMP/audit.json" "${{ inputs.fail-on }}"

@@ -1,0 +1,36 @@
+# npm audit summary (GitHub Action)
+
+Runs `npm audit` in your workflow and writes a readable table to the job summary: each vulnerable npm package, its severity, the installed range, the version that fixes it, and whether that fix is a major-version upgrade that may break your code.
+
+## Usage
+
+```yaml
+name: audit
+on: [push, pull_request]
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: qordjr2037-ctrl/patchpilot-audit-action@v1
+        with:
+          working-directory: .   # folder with package.json + package-lock.json
+          fail-on: high          # none | low | moderate | high | critical
+```
+
+Output `total` holds the number of vulnerable packages.
+
+## Example summary
+
+| Package | Severity | Installed range | Fix | Advisory |
+|---|---|---|---|---|
+| minimist | critical | <=0.2.3 | major upgrade: minimist@1.2.8 | Prototype Pollution in minimist |
+| lodash | high | <=4.17.23 | upgrade: lodash@4.18.1 | Command Injection in lodash |
+
+## Major upgrades that break the build
+
+This action only reports. When a fix needs a major upgrade and your code breaks, [PatchPilot](https://4eok.185.8.106.224.sslip.io/h/O108?utm_source=github&utm_medium=action&utm_campaign=audit-summary) (paid, made with AI) opens a pull request that upgrades the package, changes the code that broke, and waits for your CI to pass.
+
+## License
+
+MIT
