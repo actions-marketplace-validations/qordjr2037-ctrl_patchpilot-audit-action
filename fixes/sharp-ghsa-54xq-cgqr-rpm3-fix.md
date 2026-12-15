@@ -1,0 +1,47 @@
+---
+title: "sharp GHSA-54xq-cgqr-rpm3 fix: upgrade to 0.32.6"
+description: "sharp vulnerability in libwebp dependency CVE-2023-4863. Affected versions, the fixed version, the npm commands to upgrade, and whether the fix is a…"
+permalink: /fixes/sharp-ghsa-54xq-cgqr-rpm3-fix/
+---
+{% raw %}
+# sharp GHSA-54xq-cgqr-rpm3 fix: upgrade to 0.32.6
+
+sharp vulnerability in libwebp dependency CVE-2023-4863. Affected versions, the fixed version, the npm commands to upgrade, and whether the fix is a…
+
+## What GHSA-54xq-cgqr-rpm3 is
+
+sharp vulnerability in libwebp dependency CVE-2023-4863.
+
+sharp uses libwebp to decode WebP images and versions prior to the latest 0.32.6 are vulnerable to the high severity https://github.com/advisories/GHSA-j7hp-h8jx-5ppr.
+
+Almost anyone processing untrusted input with versions of sharp prior to 0.32.6.
+
+Source: GitHub Advisory Database GHSA-54xq-cgqr-rpm3, licensed CC-BY 4.0.
+
+## Affected versions and the fixed version
+
+Versions before 0.32.6 are affected; 0.32.6 fixes it.
+
+## How to fix it with npm
+
+- If sharp is a direct dependency: npm install sharp@0.32.6
+- See every copy in your tree: npm ls sharp
+- If it comes in through another package, update that parent package first. If the parent has no fixed release yet, add an overrides entry to package.json, for example "overrides": { "sharp": "0.32.6" }, then run npm install.
+- Run npm audit again; GHSA-54xq-cgqr-rpm3 should no longer be listed.
+
+## Will the upgrade break my code?
+
+Each fixed version above stays on the same major line as the affected versions, so by semver the upgrade should not change public APIs. Still run your test suite before merging.
+
+## References
+
+- <https://github.com/lovell/sharp/security/advisories/GHSA-54xq-cgqr-rpm3>
+- <https://github.com/lovell/sharp/commit/dbce6fab795ca4250bda9b1ef502c1fdb7d4a30c>
+- <https://github.com/lovell/sharp>
+
+---
+
+**Get the breaking upgrade done as a pull request:** [PatchPilot](https://4eok.185.8.106.224.sslip.io/h/O108?utm_source=github&utm_medium=pages&utm_content=sharp-ghsa-54xq-cgqr-rpm3-fix) opens the upgrade as a pull request and reruns your tests. Longer version of this note: [sharp GHSA-54xq-cgqr-rpm3 fix: upgrade to 0.32.6](https://4eok.185.8.106.224.sslip.io/g/o108-sharp-ghsa-54xq-cgqr-rpm3-fix?utm_source=github&utm_medium=pages).
+
+Run it in CI for free: [patchpilot-audit-action](https://github.com/qordjr2037-ctrl/patchpilot-audit-action) prints a table of every `npm audit` finding in your job summary.
+{% endraw %}

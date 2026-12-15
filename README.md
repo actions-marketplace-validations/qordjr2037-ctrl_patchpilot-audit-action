@@ -33,7 +33,7 @@ This action only reports. When a fix needs a major upgrade and your code breaks,
 
 ## Fix notes for common advisories
 
-[FIXES.md](FIXES.md) lists fix notes for 400 npm advisories (fixed version, install commands, breaking-change risk). The same notes are browsable as web pages at <https://qordjr2037-ctrl.github.io/patchpilot-audit-action/fixes/>.
+[FIXES.md](FIXES.md) lists fix notes for 1000 npm advisories (fixed version, install commands, breaking-change risk). The same notes are browsable as web pages at <https://qordjr2037-ctrl.github.io/patchpilot-audit-action/fixes/>.
 
 ## License
 
