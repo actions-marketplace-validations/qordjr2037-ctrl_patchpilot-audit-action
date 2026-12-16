@@ -45,4 +45,20 @@ For the 9.x line the fix is in a new major version (10.4.1), so APIs may have ch
 **Get the breaking upgrade done as a pull request:** [PatchPilot](https://4eok.185.8.106.224.sslip.io/h/O108?utm_source=github&utm_medium=pages&utm_content=highlight-js-ghsa-7wwv-vh3v-89cq-fix) opens the upgrade as a pull request and reruns your tests. Longer version of this note: [highlight.js GHSA-7wwv-vh3v-89cq fix: upgrade to 10.4.1](https://4eok.185.8.106.224.sslip.io/g/o108-highlight-js-ghsa-7wwv-vh3v-89cq-fix?utm_source=github&utm_medium=pages).
 
 Run it in CI for free: [patchpilot-audit-action](https://github.com/qordjr2037-ctrl/patchpilot-audit-action) prints a table of every `npm audit` finding in your job summary.
+## Related npm advisory fixes
+
+- [hosted-git-info CVE-2021-23362 fix: upgrade to 3.0.8](/patchpilot-audit-action/fixes/hosted-git-info-cve-2021-23362-fix/)
+- [helmet-csp GHSA-c3m8-x3cg-qm2c fix: upgrade to 2.9.1](/patchpilot-audit-action/fixes/helmet-csp-ghsa-c3m8-x3cg-qm2c-fix/)
+- [http-proxy CVE-2017-16014 fix: upgrade to 0.7.0](/patchpilot-audit-action/fixes/http-proxy-cve-2017-16014-fix/)
+- [hawk CVE-2022-29167 fix: upgrade to 9.0.1](/patchpilot-audit-action/fixes/hawk-cve-2022-29167-fix/)
+- [http-proxy GHSA-6x33-pw7p-hmpq fix: upgrade to 1.18.1](/patchpilot-audit-action/fixes/http-proxy-ghsa-6x33-pw7p-hmpq-fix/)
+- [hawk CVE-2016-2515 fix: upgrade to 4.1.1](/patchpilot-audit-action/fixes/hawk-cve-2016-2515-fix/)
+- [http-proxy-middleware CVE-2024-21536 fix: upgrade to 3.0.3](/patchpilot-audit-action/fixes/http-proxy-middleware-cve-2024-21536-fix/)
+- [@hapi/hoek CVE-2020-36604 fix: upgrade to 9.0.3](/patchpilot-audit-action/fixes/hapi-hoek-cve-2020-36604-fix/)
+- [http-proxy-middleware CVE-2026-140102 fix: upgrade to 4.2.2](/patchpilot-audit-action/fixes/http-proxy-middleware-cve-2026-140102-fix/)
+- [@hapi/hapi GHSA-23vw-mhv5-grv5 fix: upgrade to 19.1.1](/patchpilot-audit-action/fixes/hapi-hapi-ghsa-23vw-mhv5-grv5-fix/)
+- [http-proxy-middleware CVE-2026-55602 fix: upgrade to 4.1.0](/patchpilot-audit-action/fixes/http-proxy-middleware-cve-2026-55602-fix/)
+- [hapi CVE-2015-9243 fix: upgrade to 11.1.4](/patchpilot-audit-action/fixes/hapi-cve-2015-9243-fix/)
+
+All npm advisory fix notes: [fix index](/patchpilot-audit-action/fixes/)
 {% endraw %}

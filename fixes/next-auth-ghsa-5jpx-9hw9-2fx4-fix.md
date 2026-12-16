@@ -43,4 +43,20 @@ Each fixed version above stays on the same major line as the affected versions, 
 **Get the breaking upgrade done as a pull request:** [PatchPilot](https://4eok.185.8.106.224.sslip.io/h/O108?utm_source=github&utm_medium=pages&utm_content=next-auth-ghsa-5jpx-9hw9-2fx4-fix) opens the upgrade as a pull request and reruns your tests. Longer version of this note: [next-auth GHSA-5jpx-9hw9-2fx4 fix: upgrade to 5.0.0-beta.30](https://4eok.185.8.106.224.sslip.io/g/o108-next-auth-ghsa-5jpx-9hw9-2fx4-fix?utm_source=github&utm_medium=pages).
 
 Run it in CI for free: [patchpilot-audit-action](https://github.com/qordjr2037-ctrl/patchpilot-audit-action) prints a table of every `npm audit` finding in your job summary.
+## Related npm advisory fixes
+
+- [next-auth CVE-2026-73421 fix: upgrade to 5.0.0-beta.32](/patchpilot-audit-action/fixes/next-auth-cve-2026-73421-fix/)
+- [next-auth CVE-2023-27490 fix: upgrade to 4.20.1](/patchpilot-audit-action/fixes/next-auth-cve-2023-27490-fix/)
+- [next-auth CVE-2022-31093 fix: upgrade to 4.5.0](/patchpilot-audit-action/fixes/next-auth-cve-2022-31093-fix/)
+- [next-auth CVE-2022-24858 fix: upgrade to 4.3.2](/patchpilot-audit-action/fixes/next-auth-cve-2022-24858-fix/)
+- [next CVE-2020-5284 fix: upgrade to 9.3.2](/patchpilot-audit-action/fixes/next-cve-2020-5284-fix/)
+- [next CVE-2021-39178 fix: upgrade to 11.1.1](/patchpilot-audit-action/fixes/next-cve-2021-39178-fix/)
+- [next CVE-2021-43803 fix: upgrade to 12.0.5](/patchpilot-audit-action/fixes/next-cve-2021-43803-fix/)
+- [next CVE-2022-23646 fix: upgrade to 12.1.0](/patchpilot-audit-action/fixes/next-cve-2022-23646-fix/)
+- [next CVE-2023-46298 fix: upgrade to 13.4.20-canary.13](/patchpilot-audit-action/fixes/next-cve-2023-46298-fix/)
+- [netmask CVE-2021-28918 fix: upgrade to 1.1.0](/patchpilot-audit-action/fixes/netmask-cve-2021-28918-fix/)
+- [next CVE-2024-34350 fix: upgrade to 13.5.1](/patchpilot-audit-action/fixes/next-cve-2024-34350-fix/)
+- [@nestjs/core CVE-2026-35515 fix: upgrade to 11.1.18](/patchpilot-audit-action/fixes/nestjs-core-cve-2026-35515-fix/)
+
+All npm advisory fix notes: [fix index](/patchpilot-audit-action/fixes/)
 {% endraw %}

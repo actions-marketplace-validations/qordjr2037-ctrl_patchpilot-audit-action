@@ -43,4 +43,20 @@ Each fixed version above stays on the same major line as the affected versions, 
 **Get the breaking upgrade done as a pull request:** [PatchPilot](https://4eok.185.8.106.224.sslip.io/h/O108?utm_source=github&utm_medium=pages&utm_content=fast-xml-parser-ghsa-gpv5-7x3g-ghjv-fix) opens the upgrade as a pull request and reruns your tests. Longer version of this note: [fast-xml-parser GHSA-gpv5-7x3g-ghjv fix: upgrade to 4.2.5](https://4eok.185.8.106.224.sslip.io/g/o108-fast-xml-parser-ghsa-gpv5-7x3g-ghjv-fix?utm_source=github&utm_medium=pages).
 
 Run it in CI for free: [patchpilot-audit-action](https://github.com/qordjr2037-ctrl/patchpilot-audit-action) prints a table of every `npm audit` finding in your job summary.
+## Related npm advisory fixes
+
+- [fast-xml-parser CVE-2026-73569 fix: upgrade to 5.10.1](/patchpilot-audit-action/fixes/fast-xml-parser-cve-2026-73569-fix/)
+- [fast-xml-parser CVE-2026-41650 fix: upgrade to 5.7.0](/patchpilot-audit-action/fixes/fast-xml-parser-cve-2026-41650-fix/)
+- [fast-xml-parser CVE-2026-33036 fix: upgrade to 5.5.6](/patchpilot-audit-action/fixes/fast-xml-parser-cve-2026-33036-fix/)
+- [fast-xml-parser CVE-2026-27942 fix: upgrade to 5.3.8](/patchpilot-audit-action/fixes/fast-xml-parser-cve-2026-27942-fix/)
+- [fast-xml-parser CVE-2026-25128 fix: upgrade to 5.3.4](/patchpilot-audit-action/fixes/fast-xml-parser-cve-2026-25128-fix/)
+- [fast-xml-parser CVE-2026-141469 fix: upgrade to 5.12.1](/patchpilot-audit-action/fixes/fast-xml-parser-cve-2026-141469-fix/)
+- [fastify CVE-2022-39288 fix: upgrade to 4.8.1](/patchpilot-audit-action/fixes/fastify-cve-2022-39288-fix/)
+- [fastify CVE-2022-41919 fix: upgrade to 4.10.2](/patchpilot-audit-action/fixes/fastify-cve-2022-41919-fix/)
+- [fastify CVE-2025-32442 fix: upgrade to 5.8.5](/patchpilot-audit-action/fixes/fastify-cve-2025-32442-fix/)
+- [fastify CVE-2026-107832 fix: upgrade to 5.12.6](/patchpilot-audit-action/fixes/fastify-cve-2026-107832-fix/)
+- [fastify CVE-2026-16732 fix: upgrade to 5.12.1](/patchpilot-audit-action/fixes/fastify-cve-2026-16732-fix/)
+- [fastify CVE-2026-3419 fix: upgrade to 5.8.1](/patchpilot-audit-action/fixes/fastify-cve-2026-3419-fix/)
+
+All npm advisory fix notes: [fix index](/patchpilot-audit-action/fixes/)
 {% endraw %}

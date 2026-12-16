@@ -42,4 +42,20 @@ Each fixed version above stays on the same major line as the affected versions, 
 **Get the breaking upgrade done as a pull request:** [PatchPilot](https://4eok.185.8.106.224.sslip.io/h/O108?utm_source=github&utm_medium=pages&utm_content=lodash-merge-ghsa-h726-x36v-rx45-fix) opens the upgrade as a pull request and reruns your tests. Longer version of this note: [lodash.merge GHSA-h726-x36v-rx45 fix: upgrade to 4.6.2](https://4eok.185.8.106.224.sslip.io/g/o108-lodash-merge-ghsa-h726-x36v-rx45-fix?utm_source=github&utm_medium=pages).
 
 Run it in CI for free: [patchpilot-audit-action](https://github.com/qordjr2037-ctrl/patchpilot-audit-action) prints a table of every `npm audit` finding in your job summary.
+## Related npm advisory fixes
+
+- [lodash.merge GHSA-2m96-9w4j-wgv7 fix: upgrade to 4.6.1](/patchpilot-audit-action/fixes/lodash-merge-ghsa-2m96-9w4j-wgv7-fix/)
+- [loopback GHSA-724c-6vrf-99rq fix: upgrade to 3.26.0](/patchpilot-audit-action/fixes/loopback-ghsa-724c-6vrf-99rq-fix/)
+- [loopback GHSA-8wgc-jjvv-cv6v fix: upgrade to 3.22.0](/patchpilot-audit-action/fixes/loopback-ghsa-8wgc-jjvv-cv6v-fix/)
+- [lodash CVE-2026-2950 fix: upgrade to 4.18.1](/patchpilot-audit-action/fixes/lodash-cve-2026-2950-fix/)
+- [markdown-it CVE-2015-10005 fix: upgrade to 3.0.0](/patchpilot-audit-action/fixes/markdown-it-cve-2015-10005-fix/)
+- [lodash CVE-2021-23337 fix: upgrade to 4.17.21](/patchpilot-audit-action/fixes/lodash-cve-2021-23337-fix/)
+- [markdown-it CVE-2022-21670 fix: upgrade to 12.3.2](/patchpilot-audit-action/fixes/markdown-it-cve-2022-21670-fix/)
+- [lodash CVE-2020-28500 fix: upgrade to 4.17.21](/patchpilot-audit-action/fixes/lodash-cve-2020-28500-fix/)
+- [markdown-it CVE-2026-111758 fix: upgrade to 15.0.3](/patchpilot-audit-action/fixes/markdown-it-cve-2026-111758-fix/)
+- [lodash CVE-2019-10744 fix: upgrade to 4.17.12](/patchpilot-audit-action/fixes/lodash-cve-2019-10744-fix/)
+- [markdown-it CVE-2026-2327 fix: upgrade to 14.1.1](/patchpilot-audit-action/fixes/markdown-it-cve-2026-2327-fix/)
+- [lodash CVE-2018-3721 fix: upgrade to 4.17.5](/patchpilot-audit-action/fixes/lodash-cve-2018-3721-fix/)
+
+All npm advisory fix notes: [fix index](/patchpilot-audit-action/fixes/)
 {% endraw %}

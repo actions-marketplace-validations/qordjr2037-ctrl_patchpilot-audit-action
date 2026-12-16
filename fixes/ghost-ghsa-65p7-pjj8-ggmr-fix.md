@@ -44,4 +44,20 @@ Each fixed version above stays on the same major line as the affected versions, 
 **Get the breaking upgrade done as a pull request:** [PatchPilot](https://4eok.185.8.106.224.sslip.io/h/O108?utm_source=github&utm_medium=pages&utm_content=ghost-ghsa-65p7-pjj8-ggmr-fix) opens the upgrade as a pull request and reruns your tests. Longer version of this note: [ghost GHSA-65p7-pjj8-ggmr fix: upgrade to 4.15.1](https://4eok.185.8.106.224.sslip.io/g/o108-ghost-ghsa-65p7-pjj8-ggmr-fix?utm_source=github&utm_medium=pages).
 
 Run it in CI for free: [patchpilot-audit-action](https://github.com/qordjr2037-ctrl/patchpilot-audit-action) prints a table of every `npm audit` finding in your job summary.
+## Related npm advisory fixes
+
+- [ghost CVE-2026-70594 fix: upgrade to 6.54.1](/patchpilot-audit-action/fixes/ghost-cve-2026-70594-fix/)
+- [ghost GHSA-7v28-g2pq-ggg8 fix: upgrade to 5.2.3](/patchpilot-audit-action/fixes/ghost-ghsa-7v28-g2pq-ggg8-fix/)
+- [ghost CVE-2026-70593 fix: upgrade to 6.54.1](/patchpilot-audit-action/fixes/ghost-cve-2026-70593-fix/)
+- [ghost CVE-2026-70592 fix: upgrade to 6.54.1](/patchpilot-audit-action/fixes/ghost-cve-2026-70592-fix/)
+- [ghost CVE-2026-70591 fix: upgrade to 6.54.1](/patchpilot-audit-action/fixes/ghost-cve-2026-70591-fix/)
+- [ghost CVE-2026-70589 fix: upgrade to 6.54.1](/patchpilot-audit-action/fixes/ghost-cve-2026-70589-fix/)
+- [glob CVE-2025-64756 fix: upgrade to 11.1.0](/patchpilot-audit-action/fixes/glob-cve-2025-64756-fix/)
+- [glob CVE-2026-118773 fix: upgrade to 14.0.2](/patchpilot-audit-action/fixes/glob-cve-2026-118773-fix/)
+- [glob CVE-2026-144291 fix: upgrade to 14.0.6](/patchpilot-audit-action/fixes/glob-cve-2026-144291-fix/)
+- [googleapis GHSA-7543-mr7h-6v86 fix: upgrade to 39.1.0](/patchpilot-audit-action/fixes/googleapis-ghsa-7543-mr7h-6v86-fix/)
+- [graphql CVE-2023-26144 fix: upgrade to 16.8.1](/patchpilot-audit-action/fixes/graphql-cve-2023-26144-fix/)
+- [ghost CVE-2026-70588 fix: upgrade to 6.54.1](/patchpilot-audit-action/fixes/ghost-cve-2026-70588-fix/)
+
+All npm advisory fix notes: [fix index](/patchpilot-audit-action/fixes/)
 {% endraw %}

@@ -46,4 +46,20 @@ Each fixed version above stays on the same major line as the affected versions, 
 **Get the breaking upgrade done as a pull request:** [PatchPilot](https://4eok.185.8.106.224.sslip.io/h/O108?utm_source=github&utm_medium=pages&utm_content=loopback-ghsa-8wgc-jjvv-cv6v-fix) opens the upgrade as a pull request and reruns your tests. Longer version of this note: [loopback GHSA-8wgc-jjvv-cv6v fix: upgrade to 3.22.0](https://4eok.185.8.106.224.sslip.io/g/o108-loopback-ghsa-8wgc-jjvv-cv6v-fix?utm_source=github&utm_medium=pages).
 
 Run it in CI for free: [patchpilot-audit-action](https://github.com/qordjr2037-ctrl/patchpilot-audit-action) prints a table of every `npm audit` finding in your job summary.
+## Related npm advisory fixes
+
+- [loopback GHSA-724c-6vrf-99rq fix: upgrade to 3.26.0](/patchpilot-audit-action/fixes/loopback-ghsa-724c-6vrf-99rq-fix/)
+- [markdown-it CVE-2015-10005 fix: upgrade to 3.0.0](/patchpilot-audit-action/fixes/markdown-it-cve-2015-10005-fix/)
+- [markdown-it CVE-2022-21670 fix: upgrade to 12.3.2](/patchpilot-audit-action/fixes/markdown-it-cve-2022-21670-fix/)
+- [lodash.merge GHSA-h726-x36v-rx45 fix: upgrade to 4.6.2](/patchpilot-audit-action/fixes/lodash-merge-ghsa-h726-x36v-rx45-fix/)
+- [markdown-it CVE-2026-111758 fix: upgrade to 15.0.3](/patchpilot-audit-action/fixes/markdown-it-cve-2026-111758-fix/)
+- [lodash.merge GHSA-2m96-9w4j-wgv7 fix: upgrade to 4.6.1](/patchpilot-audit-action/fixes/lodash-merge-ghsa-2m96-9w4j-wgv7-fix/)
+- [markdown-it CVE-2026-2327 fix: upgrade to 14.1.1](/patchpilot-audit-action/fixes/markdown-it-cve-2026-2327-fix/)
+- [lodash CVE-2026-2950 fix: upgrade to 4.18.1](/patchpilot-audit-action/fixes/lodash-cve-2026-2950-fix/)
+- [markdown-it CVE-2026-48988 fix: upgrade to 14.2.0](/patchpilot-audit-action/fixes/markdown-it-cve-2026-48988-fix/)
+- [lodash CVE-2021-23337 fix: upgrade to 4.17.21](/patchpilot-audit-action/fixes/lodash-cve-2021-23337-fix/)
+- [markdown-it GHSA-253c-mchw-3w2r fix: upgrade to 15.0.1](/patchpilot-audit-action/fixes/markdown-it-ghsa-253c-mchw-3w2r-fix/)
+- [lodash CVE-2020-28500 fix: upgrade to 4.17.21](/patchpilot-audit-action/fixes/lodash-cve-2020-28500-fix/)
+
+All npm advisory fix notes: [fix index](/patchpilot-audit-action/fixes/)
 {% endraw %}
