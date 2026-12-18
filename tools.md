@@ -147,6 +147,14 @@ Pick a stack and level. The pack has 20 stack-specific technical questions with 
 
 [Order page for the interview pack](https://4eok.185.8.106.224.sslip.io/h/C116?utm_source=github-io&utm_medium=tools&utm_campaign=digital)
 
+## npm audit summary (free) and upgrade report
+
+Paste `npm audit --json` into the [free audit summary](/patchpilot-audit-action/audit-report/): it sorts every vulnerable package into safe fixes, breaking major upgrades and advisories with no fix, and prints the install commands. It runs in the browser. For the breaking ones, the paid upgrade report gives the changelog entries that matter, the APIs to search for in your code and the apply order, for $19 once.
+
+[Order page for the upgrade report](https://4eok.185.8.106.224.sslip.io/h/C105?utm_source=github-io&utm_medium=tools&utm_campaign=digital)
+
+Want us to open the upgrade PR for you instead? $29 — [order page](https://4eok.185.8.106.224.sslip.io/h/G115?utm_source=github-io&utm_medium=tools&utm_campaign=gig)
+
 ## Related
 
 - [Fix notes for 1000 npm advisories](../FIXES.md)
@@ -155,4 +163,6 @@ Pick a stack and level. The pack has 20 stack-specific technical questions with 
 - [Free B2B browser tools](https://qordjr2037-ctrl.github.io/b2b-free-tools/) — an email header analyzer and two small calculators that run in the browser, from the same account.
 - [Web launch toolkit](https://qordjr2037-ctrl.github.io/web-launch-toolkit/) — domain name generator, title/meta checker and freelance cost calculator, from the same account.
 - [Sum Slide](https://qordjr2037-ctrl.github.io/sum-slide-puzzle/) — a small browser number puzzle, from the same account.
+- [Open-source bounty reality check](https://qordjr2037-ctrl.github.io/oss-bounty-reality/) — measured table of what OSS bounties actually pay, from the same account.
+- [Sponsor these free tools](https://qordjr2037-ctrl.github.io/sponsor-4eok-labs/) — optional, from 1 dollar.
 - Sponsored: this slot is open → <a href="https://4eok.185.8.106.224.sslip.io/b113-sponsors.html" rel="sponsored nofollow">https://4eok.185.8.106.224.sslip.io/b113-sponsors.html</a>

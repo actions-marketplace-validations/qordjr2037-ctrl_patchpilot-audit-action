@@ -45,6 +45,8 @@ Each fixed version above stays on the same major line as the affected versions, 
 **Get the breaking upgrade done as a pull request:** [PatchPilot](https://4eok.185.8.106.224.sslip.io/h/O108?utm_source=github&utm_medium=pages&utm_content=apollo-server-ghsa-2p3c-p3qw-69r4-fix) opens the upgrade as a pull request and reruns your tests. Longer version of this note: [apollo-server GHSA-2p3c-p3qw-69r4 fix: upgrade to 2.25.4](https://4eok.185.8.106.224.sslip.io/g/o108-apollo-server-ghsa-2p3c-p3qw-69r4-fix?utm_source=github&utm_medium=pages).
 
 Run it in CI for free: [patchpilot-audit-action](https://github.com/qordjr2037-ctrl/patchpilot-audit-action) prints a table of every `npm audit` finding in your job summary.
+
+Which of your advisories are safe to fix and which need a breaking upgrade: paste `npm audit --json` into the [free audit summary](/patchpilot-audit-action/audit-report/).
 ## Related npm advisory fixes
 
 - [@apollo/server GHSA-68jh-rf6x-836f fix: upgrade to 4.7.4](/patchpilot-audit-action/fixes/apollo-server-ghsa-68jh-rf6x-836f-fix/)

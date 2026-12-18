@@ -45,6 +45,8 @@ Each fixed version above stays on the same major line as the affected versions, 
 **Get the breaking upgrade done as a pull request:** [PatchPilot](https://4eok.185.8.106.224.sslip.io/h/O108?utm_source=github&utm_medium=pages&utm_content=apollo-server-ghsa-j5g3-5c8r-7qfx-fix) opens the upgrade as a pull request and reruns your tests. Longer version of this note: [@apollo/server GHSA-j5g3-5c8r-7qfx fix: upgrade to 4.9.3](https://4eok.185.8.106.224.sslip.io/g/o108-apollo-server-ghsa-j5g3-5c8r-7qfx-fix?utm_source=github&utm_medium=pages).
 
 Run it in CI for free: [patchpilot-audit-action](https://github.com/qordjr2037-ctrl/patchpilot-audit-action) prints a table of every `npm audit` finding in your job summary.
+
+Which of your advisories are safe to fix and which need a breaking upgrade: paste `npm audit --json` into the [free audit summary](/patchpilot-audit-action/audit-report/).
 ## Related npm advisory fixes
 
 - [@apollo/server GHSA-9q82-xgwf-vj6h fix: upgrade to 5.5.0](/patchpilot-audit-action/fixes/apollo-server-ghsa-9q82-xgwf-vj6h-fix/)

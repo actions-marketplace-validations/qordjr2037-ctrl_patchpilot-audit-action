@@ -44,6 +44,8 @@ Each fixed version above stays on the same major line as the affected versions, 
 **Get the breaking upgrade done as a pull request:** [PatchPilot](https://4eok.185.8.106.224.sslip.io/h/O108?utm_source=github&utm_medium=pages&utm_content=ghost-ghsa-7v28-g2pq-ggg8-fix) opens the upgrade as a pull request and reruns your tests. Longer version of this note: [ghost GHSA-7v28-g2pq-ggg8 fix: upgrade to 5.2.3](https://4eok.185.8.106.224.sslip.io/g/o108-ghost-ghsa-7v28-g2pq-ggg8-fix?utm_source=github&utm_medium=pages).
 
 Run it in CI for free: [patchpilot-audit-action](https://github.com/qordjr2037-ctrl/patchpilot-audit-action) prints a table of every `npm audit` finding in your job summary.
+
+Which of your advisories are safe to fix and which need a breaking upgrade: paste `npm audit --json` into the [free audit summary](/patchpilot-audit-action/audit-report/).
 ## Related npm advisory fixes
 
 - [ghost GHSA-65p7-pjj8-ggmr fix: upgrade to 4.15.1](/patchpilot-audit-action/fixes/ghost-ghsa-65p7-pjj8-ggmr-fix/)

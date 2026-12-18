@@ -43,6 +43,8 @@ Each fixed version above stays on the same major line as the affected versions, 
 **Get the breaking upgrade done as a pull request:** [PatchPilot](https://4eok.185.8.106.224.sslip.io/h/O108?utm_source=github&utm_medium=pages&utm_content=hapi-hapi-ghsa-23vw-mhv5-grv5-fix) opens the upgrade as a pull request and reruns your tests. Longer version of this note: [@hapi/hapi GHSA-23vw-mhv5-grv5 fix: upgrade to 19.1.1](https://4eok.185.8.106.224.sslip.io/g/o108-hapi-hapi-ghsa-23vw-mhv5-grv5-fix?utm_source=github&utm_medium=pages).
 
 Run it in CI for free: [patchpilot-audit-action](https://github.com/qordjr2037-ctrl/patchpilot-audit-action) prints a table of every `npm audit` finding in your job summary.
+
+Which of your advisories are safe to fix and which need a breaking upgrade: paste `npm audit --json` into the [free audit summary](/patchpilot-audit-action/audit-report/).
 ## Related npm advisory fixes
 
 - [@hapi/hoek CVE-2020-36604 fix: upgrade to 9.0.3](/patchpilot-audit-action/fixes/hapi-hoek-cve-2020-36604-fix/)
