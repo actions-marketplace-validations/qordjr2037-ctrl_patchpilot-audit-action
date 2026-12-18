@@ -2,6 +2,8 @@
 
 Runs `npm audit` in your workflow and writes a readable table to the job summary: each vulnerable npm package, its severity, the installed range, the version that fixes it, and whether that fix is a major-version upgrade that may break your code.
 
+No workflow yet? Paste your `npm audit --json` output into the [free audit summary page](https://qordjr2037-ctrl.github.io/patchpilot-audit-action/audit-report/) and get the same table in your browser. Per-advisory fix commands are in the [npm vulnerability fix notes](https://qordjr2037-ctrl.github.io/patchpilot-audit-action/fixes/).
+
 ## Usage
 
 ```yaml

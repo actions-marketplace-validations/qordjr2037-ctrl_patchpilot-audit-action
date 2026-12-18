@@ -7,6 +7,8 @@ permalink: /fixes/
 
 One page per advisory (1000 so far): affected versions, the fixed version, the exact npm commands, and whether the upgrade is a major version. Data from the OSV and GitHub Advisory databases (CC-BY 4.0).
 
+Have several advisories at once? Paste your `npm audit --json` output into the [free audit summary page](/patchpilot-audit-action/audit-report/) to see every package, its fixed version, and which fixes are major upgrades.
+
 - [@angular/compiler CVE-2026-69151 fix: upgrade to 22.0.1](angular-compiler-cve-2026-69151-fix/)
 - [@angular/core CVE-2021-4231 fix: upgrade to 11.1.0-next.3](angular-core-cve-2021-4231-fix/)
 - [@angular/core CVE-2026-32635 fix: upgrade to 22.0.0-next.3](angular-core-cve-2026-32635-fix/)
