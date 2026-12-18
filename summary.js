@@ -1,7 +1,7 @@
 // Reads npm audit --json output and writes a Markdown table to the GitHub job summary.
 const fs = require('fs')
 const [file, failOn = 'none'] = process.argv.slice(2)
-const LINK = 'https://4eok.185.8.106.224.sslip.io/h/O108?utm_source=github&utm_medium=action&utm_campaign=audit-summary'
+const LINK = 'https://4eok.185.8.106.224.sslip.io/h/O108?' + (process.env.PATCHPILOT_UTM || 'utm_source=github&utm_medium=action') + '&utm_campaign=audit-summary'
 const order = ['info', 'low', 'moderate', 'high', 'critical']
 let data = {}
 try { data = JSON.parse(fs.readFileSync(file, 'utf8')) } catch (e) { data = {} }

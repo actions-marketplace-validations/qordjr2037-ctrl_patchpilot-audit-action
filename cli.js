@@ -19,5 +19,5 @@ if (!file) {
   file = path.join(os.tmpdir(), 'patchpilot-audit-' + process.pid + '.json')
   fs.writeFileSync(file, r.stdout || '{}')
 }
-const s = spawnSync(process.execPath, [path.join(__dirname, 'summary.js'), file, failOn], { stdio: 'inherit' })
+const s = spawnSync(process.execPath, [path.join(__dirname, 'summary.js'), file, failOn], { stdio: 'inherit', env: Object.assign({}, process.env, { PATCHPILOT_UTM: 'utm_source=npm&utm_medium=cli' }) })
 process.exit(s.status === null ? 1 : s.status)

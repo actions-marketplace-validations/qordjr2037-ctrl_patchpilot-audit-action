@@ -1,6 +1,6 @@
 {
   "name": "patchpilot-audit",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "npm audit as a readable table: severity, installed range, the version that fixes each package, and which fixes need a breaking major upgrade",
   "bin": {
     "patchpilot-audit": "cli.js"
