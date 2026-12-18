@@ -316,3 +316,8 @@ https://qordjr2037-ctrl.github.io/patchpilot-audit-action/FIXES.html
 https://qordjr2037-ctrl.github.io/patchpilot-audit-action/
 https://qordjr2037-ctrl.github.io/patchpilot-audit-action/tools/
 https://qordjr2037-ctrl.github.io/patchpilot-audit-action/pro/
+https://qordjr2037-ctrl.github.io/patchpilot-audit-action/fixes/axios-cve-2026-44495-fix/
+https://qordjr2037-ctrl.github.io/patchpilot-audit-action/fixes/handlebars-cve-2026-33937-fix/
+https://qordjr2037-ctrl.github.io/patchpilot-audit-action/fixes/tar-cve-2026-59873-fix/
+https://qordjr2037-ctrl.github.io/patchpilot-audit-action/fixes/brace-expansion-cve-2026-13149-fix/
+https://qordjr2037-ctrl.github.io/patchpilot-audit-action/fixes/js-yaml-cve-2026-84375-fix/

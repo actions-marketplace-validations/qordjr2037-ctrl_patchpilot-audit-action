@@ -53,7 +53,7 @@ const teaser = (msg) => {
   if (steps[0]) l.push('1. ' + steps[0].t, '', '```', steps[0].c, '```', '')
   if (steps.length > 1) l.push((steps.length > 2 ? 'Steps 2-' + steps.length + ' need' : 'Step 2 needs') + ' a PatchPilot Pro key (exact install commands in a safe order and the package.json overrides block).', '')
   if (msg) l.push(msg, '')
-  l.push('Get a key (USD 12 once, never expires): ' + BUY, 'Then: PATCHPILOT_KEY=<key> npx patchpilot-audit --plan', 'About Pro: ' + PAGE)
+  l.push('Get a key (USD 12 once, never expires): ' + BUY, 'Then: PATCHPILOT_KEY=<key> npx github:qordjr2037-ctrl/patchpilot-audit-action --plan', 'About Pro: ' + PAGE)
   return l.concat(tail).join('\n') + '\n'
 }
 const validate = (k) => new Promise((res) => {

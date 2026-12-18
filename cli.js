@@ -28,5 +28,5 @@ if (plan) {
 const s = spawnSync(process.execPath, [path.join(__dirname, 'summary.js'), file, failOn], { stdio: 'inherit', env: Object.assign({}, process.env, { PATCHPILOT_UTM: 'utm_source=npm&utm_medium=cli' }) })
 let n = 0
 try { n = Object.keys(JSON.parse(fs.readFileSync(file, 'utf8')).vulnerabilities || {}).length } catch (e) {}
-if (n) process.stdout.write('\nNext: npx patchpilot-audit --plan prints the order to apply these fixes.\n')
+if (n) process.stdout.write('\nNext: npx github:qordjr2037-ctrl/patchpilot-audit-action --plan prints the order to apply these fixes.\n')
 process.exit(s.status === null ? 1 : s.status)
