@@ -22,14 +22,16 @@ jobs:
 
 Output `total` holds the number of vulnerable packages.
 
-## Command line (no install)
+## Command line
 
 Run it in any folder that has `package.json` and `package-lock.json`:
 
 ```sh
-npx github:qordjr2037-ctrl/patchpilot-audit-action
-npx github:qordjr2037-ctrl/patchpilot-audit-action --fail-on high
+npx patchpilot-audit
+npx patchpilot-audit --fail-on high
 ```
+
+The same CLI also runs straight from GitHub: `npx github:qordjr2037-ctrl/patchpilot-audit-action`.
 
 It runs `npm audit --json` and prints the same table to the terminal. `--file audit.json` reads a saved report instead.
 
@@ -42,7 +44,7 @@ It runs `npm audit --json` and prints the same table to the terminal. `--file au
 
 ## Major upgrades that break the build
 
-This action only reports. When a fix needs a major upgrade and your code breaks, [PatchPilot](https://4eok.185.8.106.224.sslip.io/h/O108?utm_source=github&utm_medium=action&utm_campaign=audit-summary) (paid, made with AI) opens a pull request that upgrades the package, changes the code that broke, and waits for your CI to pass.
+This action only reports. When a fix needs a major upgrade and your code breaks, [PatchPilot](https://4eok.185.8.106.224.sslip.io/h/O108?utm_source=npm&utm_medium=readme&utm_campaign=audit-summary) (paid, made with AI) opens a pull request that upgrades the package, changes the code that broke, and waits for your CI to pass.
 
 
 The same team runs twenty other small developer services (pull request security review, failing CI fixes, Terraform cost fixes, SSO/SCIM patches and more), each described on the [developer tools page](https://qordjr2037-ctrl.github.io/patchpilot-audit-action/tools/).

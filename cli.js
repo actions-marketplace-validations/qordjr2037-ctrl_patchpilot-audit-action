@@ -10,7 +10,7 @@ for (let i = 0; i < args.length; i++) {
   else if (args[i] === '--fail-on') failOn = args[++i]
   else if (args[i] === '--dir') dir = path.resolve(args[++i])
   else if (args[i] === '-h' || args[i] === '--help') {
-    process.stdout.write('Usage: npx github:qordjr2037-ctrl/patchpilot-audit-action [--dir .] [--fail-on none|low|moderate|high|critical] [--file audit.json]\n')
+    process.stdout.write('Usage: npx patchpilot-audit [--dir .] [--fail-on none|low|moderate|high|critical] [--file audit.json]\n')
     process.exit(0)
   }
 }
