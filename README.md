@@ -35,6 +35,14 @@ The same CLI also runs straight from GitHub: `npx github:qordjr2037-ctrl/patchpi
 
 It runs `npm audit --json` and prints the same table to the terminal. `--file audit.json` reads a saved report instead.
 
+## Upgrade plan (--plan)
+
+```sh
+npx patchpilot-audit --plan
+```
+
+Prints the order to apply the fixes: `npm audit fix` first, then each non-breaking `npm install pkg@version`, then each breaking major upgrade, then a `package.json` `overrides` block for transitive packages that have no direct fix. Without a key it shows the counts and the first step. The full plan needs a PatchPilot Pro key (USD 12 once, never expires): https://buy.polar.sh/polar_cl_iw7VGZvSvkqETX4aFsa8MlEGAN7Dl9BCcXjfF0PecLX . Pass it as `PATCHPILOT_KEY=<key>` or `--key <key>`. The key is checked against Polar's license API; nothing else leaves your machine. Details: <https://qordjr2037-ctrl.github.io/patchpilot-audit-action/pro/>
+
 ## Example summary
 
 | Package | Severity | Installed range | Fix | Advisory |

@@ -1,13 +1,14 @@
 {
   "name": "patchpilot-audit",
-  "version": "1.0.1",
-  "description": "npm audit as a readable table: severity, installed range, the version that fixes each package, and which fixes need a breaking major upgrade",
+  "version": "1.1.0",
+  "description": "npm audit as a readable table (severity, fixed version, which fixes need a breaking major upgrade) plus an ordered upgrade plan with --plan",
   "bin": {
     "patchpilot-audit": "cli.js"
   },
   "files": [
     "cli.js",
     "summary.js",
+    "plan.js",
     "README.md",
     "LICENSE"
   ],
@@ -18,7 +19,9 @@
     "cli",
     "dependencies",
     "semver",
-    "supply-chain-security"
+    "supply-chain-security",
+    "upgrade-plan",
+    "npm-overrides"
   ],
   "homepage": "https://qordjr2037-ctrl.github.io/patchpilot-audit-action/",
   "repository": {

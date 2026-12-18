@@ -315,3 +315,4 @@ https://qordjr2037-ctrl.github.io/patchpilot-audit-action/fixes/y18n-cve-2020-77
 https://qordjr2037-ctrl.github.io/patchpilot-audit-action/FIXES.html
 https://qordjr2037-ctrl.github.io/patchpilot-audit-action/
 https://qordjr2037-ctrl.github.io/patchpilot-audit-action/tools/
+https://qordjr2037-ctrl.github.io/patchpilot-audit-action/pro/
