@@ -135,9 +135,24 @@ Point at a public TypeScript or Python SDK or an API with an OpenAPI file. DocSm
 
 [Order page for DocSmith](https://4eok.185.8.106.224.sslip.io/h/O116?utm_source=github-io&utm_medium=tools&utm_campaign=dev-tools)
 
+## Site check — SEO and security headers
+
+Submit a public URL. The free check lists what public responses show: title and meta description length, robots meta and robots.txt blocks, canonical, sitemap, http to https redirect, and the HSTS, CSP, X-Content-Type-Options and Referrer-Policy headers, each with a severity. The paid fix gives ready-to-apply changes for your stack in apply order.
+
+[Order page for the site check](https://4eok.185.8.106.224.sslip.io/h/C119?utm_source=github-io&utm_medium=tools&utm_campaign=digital)
+
+## Interview question packs for developers
+
+Pick a stack and level. The pack has 20 stack-specific technical questions with model answers and follow-ups, 5 coding problems with solutions, 2 system design prompts and 5 behavioral questions. The free trial gives 5 technical questions.
+
+[Order page for the interview pack](https://4eok.185.8.106.224.sslip.io/h/C116?utm_source=github-io&utm_medium=tools&utm_campaign=digital)
+
 ## Related
 
 - [Fix notes for 1000 npm advisories](../FIXES.md)
 - [Workflow playbooks for teams](https://qordjr2037-ctrl.github.io/workflow-playbooks/) — step-by-step guides for operations and support teams, from the same account.
 - [Industry operations desk](https://qordjr2037-ctrl.github.io/industry-ops-desk/) — tools for specific industries (property, logistics, MSPs, studios), from the same account.
 - [Free B2B browser tools](https://qordjr2037-ctrl.github.io/b2b-free-tools/) — an email header analyzer and two small calculators that run in the browser, from the same account.
+- [Web launch toolkit](https://qordjr2037-ctrl.github.io/web-launch-toolkit/) — domain name generator, title/meta checker and freelance cost calculator, from the same account.
+- [Sum Slide](https://qordjr2037-ctrl.github.io/sum-slide-puzzle/) — a small browser number puzzle, from the same account.
+- Sponsored: this slot is open → <a href="https://4eok.185.8.106.224.sslip.io/b113-sponsors.html" rel="sponsored nofollow">https://4eok.185.8.106.224.sslip.io/b113-sponsors.html</a>
