@@ -1,5 +1,5 @@
 name: 'npm audit summary (PatchPilot)'
-description: 'Runs npm audit and writes a readable table of vulnerable npm packages, severity and the version that fixes each, to the job summary.'
+description: 'Runs npm audit and writes a table of vulnerable packages, severity and the fixing version to the job summary.'
 author: 'PatchPilot'
 branding:
   icon: 'shield'
