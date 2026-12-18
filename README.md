@@ -20,6 +20,17 @@ jobs:
 
 Output `total` holds the number of vulnerable packages.
 
+## Command line (no install)
+
+Run it in any folder that has `package.json` and `package-lock.json`:
+
+```sh
+npx github:qordjr2037-ctrl/patchpilot-audit-action
+npx github:qordjr2037-ctrl/patchpilot-audit-action --fail-on high
+```
+
+It runs `npm audit --json` and prints the same table to the terminal. `--file audit.json` reads a saved report instead.
+
 ## Example summary
 
 | Package | Severity | Installed range | Fix | Advisory |
