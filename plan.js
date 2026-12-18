@@ -51,7 +51,7 @@ const full = () => {
 const teaser = (msg) => {
   const l = ['# npm audit upgrade plan (preview)', '', vulns.length + ' vulnerable package(s) -> ' + steps.length + ' step(s): ' + (audit.length ? 1 : 0) + ' npm audit fix, ' + minor.size + ' non-breaking install(s), ' + major.size + ' breaking major upgrade(s), ' + Object.keys(over).length + ' override(s).', '']
   if (steps[0]) l.push('1. ' + steps[0].t, '', '```', steps[0].c, '```', '')
-  if (steps.length > 1) l.push((steps.length > 2 ? 'Steps 2-' + steps.length : 'Step 2') + ' (exact install commands in a safe order and the package.json overrides block) need a PatchPilot Pro key.', '')
+  if (steps.length > 1) l.push((steps.length > 2 ? 'Steps 2-' + steps.length + ' need' : 'Step 2 needs') + ' a PatchPilot Pro key (exact install commands in a safe order and the package.json overrides block).', '')
   if (msg) l.push(msg, '')
   l.push('Get a key (USD 12 once, never expires): ' + BUY, 'Then: PATCHPILOT_KEY=<key> npx patchpilot-audit --plan', 'About Pro: ' + PAGE)
   return l.concat(tail).join('\n') + '\n'
