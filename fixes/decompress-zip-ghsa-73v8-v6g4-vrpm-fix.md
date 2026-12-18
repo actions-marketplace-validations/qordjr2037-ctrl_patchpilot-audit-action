@@ -1,4 +1,6 @@
 ---
+sitemap: false
+noindex: true
 title: "decompress-zip GHSA-73v8-v6g4-vrpm fix: upgrade to 0.3.2"
 description: "Arbitrary File Overwrite in decompress-zip. Affected versions, the fixed version, the npm commands to upgrade, and whether the fix is a breaking major…"
 permalink: /fixes/decompress-zip-ghsa-73v8-v6g4-vrpm-fix/

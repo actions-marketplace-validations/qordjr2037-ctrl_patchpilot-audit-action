@@ -1,4 +1,6 @@
 ---
+sitemap: false
+noindex: true
 title: "shelljs GHSA-64g7-mvw6-v9qj fix: upgrade to 0.8.5"
 description: "Improper Privilege Management in shelljs. Affected versions, the fixed version, the npm commands to upgrade, and whether the fix is a breaking major upgrade."
 permalink: /fixes/shelljs-ghsa-64g7-mvw6-v9qj-fix/

@@ -1,4 +1,6 @@
 ---
+sitemap: false
+noindex: true
 title: "svelte GHSA-gw32-9rmw-qwww fix: upgrade to 3.59.2"
 description: "svelte is vulnerable to XSS with textarea bind:value. Affected versions, the fixed version, the npm commands to upgrade, and whether the fix is a breaking…"
 permalink: /fixes/svelte-ghsa-gw32-9rmw-qwww-fix/

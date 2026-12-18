@@ -1,4 +1,6 @@
 ---
+sitemap: false
+noindex: true
 title: "markdown-it GHSA-253c-mchw-3w2r fix: upgrade to 15.0.1"
 description: "markdown-it linkify: true has two quadratic paths, so a few hundred KB of markdown blocks the event loop for tens of seconds. Affected versions, the fixed…"
 permalink: /fixes/markdown-it-ghsa-253c-mchw-3w2r-fix/

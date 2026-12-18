@@ -1,4 +1,6 @@
 ---
+sitemap: false
+noindex: true
 title: "esbuild GHSA-67mh-4wv8-2f99 fix: upgrade to 0.25.0"
 description: "esbuild enables any website to send any requests to the development server and read the response. Affected versions, the fixed version, the npm commands to…"
 permalink: /fixes/esbuild-ghsa-67mh-4wv8-2f99-fix/

@@ -1,4 +1,6 @@
 ---
+sitemap: false
+noindex: true
 title: "esbuild GHSA-g7r4-m6w7-qqqr fix: upgrade to 0.28.1"
 description: "esbuild allows arbitrary file read when running the development server on Windows. Affected versions, the fixed version, the npm commands to upgrade, and…"
 permalink: /fixes/esbuild-ghsa-g7r4-m6w7-qqqr-fix/

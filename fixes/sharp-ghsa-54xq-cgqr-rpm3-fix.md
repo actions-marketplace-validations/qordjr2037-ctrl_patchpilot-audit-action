@@ -1,4 +1,6 @@
 ---
+sitemap: false
+noindex: true
 title: "sharp GHSA-54xq-cgqr-rpm3 fix: upgrade to 0.32.6"
 description: "sharp vulnerability in libwebp dependency CVE-2023-4863. Affected versions, the fixed version, the npm commands to upgrade, and whether the fix is a…"
 permalink: /fixes/sharp-ghsa-54xq-cgqr-rpm3-fix/

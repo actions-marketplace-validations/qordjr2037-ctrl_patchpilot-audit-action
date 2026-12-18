@@ -1,4 +1,6 @@
 ---
+sitemap: false
+noindex: true
 title: "handlebars GHSA-7rx3-28cr-v5wh fix: upgrade to 4.7.9"
 description: "Handlebars.js has a Prototype Method Access Control Gap via Missing __lookupSetter__ Blocklist Entry. Affected versions, the fixed version, the npm commands…"
 permalink: /fixes/handlebars-ghsa-7rx3-28cr-v5wh-fix/

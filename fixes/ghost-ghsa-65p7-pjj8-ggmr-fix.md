@@ -1,4 +1,6 @@
 ---
+sitemap: false
+noindex: true
 title: "ghost GHSA-65p7-pjj8-ggmr fix: upgrade to 4.15.1"
 description: "Member account takeover. Affected versions, the fixed version, the npm commands to upgrade, and whether the fix is a breaking major upgrade."
 permalink: /fixes/ghost-ghsa-65p7-pjj8-ggmr-fix/

@@ -1,4 +1,6 @@
 ---
+sitemap: false
+noindex: true
 title: "serialize-javascript GHSA-5c6j-r48x-rmvq fix: upgrade to 7.0.3"
 description: "Serialize JavaScript is Vulnerable to RCE via RegExp.flags and Date.prototype.toISOString(). Affected versions, the fixed version, the npm commands to…"
 permalink: /fixes/serialize-javascript-ghsa-5c6j-r48x-rmvq-fix/

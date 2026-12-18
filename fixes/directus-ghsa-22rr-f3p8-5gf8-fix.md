@@ -1,4 +1,6 @@
 ---
+sitemap: false
+noindex: true
 title: "directus GHSA-22rr-f3p8-5gf8 fix: upgrade to 10.6.0"
 description: "Directus affected by VM2 sandbox escape vulnerability. Affected versions, the fixed version, the npm commands to upgrade, and whether the fix is a breaking…"
 permalink: /fixes/directus-ghsa-22rr-f3p8-5gf8-fix/

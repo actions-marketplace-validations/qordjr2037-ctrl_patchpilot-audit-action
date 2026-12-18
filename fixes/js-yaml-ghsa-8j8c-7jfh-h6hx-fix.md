@@ -1,4 +1,6 @@
 ---
+sitemap: false
+noindex: true
 title: "js-yaml GHSA-8j8c-7jfh-h6hx fix: upgrade to 3.13.1"
 description: "Code Injection in js-yaml. Affected versions, the fixed version, the npm commands to upgrade, and whether the fix is a breaking major upgrade."
 permalink: /fixes/js-yaml-ghsa-8j8c-7jfh-h6hx-fix/

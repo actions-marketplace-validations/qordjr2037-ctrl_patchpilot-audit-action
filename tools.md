@@ -139,3 +139,4 @@ Point at a public TypeScript or Python SDK or an API with an OpenAPI file. DocSm
 
 - [Fix notes for 1000 npm advisories](../FIXES.md)
 - [Workflow playbooks for teams](https://qordjr2037-ctrl.github.io/workflow-playbooks/) — step-by-step guides for operations and support teams, from the same account.
+- [Industry operations desk](https://qordjr2037-ctrl.github.io/industry-ops-desk/) — tools for specific industries (property, logistics, MSPs, studios), from the same account.

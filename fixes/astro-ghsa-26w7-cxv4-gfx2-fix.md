@@ -1,4 +1,6 @@
 ---
+sitemap: false
+noindex: true
 title: "astro GHSA-26w7-cxv4-gfx2 fix: upgrade to 7.2.8"
 description: "Astro: Remote code execution through AVIF image optimization. Affected versions, the fixed version, the npm commands to upgrade, and whether the fix is a…"
 permalink: /fixes/astro-ghsa-26w7-cxv4-gfx2-fix/

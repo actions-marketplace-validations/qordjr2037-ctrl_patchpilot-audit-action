@@ -1,4 +1,6 @@
 ---
+sitemap: false
+noindex: true
 title: "next-auth GHSA-5jpx-9hw9-2fx4 fix: upgrade to 5.0.0-beta.30"
 description: "NextAuthjs Email misdelivery Vulnerability. Affected versions, the fixed version, the npm commands to upgrade, and whether the fix is a breaking major…"
 permalink: /fixes/next-auth-ghsa-5jpx-9hw9-2fx4-fix/

@@ -1,4 +1,6 @@
 ---
+sitemap: false
+noindex: true
 title: "svelte GHSA-f3cj-j4f6-wq85 fix: upgrade to 5.55.7"
 description: "Svelte: SSR XSS via Insecure Promise Serialization in hydratable. Affected versions, the fixed version, the npm commands to upgrade, and whether the fix is…"
 permalink: /fixes/svelte-ghsa-f3cj-j4f6-wq85-fix/

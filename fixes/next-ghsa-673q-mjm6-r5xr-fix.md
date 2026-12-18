@@ -1,4 +1,6 @@
 ---
+sitemap: false
+noindex: true
 title: "next GHSA-673q-mjm6-r5xr fix: upgrade to 16.4.1"
 description: "Next.js: Unauthenticated Remote Code Execution in `use cache` functions returning typed arrays. Affected versions, the fixed version, the npm commands to…"
 permalink: /fixes/next-ghsa-673q-mjm6-r5xr-fix/

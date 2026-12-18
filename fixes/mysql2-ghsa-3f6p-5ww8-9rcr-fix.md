@@ -1,4 +1,6 @@
 ---
+sitemap: false
+noindex: true
 title: "mysql2 GHSA-3f6p-5ww8-9rcr fix: upgrade to 3.22.0"
 description: "MySQL2: Auth Plugin Downgrade to mysql_clear_password Leaks Plaintext Credentials. Affected versions, the fixed version, the npm commands to upgrade, and…"
 permalink: /fixes/mysql2-ghsa-3f6p-5ww8-9rcr-fix/

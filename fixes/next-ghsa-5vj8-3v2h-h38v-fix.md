@@ -1,4 +1,6 @@
 ---
+sitemap: false
+noindex: true
 title: "next GHSA-5vj8-3v2h-h38v fix: upgrade to 5.1.0"
 description: "Remote Code Execution in next. Affected versions, the fixed version, the npm commands to upgrade, and whether the fix is a breaking major upgrade."
 permalink: /fixes/next-ghsa-5vj8-3v2h-h38v-fix/

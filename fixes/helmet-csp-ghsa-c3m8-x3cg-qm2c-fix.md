@@ -1,4 +1,6 @@
 ---
+sitemap: false
+noindex: true
 title: "helmet-csp GHSA-c3m8-x3cg-qm2c fix: upgrade to 2.9.1"
 description: "Configuration Override in helmet-csp. Affected versions, the fixed version, the npm commands to upgrade, and whether the fix is a breaking major upgrade."
 permalink: /fixes/helmet-csp-ghsa-c3m8-x3cg-qm2c-fix/

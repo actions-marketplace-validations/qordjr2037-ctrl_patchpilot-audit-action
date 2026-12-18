@@ -1,4 +1,6 @@
 ---
+sitemap: false
+noindex: true
 title: "handlebars GHSA-442j-39wm-28r2 fix: upgrade to 4.7.9"
 description: "Handlebars.js has a Property Access Validation Bypass in container.lookup. Affected versions, the fixed version, the npm commands to upgrade, and whether…"
 permalink: /fixes/handlebars-ghsa-442j-39wm-28r2-fix/

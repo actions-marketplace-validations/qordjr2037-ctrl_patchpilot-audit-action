@@ -1,4 +1,6 @@
 ---
+sitemap: false
+noindex: true
 title: "node-forge GHSA-5rrq-pxf6-6jx5 fix: upgrade to 1.0.0"
 description: "Prototype Pollution in node-forge debug API.. Affected versions, the fixed version, the npm commands to upgrade, and whether the fix is a breaking major…"
 permalink: /fixes/node-forge-ghsa-5rrq-pxf6-6jx5-fix/

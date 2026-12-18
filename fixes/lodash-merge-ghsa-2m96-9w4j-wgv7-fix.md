@@ -1,4 +1,6 @@
 ---
+sitemap: false
+noindex: true
 title: "lodash.merge GHSA-2m96-9w4j-wgv7 fix: upgrade to 4.6.1"
 description: "Prototype Pollution in lodash.merge. Affected versions, the fixed version, the npm commands to upgrade, and whether the fix is a breaking major upgrade."
 permalink: /fixes/lodash-merge-ghsa-2m96-9w4j-wgv7-fix/

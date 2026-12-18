@@ -1,4 +1,6 @@
 ---
+sitemap: false
+noindex: true
 title: "googleapis GHSA-7543-mr7h-6v86 fix: upgrade to 39.1.0"
 description: "Improper Authorization in googleapis. Affected versions, the fixed version, the npm commands to upgrade, and whether the fix is a breaking major upgrade."
 permalink: /fixes/googleapis-ghsa-7543-mr7h-6v86-fix/

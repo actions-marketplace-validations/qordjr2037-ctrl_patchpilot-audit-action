@@ -1,4 +1,6 @@
 ---
+sitemap: false
+noindex: true
 title: "js-yaml GHSA-5p4m-2wfm-xmqj fix: upgrade to 4.3.1"
 description: "JS-YAML: Quadratic CPU consumption in !!omap resolution (3.x and 4.x) — CVE-2026-59870 fix not backported. Affected versions, the fixed version, the npm…"
 permalink: /fixes/js-yaml-ghsa-5p4m-2wfm-xmqj-fix/

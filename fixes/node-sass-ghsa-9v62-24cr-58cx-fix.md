@@ -1,4 +1,6 @@
 ---
+sitemap: false
+noindex: true
 title: "node-sass GHSA-9v62-24cr-58cx fix: upgrade to 4.13.1"
 description: "Denial of Service in node-sass. Affected versions, the fixed version, the npm commands to upgrade, and whether the fix is a breaking major upgrade."
 permalink: /fixes/node-sass-ghsa-9v62-24cr-58cx-fix/

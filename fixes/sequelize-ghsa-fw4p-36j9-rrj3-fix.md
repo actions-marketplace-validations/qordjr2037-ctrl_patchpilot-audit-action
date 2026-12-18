@@ -1,4 +1,6 @@
 ---
+sitemap: false
+noindex: true
 title: "sequelize GHSA-fw4p-36j9-rrj3 fix: upgrade to 4.44.4"
 description: "Denial of Service in sequelize. Affected versions, the fixed version, the npm commands to upgrade, and whether the fix is a breaking major upgrade."
 permalink: /fixes/sequelize-ghsa-fw4p-36j9-rrj3-fix/

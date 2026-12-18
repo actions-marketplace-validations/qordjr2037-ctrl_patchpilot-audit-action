@@ -1,4 +1,6 @@
 ---
+sitemap: false
+noindex: true
 title: "marked GHSA-ch52-vgq2-943f fix: upgrade to 0.7.0"
 description: "Regular Expression Denial of Service in marked. Affected versions, the fixed version, the npm commands to upgrade, and whether the fix is a breaking major…"
 permalink: /fixes/marked-ghsa-ch52-vgq2-943f-fix/

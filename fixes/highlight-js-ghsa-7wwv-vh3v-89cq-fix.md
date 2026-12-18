@@ -1,4 +1,6 @@
 ---
+sitemap: false
+noindex: true
 title: "highlight.js GHSA-7wwv-vh3v-89cq fix: upgrade to 10.4.1"
 description: "ReDOS vulnerabities: multiple grammars. Affected versions, the fixed version, the npm commands to upgrade, and whether the fix is a breaking major upgrade."
 permalink: /fixes/highlight-js-ghsa-7wwv-vh3v-89cq-fix/

@@ -1,4 +1,6 @@
 ---
+sitemap: false
+noindex: true
 title: "preact GHSA-cg48-9hh2-x6mx fix: upgrade to 10.0.0-beta.1"
 description: "HTML Injection in preact. Affected versions, the fixed version, the npm commands to upgrade, and whether the fix is a breaking major upgrade."
 permalink: /fixes/preact-ghsa-cg48-9hh2-x6mx-fix/

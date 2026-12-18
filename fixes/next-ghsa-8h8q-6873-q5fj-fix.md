@@ -1,4 +1,6 @@
 ---
+sitemap: false
+noindex: true
 title: "next GHSA-8h8q-6873-q5fj fix: upgrade to 16.2.5"
 description: "Next.js Vulnerable to Denial of Service with Server Components. Affected versions, the fixed version, the npm commands to upgrade, and whether the fix is a…"
 permalink: /fixes/next-ghsa-8h8q-6873-q5fj-fix/

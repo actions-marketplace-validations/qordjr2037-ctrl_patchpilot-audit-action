@@ -1,4 +1,6 @@
 ---
+sitemap: false
+noindex: true
 title: "ws GHSA-5v72-xg48-5rpm fix: upgrade to 3.3.1"
 description: "Denial of Service in ws. Affected versions, the fixed version, the npm commands to upgrade, and whether the fix is a breaking major upgrade."
 permalink: /fixes/ws-ghsa-5v72-xg48-5rpm-fix/

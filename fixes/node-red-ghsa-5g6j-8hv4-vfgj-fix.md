@@ -1,4 +1,6 @@
 ---
+sitemap: false
+noindex: true
 title: "node-red GHSA-5g6j-8hv4-vfgj fix: upgrade to 0.18.6"
 description: "Cross-Site Scripting in node-red. Affected versions, the fixed version, the npm commands to upgrade, and whether the fix is a breaking major upgrade."
 permalink: /fixes/node-red-ghsa-5g6j-8hv4-vfgj-fix/

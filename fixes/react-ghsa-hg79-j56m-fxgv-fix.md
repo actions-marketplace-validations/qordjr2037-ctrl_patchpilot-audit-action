@@ -1,4 +1,6 @@
 ---
+sitemap: false
+noindex: true
 title: "react GHSA-hg79-j56m-fxgv fix: upgrade to 0.14.0"
 description: "Cross-Site Scripting in react. Affected versions, the fixed version, the npm commands to upgrade, and whether the fix is a breaking major upgrade."
 permalink: /fixes/react-ghsa-hg79-j56m-fxgv-fix/

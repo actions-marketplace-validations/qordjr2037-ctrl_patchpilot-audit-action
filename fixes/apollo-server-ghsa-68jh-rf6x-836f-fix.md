@@ -1,4 +1,6 @@
 ---
+sitemap: false
+noindex: true
 title: "@apollo/server GHSA-68jh-rf6x-836f fix: upgrade to 4.7.4"
 description: "@apollo/server vulnerable to unsafe application of Content Security Policy via reused nonces. Affected versions, the fixed version, the npm commands to…"
 permalink: /fixes/apollo-server-ghsa-68jh-rf6x-836f-fix/

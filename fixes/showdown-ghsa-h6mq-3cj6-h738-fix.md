@@ -1,4 +1,6 @@
 ---
+sitemap: false
+noindex: true
 title: "showdown GHSA-h6mq-3cj6-h738 fix: upgrade to 1.9.1"
 description: "Reverse Tabnabbing in showdown. Affected versions, the fixed version, the npm commands to upgrade, and whether the fix is a breaking major upgrade."
 permalink: /fixes/showdown-ghsa-h6mq-3cj6-h738-fix/

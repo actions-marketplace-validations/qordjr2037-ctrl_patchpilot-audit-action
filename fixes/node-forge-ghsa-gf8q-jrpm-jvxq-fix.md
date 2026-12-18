@@ -1,4 +1,6 @@
 ---
+sitemap: false
+noindex: true
 title: "node-forge GHSA-gf8q-jrpm-jvxq fix: upgrade to 1.0.0"
 description: "URL parsing in node-forge could lead to undesired behavior.. Affected versions, the fixed version, the npm commands to upgrade, and whether the fix is a…"
 permalink: /fixes/node-forge-ghsa-gf8q-jrpm-jvxq-fix/

@@ -1,4 +1,6 @@
 ---
+sitemap: false
+noindex: true
 title: "fast-xml-parser GHSA-gpv5-7x3g-ghjv fix: upgrade to 4.2.5"
 description: "fast-xml-parser regex vulnerability patch could be improved from a safety perspective. Affected versions, the fixed version, the npm commands to upgrade,…"
 permalink: /fixes/fast-xml-parser-ghsa-gpv5-7x3g-ghjv-fix/

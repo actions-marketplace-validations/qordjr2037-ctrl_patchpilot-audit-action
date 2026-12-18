@@ -1,4 +1,6 @@
 ---
+sitemap: false
+noindex: true
 title: "unzip-stream GHSA-6jrj-vc65-c983 fix: upgrade to 0.3.2"
 description: "unzip-stream allows Arbitrary File Write via artifact extraction. Affected versions, the fixed version, the npm commands to upgrade, and whether the fix is…"
 permalink: /fixes/unzip-stream-ghsa-6jrj-vc65-c983-fix/

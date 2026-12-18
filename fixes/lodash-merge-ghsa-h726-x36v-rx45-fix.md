@@ -1,4 +1,6 @@
 ---
+sitemap: false
+noindex: true
 title: "lodash.merge GHSA-h726-x36v-rx45 fix: upgrade to 4.6.2"
 description: "Prototype Pollution in lodash.merge. Affected versions, the fixed version, the npm commands to upgrade, and whether the fix is a breaking major upgrade."
 permalink: /fixes/lodash-merge-ghsa-h726-x36v-rx45-fix/

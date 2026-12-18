@@ -1,4 +1,6 @@
 ---
+sitemap: false
+noindex: true
 title: "next GHSA-2464-fhr4-w9xw fix: upgrade to 16.4.1"
 description: "Next.js: Unauthenticated Remote Code Execution in Image Optimization API when SVG files are used. Affected versions, the fixed version, the npm commands to…"
 permalink: /fixes/next-ghsa-2464-fhr4-w9xw-fix/

@@ -1,4 +1,6 @@
 ---
+sitemap: false
+noindex: true
 title: "handlebars GHSA-f52g-6jhx-586p fix: upgrade to 4.4.5"
 description: "Denial of Service in handlebars. Affected versions, the fixed version, the npm commands to upgrade, and whether the fix is a breaking major upgrade."
 permalink: /fixes/handlebars-ghsa-f52g-6jhx-586p-fix/

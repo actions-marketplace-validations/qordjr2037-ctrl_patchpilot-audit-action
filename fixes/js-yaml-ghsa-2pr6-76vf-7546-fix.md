@@ -1,4 +1,6 @@
 ---
+sitemap: false
+noindex: true
 title: "js-yaml GHSA-2pr6-76vf-7546 fix: upgrade to 3.13.0"
 description: "Denial of Service in js-yaml. Affected versions, the fixed version, the npm commands to upgrade, and whether the fix is a breaking major upgrade."
 permalink: /fixes/js-yaml-ghsa-2pr6-76vf-7546-fix/

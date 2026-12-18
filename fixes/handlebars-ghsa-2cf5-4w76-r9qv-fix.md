@@ -1,4 +1,6 @@
 ---
+sitemap: false
+noindex: true
 title: "handlebars GHSA-2cf5-4w76-r9qv fix: upgrade to 4.5.2"
 description: "Arbitrary Code Execution in handlebars. Affected versions, the fixed version, the npm commands to upgrade, and whether the fix is a breaking major upgrade."
 permalink: /fixes/handlebars-ghsa-2cf5-4w76-r9qv-fix/

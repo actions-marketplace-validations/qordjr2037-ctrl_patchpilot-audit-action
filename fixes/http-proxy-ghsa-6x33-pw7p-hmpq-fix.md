@@ -1,4 +1,6 @@
 ---
+sitemap: false
+noindex: true
 title: "http-proxy GHSA-6x33-pw7p-hmpq fix: upgrade to 1.18.1"
 description: "Denial of Service in http-proxy. Affected versions, the fixed version, the npm commands to upgrade, and whether the fix is a breaking major upgrade."
 permalink: /fixes/http-proxy-ghsa-6x33-pw7p-hmpq-fix/

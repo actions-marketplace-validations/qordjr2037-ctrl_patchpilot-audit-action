@@ -1,4 +1,6 @@
 ---
+sitemap: false
+noindex: true
 title: "handlebars GHSA-g9r4-xpmj-mj65 fix: upgrade to 4.5.3"
 description: "Prototype Pollution in handlebars. Affected versions, the fixed version, the npm commands to upgrade, and whether the fix is a breaking major upgrade."
 permalink: /fixes/handlebars-ghsa-g9r4-xpmj-mj65-fix/

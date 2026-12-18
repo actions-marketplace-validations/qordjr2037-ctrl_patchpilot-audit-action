@@ -1,4 +1,6 @@
 ---
+sitemap: false
+noindex: true
 title: "typeorm GHSA-9ggv-8w38-r7pm fix: upgrade to 0.3.29"
 description: "TypeORM: SQL Injection in UpdateQueryBuilder/SoftDeleteQueryBuilder orderBy (MySQL/MariaDB). Affected versions, the fixed version, the npm commands to…"
 permalink: /fixes/typeorm-ghsa-9ggv-8w38-r7pm-fix/

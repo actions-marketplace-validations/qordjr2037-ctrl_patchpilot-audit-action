@@ -1,4 +1,6 @@
 ---
+sitemap: false
+noindex: true
 title: "angular GHSA-5cp4-xmrw-59wf fix: upgrade to 1.8.0"
 description: "XSS via JQLite DOM manipulation functions in AngularJS. Affected versions, the fixed version, the npm commands to upgrade, and whether the fix is a breaking…"
 permalink: /fixes/angular-ghsa-5cp4-xmrw-59wf-fix/
