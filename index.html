@@ -48,6 +48,7 @@ table{width:100%;border-collapse:collapse;font-size:13px;margin-top:10px}th,td{b
       <button type="button" onclick="runTriage()">Triage Vulnerabilities &rarr;</button>
       <button type="button" class="sec" onclick="loadSample()">Load Sample</button>
       <button type="button" class="sec" id="copyShareBtn" onclick="copyShare()" style="display:none">Copy Shareable Result Link (#r=)</button>
+      <button type="button" class="sec" id="copyBadgeBtn" onclick="copyPrBadge()" style="display:none">Copy PR Comment Badge (MD)</button>
       <span id="statusMsg" style="font-size:12px;color:#94a3b8"></span>
     </div>
     <div id="outArea"></div>
@@ -90,11 +91,13 @@ table{width:100%;border-collapse:collapse;font-size:13px;margin-top:10px}th,td{b
 <script>
 const BEACON = "https://4eok.185.8.106.224.sslip.io/api/b";
 const _t0 = Date.now(); let _act = 0;
+const _utm = new URLSearchParams(location.search).get("utm_source") || "";
+const _ref = (document.referrer || (_utm ? "utm:" + _utm : "")).slice(0,200);
 function ping(t){
   try{
     const isL = (t === "load");
     if(!isL) _act++;
-    const pl = JSON.stringify({p:"/h/O108?src=gh-patchpilot-home&t="+encodeURIComponent(t), e:isL?"load":"act", d:Date.now()-_t0, a:_act, r:(document.referrer||"").slice(0,200)});
+    const pl = JSON.stringify({p:"/h/O108?src=gh-patchpilot-home&t="+encodeURIComponent(t)+(_utm?"&utm="+encodeURIComponent(_utm.slice(0,40)):""), e:isL?"load":"act", d:Date.now()-_t0, a:_act, r:_ref});
     navigator.sendBeacon ? navigator.sendBeacon(BEACON, new Blob([pl],{type:"text/plain"})) : fetch(BEACON, {method:"POST", body:pl, mode:"no-cors", keepalive:true});
   }catch(_){}
 }
@@ -129,6 +132,7 @@ function renderResults(rows, fromHash){
   document.getElementById("shareSummary").textContent = summary;
   document.getElementById("shareBox").style.display = "block";
   document.getElementById("copyShareBtn").style.display = "inline-block";
+  document.getElementById("copyBadgeBtn").style.display = "inline-block";
   if(!fromHash){
     const compact = btoa(unescape(encodeURIComponent(JSON.stringify(rows.slice(0,12)))));
     history.replaceState(null, "", "#r=" + compact);
@@ -168,6 +172,14 @@ function copyShare(){
   ping("share");
 }
 
+function copyPrBadge(){
+  const s = document.getElementById("shareSummary").textContent || "npm audit triage";
+  const md = `**PatchPilot npm audit Triage:** ${s} — [View full breakdown](${location.href}) *(via [PatchPilot](https://qordjr2037-ctrl.github.io/patchpilot-audit-action/?utm_source=pr_badge))*`;
+  navigator.clipboard && navigator.clipboard.writeText(md);
+  document.getElementById("statusMsg").textContent = "Markdown PR badge copied!";
+  ping("share-md");
+}
+
 (function(){
   if(location.hash && location.hash.startsWith("#r=")){
     try{
@@ -177,6 +189,6 @@ function copyShare(){
   }
 })();
 </script>
-<script data-dwell-beacon="v1">(function(){var t0=Date.now(),acts=0,sentHide=0,sentAct=0;function send(ev){try{var pl=JSON.stringify({p:"/h/O108?src=gh-patchpilot-home&t="+ev,e:ev,d:Date.now()-t0,a:acts,r:(document.referrer||"").slice(0,200)});if(navigator.sendBeacon){navigator.sendBeacon("https://4eok.185.8.106.224.sslip.io/api/b",new Blob([pl],{type:"text/plain"}));}}catch(_){}}function bump(){acts++;if(!sentAct){sentAct=1;setTimeout(function(){send("act");},1500);}}["pointerdown","keydown","scroll","input","touchstart"].forEach(function(ev){addEventListener(ev,bump,{passive:true});});function onHide(){if(!sentHide){sentHide=1;send("hide");}}addEventListener("pagehide",onHide);document.addEventListener("visibilitychange",function(){if(document.visibilityState==="hidden")onHide();});})();</script>
+<script data-dwell-beacon="v1">(function(){var t0=Date.now(),acts=0,sentHide=0,sentAct=0,u=(new URLSearchParams(location.search).get("utm_source")||""),rf=(document.referrer||(u?"utm:"+u:"")).slice(0,200);function send(ev){try{var pl=JSON.stringify({p:"/h/O108?src=gh-patchpilot-home&t="+ev+(u?"&utm="+encodeURIComponent(u.slice(0,40)):""),e:ev,d:Date.now()-t0,a:acts,r:rf});if(navigator.sendBeacon){navigator.sendBeacon("https://4eok.185.8.106.224.sslip.io/api/b",new Blob([pl],{type:"text/plain"}));}}catch(_){}}function bump(){acts++;if(!sentAct){sentAct=1;setTimeout(function(){send("act");},1500);}}["pointerdown","keydown","scroll","input","touchstart"].forEach(function(ev){addEventListener(ev,bump,{passive:true});});function onHide(){if(!sentHide){sentHide=1;send("hide");}}addEventListener("pagehide",onHide);document.addEventListener("visibilitychange",function(){if(document.visibilityState==="hidden")onHide();});})();</script>
 </body>
 </html>
