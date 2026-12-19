@@ -1,0 +1,12 @@
+{
+  "name": "prompt-eval-mcp",
+  "version": "1.0.0",
+  "description": "Local stdio MCP server for LLM prompt injection red-teaming and baseline-vs-candidate regression evaluation.",
+  "main": "index.js",
+  "bin": {
+    "prompt-eval-mcp": "index.js"
+  },
+  "license": "MIT",
+  "author": "DeskWorks AI",
+  "homepage": "https://4eok.185.8.106.224.sslip.io/h/L119"
+}

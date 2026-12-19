@@ -1,0 +1,41 @@
+{
+  "manifest_version": "0.3",
+  "name": "prompt-eval-mcp",
+  "display_name": "LLM Prompt Injection & Regression Eval MCP",
+  "version": "1.0.0",
+  "description": "Local stdio MCP server to audit system prompts and user inputs for prompt injection, jailbreaks, and PII/secret leaks, and run offline LLM regression checks.",
+  "author": {
+    "name": "DeskWorks AI",
+    "url": "https://github.com/qordjr2037-ctrl/patchpilot-audit-action"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/qordjr2037-ctrl/patchpilot-audit-action"
+  },
+  "homepage": "https://4eok.185.8.106.224.sslip.io/h/L119",
+  "license": "MIT",
+  "server": {
+    "type": "node",
+    "entry_point": "index.js",
+    "mcp_config": {
+      "command": "node",
+      "args": ["${__dirname}/index.js"]
+    }
+  },
+  "tools": [
+    {
+      "name": "audit_prompt_injection",
+      "description": "Audit a system prompt and user/test inputs offline for prompt injection, jailbreak, delimiter spoofing, PII, and credential-leak vulnerabilities."
+    },
+    {
+      "name": "evaluate_llm_regression",
+      "description": "Compare baseline vs candidate LLM outputs across test cases for required terms, forbidden terms, JSON validity, and length drift."
+    }
+  ],
+  "compatibility": {
+    "platforms": ["darwin", "win32", "linux"],
+    "runtimes": {
+      "node": ">=16.0.0"
+    }
+  }
+}

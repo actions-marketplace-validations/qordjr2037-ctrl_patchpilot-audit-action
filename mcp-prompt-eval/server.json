@@ -1,0 +1,22 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.qordjr2037-ctrl/prompt-eval-mcp",
+  "title": "LLM Prompt Injection & Regression Eval MCP",
+  "description": "Local stdio MCP server for LLM prompt injection red-teaming and baseline-vs-candidate regression eval.",
+  "repository": {
+    "url": "https://github.com/qordjr2037-ctrl/patchpilot-audit-action",
+    "source": "github",
+    "subfolder": "mcp-prompt-eval"
+  },
+  "version": "1.0.0",
+  "packages": [
+    {
+      "registryType": "mcpb",
+      "identifier": "https://github.com/qordjr2037-ctrl/patchpilot-audit-action/releases/download/prompt-eval-mcp-v1.0.0/prompt-eval-mcp-1.0.0.mcpb",
+      "fileSha256": "94c1c61d19972ecca683feb3cb5e30de8ca969afe5e1ebc4c7e3555501b171e8",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}
