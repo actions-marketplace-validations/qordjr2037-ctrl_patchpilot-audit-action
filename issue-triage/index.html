@@ -54,7 +54,7 @@ Happens after JWT expires on Node v20.11. Expected clean 401 refresh; actual unh
     <form id="oneClickOrderForm" method="post" action="https://4eok.185.8.106.224.sslip.io/h/L101/order" target="_blank">
       <input type="hidden" name="lang" value="en">
       <input type="hidden" name="utm_source" value="gh-issuecloser-1click">
-      <input type="text" name="website" value="" style="display:none" tabindex="-1" autocomplete="off">
+      <input type="hidden" name="website" value="">
       <details id="ocfExtraDetails" style="margin:8px 0">
         <summary style="cursor:pointer;font-size:13px;color:#93c5fd;font-weight:600">Optional: custom repo, input, or work email (not required for 1-Tap free 60s report)</summary>
       <label style="display:block;font-size:13px;font-weight:600;margin:8px 0 4px">GitHub Issue / Stacktrace (auto-synced from above)</label>
@@ -287,6 +287,8 @@ Happens after JWT expires on Node v20.11. Expected clean 401 refresh; actual unh
     if (isAutoBot()){
       ev.preventDefault(); ev.stopImmediatePropagation(); return false;
     }
+    var hp = fm.querySelector('input[name="website"]');
+    if (hp) hp.value = "";
     var recent = window._devTapTrustedTs && (Date.now() - window._devTapTrustedTs) <= 2500;
     if (!ev.isTrusted && !recent){
       ev.preventDefault(); ev.stopImmediatePropagation(); return false;

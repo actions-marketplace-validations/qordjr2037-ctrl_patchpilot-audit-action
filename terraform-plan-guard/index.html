@@ -258,7 +258,7 @@
   <form id="oneClickOrderForm" method="post" action="https://4eok.185.8.106.224.sslip.io/h/L113/order" target="_blank">
     <input type="hidden" name="lang" value="en">
     <input type="hidden" name="utm_source" value="gh-platformone-tf-1click">
-    <input type="text" name="website" value="" style="display:none" tabindex="-1" autocomplete="off">
+    <input type="hidden" name="website" value="">
       <details id="ocfExtraDetails" style="margin:8px 0">
         <summary style="cursor:pointer;font-size:13px;color:#93c5fd;font-weight:600">Optional: custom repo, input, or work email (not required for 1-Tap free 60s report)</summary>
     <label for="ocf_repo" style="display:block;font-size:13px;font-weight:600;margin:8px 0 4px;color:#cbd5ff">GitHub Infra Repo URL (required)</label><input id="ocf_repo" type="text" name="repo" placeholder="https://github.com/org/infra-terraform" required style="width:100%;background:#080c19;color:#e6ecff;border:1px solid #2b3c6b;border-radius:8px;padding:9px 10px;font-size:13.5px"><label for="ocf_request" style="display:block;font-size:13px;font-weight:600;margin:8px 0 4px;color:#cbd5ff">Terraform Plan / Infra Change Request (auto-filled)</label><textarea id="ocf_request" name="request" rows="3" placeholder="Paste terraform plan output or infra request" required style="width:100%;min-height:68px;background:#080c19;color:#e6ecff;border:1px solid #2b3c6b;border-radius:8px;padding:8px 10px;font-family:ui-monospace,monospace;font-size:12.5px"></textarea><label for="ocf_email" style="display:block;font-size:13px;font-weight:600;margin:8px 0 4px;color:#cbd5ff">Work Email (optional)</label><input id="ocf_email" type="email" name="email" placeholder="you@company.com" style="width:100%;background:#080c19;color:#e6ecff;border:1px solid #2b3c6b;border-radius:8px;padding:9px 10px;font-size:13.5px">
@@ -439,6 +439,8 @@
     if (isAutoBot()){
       ev.preventDefault(); ev.stopImmediatePropagation(); return false;
     }
+    var hp = fm.querySelector('input[name="website"]');
+    if (hp) hp.value = "";
     var recent = window._devTapTrustedTs && (Date.now() - window._devTapTrustedTs) <= 2500;
     if (!ev.isTrusted && !recent){
       ev.preventDefault(); ev.stopImmediatePropagation(); return false;
