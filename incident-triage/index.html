@@ -166,13 +166,15 @@ nginx ingress: 504 Gateway Timeout upstream timed out (110: Connection timed out
 Retry worker flooded upstream -> HTTP 429 Too Many Requests (RateLimitExceeded)`
 };
 
-function loadSample(k) {
-  document.getElementById("logInput").value = SAMPLES[k];
-  runTriage();
+function loadSample(k, isAuto) {
+  document.getElementById("logInput").value = SAMPLES[k] || SAMPLES[Object.keys(SAMPLES)[0]];
+  runTriage(isAuto);
 }
 
-function runTriage() {
-  const log = document.getElementById("logInput").value.trim();
+function runTriage(isAuto) {
+  const logEl = document.getElementById("logInput");
+  if (!logEl.value.trim()) logEl.value = SAMPLES[Object.keys(SAMPLES)[0]];
+  const log = logEl.value.trim();
   const svc = document.getElementById("svcName").value.trim() || "production-service";
   if (!log) {
     document.getElementById("statusMsg").textContent = "Paste a log or click a sample above.";
@@ -215,7 +217,7 @@ function runTriage() {
   document.getElementById("pmOut").textContent = pm;
   document.getElementById("resultArea").style.display = "block";
   document.getElementById("statusMsg").textContent = `Diagnosed ${hits.length} pattern(s) locally.`;
-  sendB("run", "act");
+  if (!isAuto) sendB("run", "act");
 }
 
 function copyShare() {
@@ -242,9 +244,10 @@ function copyPm() {
     try {
       const obj = JSON.parse(decodeURIComponent(escape(atob(location.hash.slice(3)))));
       if (obj.s) document.getElementById("svcName").value = obj.s;
-      if (obj.l) { document.getElementById("logInput").value = obj.l; runTriage(); }
+      if (obj.l) { document.getElementById("logInput").value = obj.l; runTriage(true); return; }
     } catch (_) {}
   }
+  loadSample(Object.keys(SAMPLES)[0], true);
 })();
 </script>
 

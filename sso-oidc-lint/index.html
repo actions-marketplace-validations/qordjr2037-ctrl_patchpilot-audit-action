@@ -133,7 +133,8 @@
   }
 
   const inp=document.getElementById("inp");
-  document.getElementById("runBtn").onclick=()=>{ping("run");runAudit(inp.value);};
+  const DEFAULT_OIDC='{\n  "issuer": "http://auth.acme.example.com",\n  "redirect_uri": "https://app.acme.example.com/*",\n  "response_type": "token",\n  "code_challenge_method": "plain",\n  "state": ""\n}';
+  document.getElementById("runBtn").onclick=()=>{if(!inp.value.trim())inp.value=DEFAULT_OIDC;ping("run");runAudit(inp.value);};
   document.getElementById("ctaLink").onclick=()=>ping("cta");
   document.getElementById("sOidc").onclick=()=>{inp.value='{\n  "issuer": "http://auth.acme.example.com",\n  "redirect_uri": "https://app.acme.example.com/*",\n  "response_type": "token",\n  "client_secret": "live_oidc_secret_987654321",\n  "pkce": false,\n  "verify_aud": false,\n  "access_token_ttl": 604800\n}';ping("run");runAudit(inp.value);};
   document.getElementById("sSaml").onclick=()=>{inp.value='<EntityDescriptor entityID="https://app.acme.example.com/saml">\n  <SPSSODescriptor WantAssertionsSigned="false" AuthnRequestsSigned="false">\n    <AssertionConsumerService Location="http://app.acme.example.com/acs/*" />\n    <SignatureMethod Algorithm="http://www.w3.org/2000/09/xmldsig#rsa-sha1" />\n  </SPSSODescriptor>\n</EntityDescriptor>';ping("run");runAudit(inp.value);};
@@ -147,7 +148,10 @@
     ping("share");
   };
   if(location.hash.startsWith("#r=")){
-    try{inp.value=decodeURIComponent(escape(atob(location.hash.slice(3))));runAudit(inp.value);}catch(_){}
+    try{inp.value=decodeURIComponent(escape(atob(location.hash.slice(3))));runAudit(inp.value);}catch(_){inp.value=DEFAULT_OIDC;runAudit(inp.value);}
+  }else{
+    if(!inp.value.trim())inp.value=DEFAULT_OIDC;
+    runAudit(inp.value);
   }
 })();
 </script>

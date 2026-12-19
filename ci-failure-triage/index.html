@@ -130,21 +130,23 @@ function setMode(m) {
     : 'Paste .github/workflows/ci.yml YAML content here...';
 }
 
-function loadSample() {
+function loadSample(isAuto) {
   if (mode === 'log') {
     document.getElementById('input').value = 'Run npm test\nFATAL ERROR: Reached heap limit Allocation failed - JavaScript heap out of memory\nError: Process completed with exit code 137.\nnpm ERR! network request failed, reason: ETIMEDOUT registry.npmjs.org';
   } else {
     document.getElementById('input').value = 'name: CI\non: [push, pull_request]\npermissions: write-all\njobs:\n  test:\n    runs-on: ubuntu-20.04\n    steps:\n      - uses: actions/checkout@v4\n      - uses: actions/setup-node@v4\n      - run: npm install && echo "${{ github.event.pull_request.title }}"\n      - run: npm test';
   }
-  runAnalysis();
+  runAnalysis(isAuto);
 }
 
 function esc(s){ return String(s).replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
 
-function runAnalysis() {
-  const txt = document.getElementById('input').value;
+function runAnalysis(isAuto) {
+  const inpEl = document.getElementById('input');
+  if (!inpEl.value.trim()) { loadSample(isAuto); return; }
+  const txt = inpEl.value;
   const out = document.getElementById('output');
-  sendBeaconEvent('analyze_' + mode);
+  if (!isAuto) sendBeaconEvent('analyze_' + mode);
   if (mode === 'log') {
     const hits = CI_RULES.filter(r => r.re.test(txt));
     const maxFlaky = hits.length ? Math.max(...hits.map(h=>h.flaky)) : 0;
@@ -183,9 +185,10 @@ function copyShareLink() {
     try {
       const obj = JSON.parse(decodeURIComponent(escape(atob(location.hash.slice(3)))));
       if (obj.m) setMode(obj.m);
-      if (obj.t) { document.getElementById('input').value = obj.t; runAnalysis(); }
+      if (obj.t) { document.getElementById('input').value = obj.t; runAnalysis(true); return; }
     } catch (_) {}
   }
+  loadSample(true);
 })();
 </script>
 

@@ -226,7 +226,7 @@
   - resource "aws_kms_key" "prod_master" {}`;
 
   const el = document.getElementById("plan");
-  document.getElementById("runBtn").onclick = function(){ actions++; sendB("act", "run"); render(audit(el.value)); };
+  document.getElementById("runBtn").onclick = function(){ if(!el.value.trim()) el.value = SAMPLE_JSON; actions++; sendB("act", "run"); render(audit(el.value)); };
   document.getElementById("sampleJsonBtn").onclick = function(){ actions++; el.value = SAMPLE_JSON; sendB("act", "sample_json"); render(audit(el.value)); };
   document.getElementById("sampleCliBtn").onclick = function(){ actions++; el.value = SAMPLE_CLI; sendB("act", "sample_cli"); render(audit(el.value)); };
   document.getElementById("ctaLink").onclick = function(){ actions++; sendB("act", "cta"); };
@@ -246,7 +246,10 @@
       const data = JSON.parse(decodeURIComponent(escape(atob(location.hash.slice(3)))));
       render({ gate: data.gate, score: data.score, d: data.d, r: data.r, findings: [] });
       sendB("act", "hash_view");
-    } catch (_) {}
+    } catch (_) { el.value = SAMPLE_JSON; render(audit(el.value)); }
+  } else {
+    if (!el.value.trim()) el.value = SAMPLE_JSON;
+    render(audit(el.value));
   }
 })();
 </script>
