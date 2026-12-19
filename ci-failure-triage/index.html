@@ -62,7 +62,9 @@
       <span id="shareMsg" class="muted" style="align-self:center;"></span>
     </div>
 
-    <div id="output"></div>
+    
+<div id="resTopCta" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;background:rgba(22,163,74,.14);border:1px solid #16a34a;border-radius:10px;padding:10px 12px;margin:12px 0"><div style="font-size:13px;color:#dcfce7"><strong>1-Tap Free 60s Auto-Report:</strong> Full fix steps &amp; downloadable HTML delivered in &lt;60s (No Email).</div><button type="button" id="resTopFreeBtn" onclick="window._quickFree1Tap && window._quickFree1Tap()" style="background:#16a34a;color:#fff;border:0;border-radius:8px;padding:9px 14px;font-weight:700;cursor:pointer;font-size:13px">&#9889; Get Free 60s CI Fix Plan (No Email) &rarr;</button></div>
+<div id="output"></div>
 
     <div class="cta">
       <div>
@@ -190,7 +192,11 @@ function copyShareLink() {
     <input type="hidden" name="lang" value="en">
     <input type="hidden" name="utm_source" value="gh-greenbuild-1click">
     <input type="text" name="website" value="" style="display:none" tabindex="-1" autocomplete="off">
+      <details id="ocfExtraDetails" style="margin:8px 0">
+        <summary style="cursor:pointer;font-size:13px;color:#93c5fd;font-weight:600">Optional: custom repo, input, or work email (not required for 1-Tap free 60s report)</summary>
     <label for="ocf_run" style="display:block;font-size:13px;font-weight:600;margin:8px 0 4px;color:#cbd5ff">CI Run URL or Failure Log (auto-filled from editor)</label><textarea id="ocf_run" name="run" rows="3" placeholder="https://github.com/org/repo/actions/runs/12345" required style="width:100%;min-height:68px;background:#080c19;color:#e6ecff;border:1px solid #2b3c6b;border-radius:8px;padding:8px 10px;font-family:ui-monospace,monospace;font-size:12.5px"></textarea><label for="ocf_email" style="display:block;font-size:13px;font-weight:600;margin:8px 0 4px;color:#cbd5ff">Work Email (optional)</label><input id="ocf_email" type="email" name="email" placeholder="you@company.com" style="width:100%;background:#080c19;color:#e6ecff;border:1px solid #2b3c6b;border-radius:8px;padding:9px 10px;font-size:13.5px">
+      </details>
+
     <label style="display:flex;gap:8px;align-items:flex-start;margin:12px 0;font-size:12.5px;color:#cbd5ff;cursor:pointer">
       <input type="checkbox" name="consent" value="on" checked required style="margin-top:3px">
       <span>I agree to the Terms, Refund Policy &amp; Privacy Policy. Output is AI-generated.</span>
@@ -273,5 +279,74 @@ function copyShareLink() {
   });
 })();
 </script>
+
+<style>
+#mobStickyBar{display:none}
+@media (max-width:820px){
+  body{padding-bottom:74px}
+  #mobStickyBar{display:flex;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:9999;background:rgba(15,23,42,.96);backdrop-filter:blur(8px);padding:10px 12px;border-top:1px solid #334155;box-shadow:0 -4px 16px rgba(0,0,0,.35)}
+  #mobStickyBar button{flex:1;min-height:44px;border:0;border-radius:10px;font-weight:700;font-size:13px;cursor:pointer;padding:8px 6px}
+  #mobStickyAudit{background:#334155;color:#f8fafc}
+  #mobStickyFree{flex:1.45;background:#16a34a;color:#fff}
+  #mobStickyShare{background:#1e293b;color:#93c5fd;border:1px solid #334155 !important}
+}
+</style>
+<div id="mobStickyBar" role="region" aria-label="Quick mobile actions">
+  <button type="button" id="mobStickyAudit">&#9654; Run</button>
+  <button type="button" id="mobStickyFree">&#9889; Free 60s Report</button>
+  <button type="button" id="mobStickyShare">&#128279; Share</button>
+</div>
+<script data-1tap-guard="v1">
+(function(){
+  function isBotUa(){
+    var ua = navigator.userAgent || "";
+    return /Edge\/1[2-8]\./i.test(ua) || !!navigator.webdriver;
+  }
+  window._isBotUa1Tap = isBotUa;
+  window._quickFree1Tap = function(){
+    if (isBotUa()) return;
+    var fm = document.querySelector("form[action*='/order']");
+    if (!fm) return;
+    var cb = fm.querySelector("input[name='consent']");
+    if (cb && cb.type === "checkbox" && !cb.checked) cb.checked = true;
+    var reqs = fm.querySelectorAll("input[required],textarea[required]");
+    for (var i = 0; i < reqs.length; i++){
+      var el = reqs[i];
+      if (el.type === "checkbox" || el.type === "hidden") continue;
+      if (!el.value || !el.value.trim()){
+        el.value = (el.placeholder || "https://github.com/qordjr2037-ctrl/patchpilot-audit-action").slice(0, 200);
+      }
+    }
+    var btn = fm.querySelector("button[name='plan'][value='free'],button[type='submit']");
+    if (btn && fm.requestSubmit) { fm.requestSubmit(btn); }
+    else if (btn) { btn.click(); }
+    else { fm.submit(); }
+  };
+  document.addEventListener("submit", function(ev){
+    var fm = ev.target;
+    if (fm && fm.tagName === "FORM" && (fm.getAttribute("action") || "").indexOf("/order") !== -1){
+      if (isBotUa()){ ev.preventDefault(); ev.stopImmediatePropagation(); return false; }
+    }
+  }, true);
+  var a = document.getElementById("mobStickyAudit");
+  var f = document.getElementById("mobStickyFree");
+  var s = document.getElementById("mobStickyShare");
+  if (a) a.addEventListener("click", function(){
+    var btn = document.getElementById("scanBtn") || document.getElementById("btnRun") || document.getElementById("runBtn") || document.querySelector("button[onclick*='run'],button[onclick*='triage'],button[onclick*='scan'],button[onclick*='analyze'],button[onclick*='lint']");
+    if (btn) btn.click();
+    var out = document.getElementById("resTopCta") || document.getElementById("out") || document.getElementById("output") || document.getElementById("resultsCard") || document.getElementById("resultArea");
+    if (out && out.scrollIntoView) out.scrollIntoView({behavior:"smooth", block:"start"});
+  });
+  if (f) f.addEventListener("click", function(){ window._quickFree1Tap(); });
+  if (s) s.addEventListener("click", function(){
+    var sb = document.getElementById("copyShareBtn") || document.getElementById("shareBtn");
+    if (sb) { sb.click(); return; }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(location.href).then(function(){ s.textContent = "Copied!"; setTimeout(function(){ s.innerHTML = "&#128279; Share"; }, 1800); }).catch(function(){});
+    }
+  });
+})();
+</script>
+
 </body>
 </html>
