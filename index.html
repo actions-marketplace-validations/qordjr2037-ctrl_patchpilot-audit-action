@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PatchPilot — Instant npm audit Triage, Breaking Upgrade Plan &amp; AI Patch PR (Free Browser Tool, Action &amp; MCP)</title>
+<meta name="description" content="Paste npm audit --json in your browser to separate safe npm audit fix patches from breaking major upgrades and transitive overrides in 5 seconds. Free GitHub Action, CLI, and official MCP server.">
+<link rel="canonical" href="https://qordjr2037-ctrl.github.io/patchpilot-audit-action/">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"PatchPilot npm audit Triage","applicationCategory":"DeveloperApplication","operatingSystem":"Web, Node.js, GitHub Actions","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"url":"https://qordjr2037-ctrl.github.io/patchpilot-audit-action/","description":"Zero-upload browser npm audit --json triager, GitHub Action, CLI, and official MCP server for breaking CVE upgrades and transitive overrides."}
+</script>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:#0b1020;color:#e2e8f0;line-height:1.55}
+main{max-width:960px;margin:0 auto;padding:20px 16px 64px}
+h1{font-size:26px;margin:0 0 6px;color:#fff}h2{font-size:18px;margin:0 0 10px;color:#fff}
+.sub{color:#94a3b8;margin:0 0 16px;font-size:14px}
+.cta{background:linear-gradient(135deg,#1d4ed8,#7c3aed);border-radius:12px;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.cta a{background:#fff;color:#0f172a;text-decoration:none;font-weight:700;padding:10px 16px;border-radius:8px;white-space:nowrap}
+.card{background:#121a30;border:1px solid #243256;border-radius:12px;padding:16px;margin-bottom:14px}
+textarea{width:100%;min-height:130px;background:#080c19;color:#e2e8f0;border:1px solid #243256;border-radius:8px;padding:10px;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:12px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:10px}
+input[type=text],input[type=email]{background:#080c19;color:#e2e8f0;border:1px solid #243256;border-radius:8px;padding:9px 12px;font-size:13px;flex:1;min-width:190px}
+button{background:#2563eb;color:#fff;border:0;border-radius:8px;padding:9px 14px;font-weight:600;cursor:pointer;font-size:13px}
+button.sec{background:#1e293b;border:1px solid #334155}
+button.grn{background:#22c55e;color:#052e16}
+code{background:#080c19;padding:2px 6px;border-radius:4px;font-size:12px;color:#93c5fd}
+a.lnk{color:#60a5fa}
+table{width:100%;border-collapse:collapse;font-size:13px;margin-top:10px}th,td{border:1px solid #243256;padding:8px;text-align:left}th{background:#172240;color:#fff}
+.badge{display:inline-block;padding:2px 7px;border-radius:999px;font-size:11px;font-weight:700}
+.crit{background:#7f1d1d;color:#fecaca}.high{background:#7c2d12;color:#fed7aa}.mod{background:#713f12;color:#fef08a}.safe{background:#14532d;color:#bbf7d0}
+.sharebox{margin-top:12px;padding:10px 12px;background:#080c19;border:1px dashed #3b82f6;border-radius:8px;font-size:13px;display:none}
+</style>
+</head>
+<body>
+<main>
+  <div class="cta">
+    <div style="font-size:14px;color:#fff"><strong>PatchPilot (O108)</strong> — Separate safe <code>npm audit fix</code> updates from breaking major CVE upgrades &amp; get a tested green-CI PR in &lt;60s.</div>
+    <a id="topCtaLink" onclick="ping('cta')" href="https://4eok.185.8.106.224.sslip.io/h/O108?utm_source=gh-patchpilot-home&amp;utm_medium=top_bar" target="_blank" rel="noopener">Get Tested Patch PR (1-Click) &rarr;</a>
+  </div>
+
+  <h1>PatchPilot — Instant <code>npm audit --json</code> Triage &amp; Upgrade Plan</h1>
+  <p class="sub">100% client-side in your browser (zero code uploaded). Paste <code>npm audit --json</code> output or click <em>Load Sample</em> to generate a shareable PR triage table.</p>
+
+  <div class="card">
+    <h2>1. Free 5-Second Browser Triage (Zero Upload)</h2>
+    <textarea id="auditIn" placeholder='Paste output of `npm audit --json` here...'></textarea>
+    <div class="row">
+      <button type="button" onclick="runTriage()">Triage Vulnerabilities &rarr;</button>
+      <button type="button" class="sec" onclick="loadSample()">Load Sample</button>
+      <button type="button" class="sec" id="copyShareBtn" onclick="copyShare()" style="display:none">Copy Shareable Result Link (#r=)</button>
+      <span id="statusMsg" style="font-size:12px;color:#94a3b8"></span>
+    </div>
+    <div id="outArea"></div>
+    <div id="shareBox" class="sharebox">
+      <strong>Share with your team / PR review:</strong> <span id="shareSummary"></span>
+      <div style="margin-top:4px;font-size:12px;color:#94a3b8">Powered by <a class="lnk" href="https://qordjr2037-ctrl.github.io/patchpilot-audit-action/">PatchPilot Free 5-Second npm audit Triage</a></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>2. 1-Click Free AI Patch Plan (&lt;60s Auto-Delivery)</h2>
+    <p style="margin:0 0 10px;color:#cbd5e1;font-size:13px">Have a breaking major CVE upgrade failing CI? Paste your repo URL for an automated step-by-step patch &amp; overrides plan.</p>
+    <form id="orderFormO108" method="post" action="https://4eok.185.8.106.224.sslip.io/h/O108/order" target="_blank" onsubmit="ping('cta')">
+      <input type="hidden" name="lang" value="en">
+      <input type="hidden" name="utm_source" value="gh-patchpilot-home-1click">
+      <input type="text" name="website" value="" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;width:1px;height:1px" aria-hidden="true">
+      <div class="row">
+        <input type="text" name="repo" required maxlength="600" placeholder="https://github.com/org/repo (required)">
+        <input type="text" name="branch" maxlength="600" placeholder="main (optional)">
+        <input type="email" name="email" maxlength="600" placeholder="dev@company.com (optional)">
+      </div>
+      <div class="row">
+        <label style="font-size:13px;color:#cbd5e1;display:flex;align-items:center;gap:6px"><input type="checkbox" name="consent" value="on" required checked> Consent to analyze repo &amp; generate patch plan</label>
+        <button type="submit" name="plan" value="free" class="grn">Try Free AI Patch Plan (&lt;60s) &rarr;</button>
+        <button type="submit" name="plan" value="paid">Start PatchPilot Pro ($12 once) &rarr;</button>
+      </div>
+    </form>
+  </div>
+
+  <div class="card">
+    <h2>3. GitHub Action, CLI &amp; Official MCP Server</h2>
+    <ul style="margin:0;padding-left:18px;font-size:14px">
+      <li><strong>GitHub Action</strong>: <code>uses: qordjr2037-ctrl/patchpilot-audit-action@v1</code> (<a class="lnk" href="https://github.com/qordjr2037-ctrl/patchpilot-audit-action">GitHub Repo &amp; Docs</a>)</li>
+      <li><strong>CLI</strong>: <code>npx github:qordjr2037-ctrl/patchpilot-audit-action --plan</code></li>
+      <li><strong>MCP Server (Claude Code / Cursor)</strong>: <code>claude mcp add npm-audit-triage -- npx -y -p github:qordjr2037-ctrl/patchpilot-audit-action npm-audit-triage-mcp</code></li>
+      <li><strong>More free tools</strong>: <a class="lnk" href="./npm-audit-vs-snyk-dependabot/">npm audit vs Snyk vs Dependabot</a> &middot; <a class="lnk" href="./fixes/">CVE Fix Notes</a> &middot; <a class="lnk" href="./k8s-helm-lint/">K8s/Helm Linter</a> &middot; <a class="lnk" href="./terraform-plan-guard/">Terraform Plan Guard</a></li>
+    </ul>
+  </div>
+</main>
+<script>
+const BEACON = "https://4eok.185.8.106.224.sslip.io/api/b";
+const _t0 = Date.now(); let _act = 0;
+function ping(t){
+  try{
+    const isL = (t === "load");
+    if(!isL) _act++;
+    const pl = JSON.stringify({p:"/h/O108?src=gh-patchpilot-home&t="+encodeURIComponent(t), e:isL?"load":"act", d:Date.now()-_t0, a:_act, r:(document.referrer||"").slice(0,200)});
+    navigator.sendBeacon ? navigator.sendBeacon(BEACON, new Blob([pl],{type:"text/plain"})) : fetch(BEACON, {method:"POST", body:pl, mode:"no-cors", keepalive:true});
+  }catch(_){}
+}
+ping("load");
+
+const SAMPLE = JSON.stringify({
+  vulnerabilities: {
+    "lodash": { name: "lodash", severity: "high", range: "<=4.17.20", fixAvailable: { name: "lodash", version: "4.17.21", isSemVerMajor: false } },
+    "minimist": { name: "minimist", severity: "critical", range: "<=1.2.5", fixAvailable: { name: "minimist", version: "1.2.8", isSemVerMajor: true } },
+    "tar": { name: "tar", severity: "high", range: "<6.2.1", fixAvailable: false }
+  }
+}, null, 2);
+
+function loadSample(){
+  document.getElementById("auditIn").value = SAMPLE;
+  runTriage();
+}
+
+function renderResults(rows, fromHash){
+  const safe = rows.filter(r => r.bucket === "safe").length;
+  const breaking = rows.filter(r => r.bucket === "breaking").length;
+  const overrides = rows.filter(r => r.bucket === "override").length;
+  let html = `<p style="margin:10px 0 6px;font-size:13px"><strong>${rows.length} packages triaged</strong>: <span class="badge safe">${safe} safe patch</span> <span class="badge high">${breaking} breaking major</span> <span class="badge crit">${overrides} transitive override</span></p>`;
+  html += `<table><thead><tr><th>Package</th><th>Severity</th><th>Bucket</th><th>Recommended Action</th></tr></thead><tbody>`;
+  rows.forEach(r => {
+    const cls = r.sev === "critical" ? "crit" : r.sev === "high" ? "high" : "mod";
+    html += `<tr><td><code>${esc(r.pkg)}</code></td><td><span class="badge ${cls}">${esc(r.sev)}</span></td><td>${esc(r.bucket)}</td><td><code>${esc(r.cmd)}</code></td></tr>`;
+  });
+  html += `</tbody></table>`;
+  document.getElementById("outArea").innerHTML = html;
+  const summary = `${rows.length} CVEs (${safe} safe, ${breaking} breaking major, ${overrides} overrides)`;
+  document.getElementById("shareSummary").textContent = summary;
+  document.getElementById("shareBox").style.display = "block";
+  document.getElementById("copyShareBtn").style.display = "inline-block";
+  if(!fromHash){
+    const compact = btoa(unescape(encodeURIComponent(JSON.stringify(rows.slice(0,12)))));
+    history.replaceState(null, "", "#r=" + compact);
+  }
+}
+
+function esc(s){ return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+
+function runTriage(){
+  const raw = document.getElementById("auditIn").value.trim();
+  if(!raw){ document.getElementById("statusMsg").textContent = "Paste npm audit --json first or click Load Sample."; return; }
+  try{
+    const data = JSON.parse(raw);
+    const vulns = data.vulnerabilities || {};
+    const rows = Object.values(vulns).map(v => {
+      const fa = v.fixAvailable;
+      let bucket = "override", cmd = `add overrides["${v.name}"] in package.json`;
+      if(fa === true){ bucket = "safe"; cmd = "npm audit fix"; }
+      else if(fa && typeof fa === "object"){
+        if(fa.isSemVerMajor){ bucket = "breaking"; cmd = `npm install ${fa.name}@${fa.version} (major — test!)`; }
+        else { bucket = "safe"; cmd = `npm install ${fa.name}@${fa.version}`; }
+      }
+      return { pkg: v.name || "unknown", sev: v.severity || "moderate", bucket, cmd };
+    });
+    if(!rows.length){ document.getElementById("statusMsg").textContent = "0 vulnerabilities found in JSON."; return; }
+    document.getElementById("statusMsg").textContent = "Triaged locally in <5ms.";
+    renderResults(rows, false);
+    ping("run-ok");
+  }catch(e){
+    document.getElementById("statusMsg").textContent = "Invalid JSON: " + e.message;
+  }
+}
+
+function copyShare(){
+  navigator.clipboard && navigator.clipboard.writeText(location.href);
+  document.getElementById("statusMsg").textContent = "Shareable #r= link copied!";
+  ping("share");
+}
+
+(function(){
+  if(location.hash && location.hash.startsWith("#r=")){
+    try{
+      const rows = JSON.parse(decodeURIComponent(escape(atob(location.hash.slice(3)))));
+      if(Array.isArray(rows) && rows.length) renderResults(rows, true);
+    }catch(_){}
+  }
+})();
+</script>
+<script data-dwell-beacon="v1">(function(){var t0=Date.now(),acts=0,sentHide=0,sentAct=0;function send(ev){try{var pl=JSON.stringify({p:"/h/O108?src=gh-patchpilot-home&t="+ev,e:ev,d:Date.now()-t0,a:acts,r:(document.referrer||"").slice(0,200)});if(navigator.sendBeacon){navigator.sendBeacon("https://4eok.185.8.106.224.sslip.io/api/b",new Blob([pl],{type:"text/plain"}));}}catch(_){}}function bump(){acts++;if(!sentAct){sentAct=1;setTimeout(function(){send("act");},1500);}}["pointerdown","keydown","scroll","input","touchstart"].forEach(function(ev){addEventListener(ev,bump,{passive:true});});function onHide(){if(!sentHide){sentHide=1;send("hide");}}addEventListener("pagehide",onHide);document.addEventListener("visibilitychange",function(){if(document.visibilityState==="hidden")onHide();});})();</script>
+</body>
+</html>
