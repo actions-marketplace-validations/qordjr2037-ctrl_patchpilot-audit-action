@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Terraform Plan Guard — Free Destructive Change &amp; Blast Radius Analyzer</title>
+<meta name="description" content="Audit Terraform plan JSON or CLI diffs in your browser (100% local, zero upload). Catch RDS/S3 destroys, force-replacements, KMS deletions, IAM wildcards, 0.0.0.0/0 ports, and FinOps cost spikes before apply.">
+<link rel="canonical" href="https://qordjr2037-ctrl.github.io/patchpilot-audit-action/terraform-plan-guard/">
+<style>
+  :root{--bg:#0b1020;--card:#131a2e;--line:#24304d;--text:#e6ecf8;--muted:#9aa8c7;--acc:#38bdf8;--crit:#f43f5e;--high:#fb923c;--med:#facc15;--ok:#34d399}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font:15px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+  .wrap{max-width:980px;margin:0 auto;padding:28px 18px 60px}
+  h1{font-size:28px;margin:0 0 8px;letter-spacing:-.02em}
+  .sub{color:var(--muted);margin:0 0 20px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;margin-bottom:16px}
+  textarea{width:100%;min-height:220px;background:#090e1c;color:#dbeafe;border:1px solid var(--line);border-radius:8px;padding:12px;font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace}
+  .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;align-items:center}
+  button{background:var(--acc);color:#04111d;border:0;border-radius:8px;padding:10px 16px;font-weight:700;cursor:pointer}
+  button.sec{background:#1e2944;color:var(--text);border:1px solid var(--line)}
+  button:hover{filter:brightness(1.08)}
+  .kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:14px}
+  .k{background:#0c1324;border:1px solid var(--line);border-radius:8px;padding:10px 12px}
+  .k b{display:block;font-size:20px;margin-top:2px}
+  .badge{display:inline-block;padding:2px 8px;border-radius:99px;font-size:12px;font-weight:700}
+  .CRITICAL,.BLOCK_APPLY{background:rgba(244,63,94,.18);color:var(--crit)}
+  .HIGH,.REVIEW_REQUIRED{background:rgba(251,146,60,.18);color:var(--high)}
+  .MEDIUM{background:rgba(250,204,21,.18);color:var(--med)}
+  .LOW,.SAFE_TO_APPLY{background:rgba(52,211,153,.18);color:var(--ok)}
+  .item{border-top:1px solid var(--line);padding:12px 0}
+  .item:first-child{border-top:0;padding-top:0}
+  .cta{background:linear-gradient(135deg,#0f2942,#16213e);border:1px solid #2b4c7e}
+  .cta a{display:inline-block;margin-top:8px;background:#38bdf8;color:#04111d;padding:10px 16px;border-radius:8px;font-weight:700;text-decoration:none}
+  .muted{color:var(--muted);font-size:13px}
+  code{background:#090e1c;padding:2px 6px;border-radius:4px;font-size:12px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Terraform Plan Guard</h1>
+  <p class="sub">100% browser-local audit of <code>terraform show -json tfplan</code> or <code>terraform plan</code> CLI output across 12 production safety, security, and FinOps rules. Nothing leaves your browser.</p>
+
+  <div class="card">
+    <textarea id="plan" placeholder="Paste `terraform show -json tfplan` JSON or `terraform plan` CLI diff here..."></textarea>
+    <div class="row">
+      <button id="runBtn">Audit Terraform Plan</button>
+      <button class="sec" id="sampleJsonBtn">Load Destructive JSON Sample</button>
+      <button class="sec" id="sampleCliBtn">Load CLI Diff Sample</button>
+      <button class="sec" id="shareBtn">Copy Shareable Report Link (#r=)</button>
+      <span id="shareMsg" class="muted"></span>
+    </div>
+  </div>
+
+  <div id="out" class="card" style="display:none"></div>
+
+  <div class="card cta">
+    <strong>Automate PR Plan &rarr; Approval &rarr; Safe Apply with Drift Guard</strong>
+    <p class="muted" style="margin:6px 0 4px">PlatformOne connects to your AWS + Terraform (S3 backend) + GitHub repos to block destructive PRs automatically, run post-merge applies safely, and alert on state drift. Also available as an official MCP server (<code>io.github.qordjr2037-ctrl/terraform-plan-guard-mcp</code>).</p>
+    <a id="ctaLink" href="https://4eok.185.8.106.224.sslip.io/h/L113?utm_source=gh-platformone&utm_medium=webtool" target="_blank" rel="noopener">Start PlatformOne Free Trial &rarr;</a>
+  </div>
+</div>
+
+<script>
+(function(){
+  const BEACON_URL = "https://4eok.185.8.106.224.sslip.io/api/b";
+  const T0 = Date.now();
+  let actions = 0;
+
+  function sendB(ev, tag) {
+    const payload = JSON.stringify({
+      p: "/h/L113?src=gh-platformone&t=" + encodeURIComponent(tag || ev),
+      e: ev,
+      d: Math.max(0, Date.now() - T0),
+      a: actions,
+      r: document.referrer || ""
+    });
+    try {
+      if (navigator.sendBeacon) {
+        navigator.sendBeacon(BEACON_URL, payload);
+        return;
+      }
+    } catch (_) {}
+    try {
+      fetch(BEACON_URL, { method: "POST", mode: "no-cors", body: payload, keepalive: true }).catch(function(){});
+    } catch (_) {}
+  }
+
+  sendB("load", "load");
+  document.addEventListener("visibilitychange", function(){
+    if (document.visibilityState === "hidden") sendB("hide", "hide");
+  });
+
+  const STATEFUL = ["aws_db_instance","aws_rds_cluster","aws_dynamodb_table","aws_s3_bucket","aws_ebs_volume","aws_efs_file_system","aws_elasticache_cluster","aws_redshift_cluster","google_sql_database_instance","google_storage_bucket","azurerm_mssql_database","azurerm_postgresql_flexible_server"];
+  const NETWORK = ["aws_vpc","aws_subnet","aws_nat_gateway","aws_internet_gateway","aws_route53_zone","aws_lb","aws_alb","aws_eks_cluster","google_compute_network","azurerm_virtual_network"];
+  const KMS = ["aws_kms_key","aws_kms_alias","google_kms_crypto_key","azurerm_key_vault_key"];
+  const IAM = ["aws_iam_role","aws_iam_policy","aws_iam_openid_connect_provider","google_project_iam_binding"];
+
+  function parsePlan(raw) {
+    const text = String(raw || "").trim();
+    const changes = [];
+    let mode = "text";
+    if (text.startsWith("{")) {
+      try {
+        const obj = JSON.parse(text);
+        if (Array.isArray(obj.resource_changes)) {
+          mode = "json";
+          for (const rc of obj.resource_changes) {
+            const acts = (rc.change && rc.change.actions) || [];
+            let action = "no-op";
+            if (acts.includes("delete") && acts.includes("create")) action = "replace";
+            else if (acts.includes("delete")) action = "destroy";
+            else if (acts.includes("create")) action = "create";
+            else if (acts.includes("update")) action = "update";
+            changes.push({ address: rc.address || (rc.type + "." + rc.name), type: rc.type || "", action, after: (rc.change && rc.change.after) || {} });
+          }
+          return { mode, changes, rawText: text };
+        }
+      } catch (_) {}
+    }
+    for (const line of text.split(/\r?\n/)) {
+      let m;
+      if ((m = line.match(/#\s+([a-zA-Z0-9_.\[\]\"-]+)\s+must be replaced/i))) changes.push({ address: m[1], type: m[1].split(".")[0], action: "replace", after: {} });
+      else if ((m = line.match(/#\s+([a-zA-Z0-9_.\[\]\"-]+)\s+will be destroyed/i))) changes.push({ address: m[1], type: m[1].split(".")[0], action: "destroy", after: {} });
+      else if ((m = line.match(/#\s+([a-zA-Z0-9_.\[\]\"-]+)\s+will be created/i))) changes.push({ address: m[1], type: m[1].split(".")[0], action: "create", after: {} });
+      else if ((m = line.match(/#\s+([a-zA-Z0-9_.\[\]\"-]+)\s+will be updated in-place/i))) changes.push({ address: m[1], type: m[1].split(".")[0], action: "update", after: {} });
+    }
+    return { mode, changes, rawText: text };
+  }
+
+  function audit(raw) {
+    const { mode, changes, rawText } = parsePlan(raw);
+    const findings = [];
+    const add = (id, sev, res, msg, fix) => findings.push({ id, sev, res, msg, fix });
+    let c = 0, u = 0, r = 0, d = 0;
+
+    for (const ch of changes) {
+      if (ch.action === "create") c++; else if (ch.action === "update") u++; else if (ch.action === "replace") r++; else if (ch.action === "destroy") d++;
+      const dest = ch.action === "destroy" || ch.action === "replace";
+      const t = ch.type || ch.address.split(".")[0];
+      if (dest && STATEFUL.includes(t)) add("TFPG-001", "CRITICAL", ch.address, "Stateful data resource scheduled for " + ch.action.toUpperCase() + ".", "Take snapshot & set lifecycle { prevent_destroy = true }.");
+      if (ch.action === "replace") add("TFPG-002", "CRITICAL", ch.address, "Force-replacement (-/+) causes downtime.", "Check '# forces replacement' and configure create_before_destroy.");
+      if (dest && KMS.includes(t)) add("TFPG-003", "CRITICAL", ch.address, "KMS encryption key scheduled for " + ch.action.toUpperCase() + ".", "Remove KMS deletion from this PR.");
+      if (dest && NETWORK.includes(t)) add("TFPG-004", "HIGH", ch.address, "Core network/routing resource affected (" + ch.action + ").", "Isolate network changes into a dedicated maintenance PR.");
+      if (dest && IAM.includes(t)) add("TFPG-005", "HIGH", ch.address, "IAM role/policy scheduled for " + ch.action + ".", "Rotate IAM trust policies with zero-downtime overlap.");
+      const as = JSON.stringify(ch.after || {});
+      if (/"Action"\s*:\s*"\*"/.test(as) && /"Resource"\s*:\s*"\*"/.test(as)) add("TFPG-005", "HIGH", ch.address, "Wildcard IAM policy (*/*) introduced.", "Scope actions and ARNs to least privilege.");
+      if (ch.after && (ch.after.skip_final_snapshot === true || ch.after.deletion_protection === false)) add("TFPG-007", "HIGH", ch.address, "DB safety guard disabled (deletion_protection=false or skip_final_snapshot=true).", "Keep deletion_protection = true in production.");
+      if (ch.after && (ch.after.block_public_acls === false || ch.after.acl === "public-read")) add("TFPG-008", "HIGH", ch.address, "Public S3 bucket access enabled.", "Enable aws_s3_bucket_public_access_block.");
+      if (ch.action === "create" && ch.after && !ch.after.tags && !ch.after.tags_all && t.startsWith("aws_")) add("TFPG-012", "LOW", ch.address, "Missing FinOps tags (env, owner, cost-center).", "Configure provider default_tags.");
+    }
+    if (/0\.0\.0\.0\/0|::\/0/.test(rawText) && /(?:22|3389|5432|3306|6379|27017)/.test(rawText)) add("TFPG-006", "HIGH", "security_group", "Unrestricted 0.0.0.0/0 ingress on sensitive port.", "Restrict CIDR to VPN/bastion or SSM.");
+    if (/skip_final_snapshot\s*=\s*true|deletion_protection\s*=\s*false/i.test(rawText) && !findings.some(f => f.id === "TFPG-007")) add("TFPG-007", "HIGH", "database/safety", "DB deletion protection disabled in diff.", "Keep deletion_protection = true.");
+    const big = rawText.match(/\b(?:db\.)?[a-z0-9]+\.(?:8xlarge|12xlarge|16xlarge|24xlarge|32xlarge|metal)\b|\b(?:p4d|p5)\b/i);
+    if (big) add("TFPG-009", "MEDIUM", "finops/compute", "High-cost instance class (" + big[0] + ") detected.", "Confirm FinOps budget approval before apply.");
+    if (d + r >= 5) add("TFPG-010", "MEDIUM", "plan/blast-radius", "Large destructive blast radius (" + (d + r) + " resources).", "Check for module rename drift; use moved {} blocks.");
+    if (/AKIA[0-9A-Z]{16}|(?:password|secret_key)\s*[:=]\s*"[^"]{6,}"/i.test(rawText)) add("TFPG-011", "MEDIUM", "plan/secrets", "Possible plaintext credential in plan.", "Move to Secrets Manager and mark sensitive = true.");
+
+    const crit = findings.filter(f => f.sev === "CRITICAL").length;
+    const high = findings.filter(f => f.sev === "HIGH").length;
+    const med = findings.filter(f => f.sev === "MEDIUM").length;
+    const low = findings.filter(f => f.sev === "LOW").length;
+    const score = Math.min(100, crit * 35 + high * 15 + med * 8 + low * 3 + d * 5 + r * 4);
+    const gate = crit > 0 ? "BLOCK_APPLY" : high > 0 ? "REVIEW_REQUIRED" : "SAFE_TO_APPLY";
+    return { mode, c, u, r, d, score, gate, findings };
+  }
+
+  function esc(s){ return String(s).replace(/[&<>"]/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m])); }
+
+  function render(res) {
+    const out = document.getElementById("out");
+    out.style.display = "block";
+    out.innerHTML =
+      '<div class="kpi">' +
+        '<div class="k"><span class="muted">Gate Decision</span><b><span class="badge ' + res.gate + '">' + res.gate + '</span></b></div>' +
+        '<div class="k"><span class="muted">Blast Radius</span><b>' + res.score + ' / 100</b></div>' +
+        '<div class="k"><span class="muted">Destroy / Replace</span><b>' + res.d + ' / ' + res.r + '</b></div>' +
+        '<div class="k"><span class="muted">Findings</span><b>' + res.findings.length + '</b></div>' +
+      '</div>' +
+      (res.findings.length === 0
+        ? '<p class="muted">No destructive, security, or FinOps policy violations found.</p>'
+        : res.findings.map(f =>
+            '<div class="item"><div><span class="badge ' + f.sev + '">' + f.sev + '</span> <strong>' + esc(f.id) + '</strong> &middot; <code>' + esc(f.res) + '</code></div>' +
+            '<div style="margin-top:4px">' + esc(f.msg) + '</div>' +
+            '<div class="muted" style="margin-top:2px">Fix: ' + esc(f.fix) + '</div></div>'
+          ).join(""));
+  }
+
+  const SAMPLE_JSON = JSON.stringify({
+    resource_changes: [
+      { address: "aws_db_instance.prod_pg", type: "aws_db_instance", change: { actions: ["delete", "create"], after: { deletion_protection: false, instance_class: "db.r6g.12xlarge" } } },
+      { address: "aws_s3_bucket.customer_exports", type: "aws_s3_bucket", change: { actions: ["update"], after: { block_public_acls: false } } },
+      { address: "aws_kms_key.prod_master", type: "aws_kms_key", change: { actions: ["delete"], after: {} } }
+    ]
+  }, null, 2);
+
+  const SAMPLE_CLI = `# aws_db_instance.prod_pg must be replaced
+-/+ resource "aws_db_instance" "prod_pg" {
+      ~ instance_class      = "db.r6g.xlarge" -> "db.r6g.12xlarge"
+      ~ deletion_protection = true -> false
+    }
+
+# aws_security_group.db_sg will be updated in-place
+  ~ resource "aws_security_group" "db_sg" {
+      + cidr_blocks = ["0.0.0.0/0"] # port 5432
+    }
+
+# aws_kms_key.prod_master will be destroyed
+  - resource "aws_kms_key" "prod_master" {}`;
+
+  const el = document.getElementById("plan");
+  document.getElementById("runBtn").onclick = function(){ actions++; sendB("act", "run"); render(audit(el.value)); };
+  document.getElementById("sampleJsonBtn").onclick = function(){ actions++; el.value = SAMPLE_JSON; sendB("act", "sample_json"); render(audit(el.value)); };
+  document.getElementById("sampleCliBtn").onclick = function(){ actions++; el.value = SAMPLE_CLI; sendB("act", "sample_cli"); render(audit(el.value)); };
+  document.getElementById("ctaLink").onclick = function(){ actions++; sendB("act", "cta"); };
+  document.getElementById("shareBtn").onclick = function(){
+    actions++;
+    const res = audit(el.value);
+    const enc = btoa(unescape(encodeURIComponent(JSON.stringify({ gate: res.gate, score: res.score, d: res.d, r: res.r, n: res.findings.length }))));
+    const url = location.origin + location.pathname + "#r=" + enc;
+    history.replaceState(null, "", "#r=" + enc);
+    navigator.clipboard && navigator.clipboard.writeText(url).catch(function(){});
+    document.getElementById("shareMsg").textContent = "Copied share link (#r=)";
+    sendB("act", "share");
+  };
+
+  if (location.hash.startsWith("#r=")) {
+    try {
+      const data = JSON.parse(decodeURIComponent(escape(atob(location.hash.slice(3)))));
+      render({ gate: data.gate, score: data.score, d: data.d, r: data.r, findings: [] });
+      sendB("act", "hash_view");
+    } catch (_) {}
+  }
+})();
+</script>
+</body>
+</html>

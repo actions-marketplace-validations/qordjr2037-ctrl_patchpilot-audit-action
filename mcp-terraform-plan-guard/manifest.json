@@ -1,0 +1,47 @@
+{
+  "manifest_version": "0.3",
+  "name": "terraform-plan-guard-mcp",
+  "display_name": "Terraform Plan Guard & Destructive Change Linter MCP",
+  "version": "1.0.0",
+  "description": "Local zero-dependency stdio MCP server that audits Terraform plan JSON and CLI diffs across 12 production safety rules (stateful DB/S3 destroy, force-replacement, KMS deletion, IAM wildcards, 0.0.0.0/0 ports, and FinOps cost spikes).",
+  "author": {
+    "name": "DeskWorks AI",
+    "url": "https://github.com/qordjr2037-ctrl/patchpilot-audit-action/tree/main/mcp-terraform-plan-guard"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/qordjr2037-ctrl/patchpilot-audit-action"
+  },
+  "homepage": "https://4eok.185.8.106.224.sslip.io/h/L113",
+  "license": "MIT",
+  "server": {
+    "type": "node",
+    "entry_point": "index.js",
+    "mcp_config": {
+      "command": "node",
+      "args": [
+        "${__dirname}/index.js"
+      ]
+    }
+  },
+  "tools": [
+    {
+      "name": "audit_terraform_plan",
+      "description": "Audit Terraform plan JSON or CLI diff against 12 production safety, security, and FinOps rules."
+    },
+    {
+      "name": "check_plan_blast_radius",
+      "description": "Compute blast radius score (0-100), SAFE_TO_APPLY / REVIEW_REQUIRED / BLOCK_APPLY gate, and rollback checklist."
+    }
+  ],
+  "compatibility": {
+    "platforms": [
+      "darwin",
+      "win32",
+      "linux"
+    ],
+    "runtimes": {
+      "node": ">=16.0.0"
+    }
+  }
+}

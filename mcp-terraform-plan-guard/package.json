@@ -1,0 +1,25 @@
+{
+  "name": "terraform-plan-guard-mcp",
+  "version": "1.0.0",
+  "description": "Zero-dependency local stdio MCP server that audits Terraform plan JSON/diff outputs for destructive changes, force-replacements, KMS/DB data loss, IAM wildcards, and FinOps cost spikes across 12 rules.",
+  "main": "index.js",
+  "bin": {
+    "terraform-plan-guard-mcp": "./index.js"
+  },
+  "license": "MIT",
+  "keywords": [
+    "mcp",
+    "terraform",
+    "terraform-plan",
+    "iac",
+    "devops",
+    "platform-engineering",
+    "finops",
+    "drift"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/qordjr2037-ctrl/patchpilot-audit-action.git",
+    "directory": "mcp-terraform-plan-guard"
+  }
+}

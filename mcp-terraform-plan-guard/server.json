@@ -1,0 +1,22 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.qordjr2037-ctrl/terraform-plan-guard-mcp",
+  "title": "Terraform Plan Guard & Destructive Change Linter MCP",
+  "description": "Local stdio MCP server to audit Terraform plan JSON/diffs for DB/S3 destroy, force-replace, KMS deletion, IAM wildcards & cost spikes (12 rules).",
+  "repository": {
+    "url": "https://github.com/qordjr2037-ctrl/patchpilot-audit-action",
+    "source": "github",
+    "subfolder": "mcp-terraform-plan-guard"
+  },
+  "version": "1.0.0",
+  "packages": [
+    {
+      "registryType": "mcpb",
+      "identifier": "https://github.com/qordjr2037-ctrl/patchpilot-audit-action/releases/download/terraform-plan-guard-mcp-v1.0.0/terraform-plan-guard-mcp-1.0.0.mcpb",
+      "fileSha256": "7f778775fae75bb53e91e945960d937c470ab2c2d103e582e4f504478aa138ce",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}
