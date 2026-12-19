@@ -1,0 +1,41 @@
+{
+  "manifest_version": "0.3",
+  "name": "terraform-security-mcp",
+  "display_name": "CloudShield Terraform Security Scanner MCP",
+  "version": "1.0.0",
+  "description": "Local stdio MCP server that scans Terraform (.tf) files for high-risk AWS misconfigurations and returns severity-ranked Terraform fixes.",
+  "author": {
+    "name": "DeskWorks AI",
+    "url": "https://github.com/qordjr2037-ctrl/patchpilot-audit-action"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/qordjr2037-ctrl/patchpilot-audit-action"
+  },
+  "homepage": "https://4eok.185.8.106.224.sslip.io/h/L114?utm_source=terraform-security-mcp",
+  "license": "MIT",
+  "server": {
+    "type": "node",
+    "entry_point": "index.js",
+    "mcp_config": {
+      "command": "node",
+      "args": ["${__dirname}/index.js"]
+    }
+  },
+  "tools": [
+    {
+      "name": "scan_terraform_hcl",
+      "description": "Scan Terraform HCL (.tf) content for AWS security misconfigurations and return severity-ranked Terraform fixes."
+    },
+    {
+      "name": "scan_terraform_dir",
+      "description": "Recursively scan a local Terraform directory for AWS security misconfigurations."
+    }
+  ],
+  "compatibility": {
+    "platforms": ["darwin", "win32", "linux"],
+    "runtimes": {
+      "node": ">=16.0.0"
+    }
+  }
+}

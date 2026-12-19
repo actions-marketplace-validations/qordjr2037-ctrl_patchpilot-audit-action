@@ -1,0 +1,7 @@
+{
+  "name": "terraform-security-mcp",
+  "version": "1.0.0",
+  "description": "Zero-dependency local stdio MCP server for AWS Terraform (.tf) security scanning and remediation.",
+  "main": "index.js",
+  "license": "MIT"
+}

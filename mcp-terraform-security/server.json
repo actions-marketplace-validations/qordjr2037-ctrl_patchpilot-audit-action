@@ -1,0 +1,22 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.qordjr2037-ctrl/terraform-security-mcp",
+  "title": "CloudShield Terraform Security Scanner MCP",
+  "description": "Local stdio MCP server scanning Terraform (.tf) for AWS security risks with ranked fixes.",
+  "repository": {
+    "url": "https://github.com/qordjr2037-ctrl/patchpilot-audit-action",
+    "source": "github",
+    "subfolder": "mcp-terraform-security"
+  },
+  "version": "1.0.0",
+  "packages": [
+    {
+      "registryType": "mcpb",
+      "identifier": "https://github.com/qordjr2037-ctrl/patchpilot-audit-action/releases/download/terraform-security-mcp-v1.0.0/terraform-security-mcp-1.0.0.mcpb",
+      "fileSha256": "b67603a4d19ea50dc21f7e2da52349ee3c23de6ff3e1f3c9a22b24f072b69b00",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}
