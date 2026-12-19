@@ -1,0 +1,41 @@
+{
+  "manifest_version": "0.3",
+  "name": "npm-audit-triage-mcp",
+  "display_name": "npm Audit Triage & Upgrade Planner MCP",
+  "version": "1.0.0",
+  "description": "Local stdio MCP server that turns npm audit --json into a severity-sorted triage table separating safe fixes, breaking major upgrades, and transitive overrides.",
+  "author": {
+    "name": "DeskWorks AI",
+    "url": "https://github.com/qordjr2037-ctrl/patchpilot-audit-action"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/qordjr2037-ctrl/patchpilot-audit-action"
+  },
+  "homepage": "https://qordjr2037-ctrl.github.io/patchpilot-audit-action/",
+  "license": "MIT",
+  "server": {
+    "type": "node",
+    "entry_point": "index.js",
+    "mcp_config": {
+      "command": "node",
+      "args": ["${__dirname}/index.js"]
+    }
+  },
+  "tools": [
+    {
+      "name": "triage_npm_audit_json",
+      "description": "Parse npm audit --json output into a severity-sorted triage table separating safe fixes, breaking major upgrades, and transitive overrides."
+    },
+    {
+      "name": "triage_npm_project",
+      "description": "Run npm audit --json locally in a Node.js project folder and return a structured triage report and safe upgrade order."
+    }
+  ],
+  "compatibility": {
+    "platforms": ["darwin", "win32", "linux"],
+    "runtimes": {
+      "node": ">=16.0.0"
+    }
+  }
+}

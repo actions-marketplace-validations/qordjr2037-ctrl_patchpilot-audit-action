@@ -50,6 +50,13 @@ Prints the order to apply the fixes: `npm audit fix` first, then each non-breaki
 | minimist | critical | <=0.2.3 | major upgrade: minimist@1.2.8 | Prototype Pollution in minimist |
 | lodash | high | <=4.17.23 | upgrade: lodash@4.18.1 | Command Injection in lodash |
 
+## MCP server (Claude Desktop / Claude Code / Cursor)
+
+Listed in the official MCP Registry as `io.github.qordjr2037-ctrl/npm-audit-triage-mcp`. Exposes two local zero-dependency stdio tools (`triage_npm_audit_json`, `triage_npm_project`) so coding agents can separate safe `npm audit fix` updates from breaking major upgrades and transitive `overrides` before editing `package.json`:
+
+- **Claude Desktop (`.mcpb` one-click bundle)**: download `npm-audit-triage-mcp-1.0.0.mcpb` from [Releases](https://github.com/qordjr2037-ctrl/patchpilot-audit-action/releases/tag/npm-audit-triage-mcp-v1.0.0).
+- **Claude Code / Cursor**: `claude mcp add npm-audit-triage -- npx -y -p github:qordjr2037-ctrl/patchpilot-audit-action npm-audit-triage-mcp`
+
 ## Major upgrades that break the build
 
 This action only reports. When a fix needs a major upgrade and your code breaks, [PatchPilot](https://4eok.185.8.106.224.sslip.io/h/O108?utm_source=npm&utm_medium=readme&utm_campaign=audit-summary) (paid, made with AI) opens a pull request that upgrades the package, changes the code that broke, and waits for your CI to pass.

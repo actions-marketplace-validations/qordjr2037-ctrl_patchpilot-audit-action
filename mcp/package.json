@@ -1,0 +1,13 @@
+{
+  "name": "npm-audit-triage-mcp",
+  "version": "1.0.0",
+  "description": "Local stdio MCP server that triages npm audit --json output into safe fixes, breaking major upgrades, and transitive overrides.",
+  "main": "index.js",
+  "bin": {
+    "npm-audit-triage-mcp": "index.js"
+  },
+  "license": "MIT",
+  "engines": {
+    "node": ">=16"
+  }
+}

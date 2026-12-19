@@ -1,0 +1,22 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.qordjr2037-ctrl/npm-audit-triage-mcp",
+  "title": "npm Audit Triage & Upgrade Planner MCP",
+  "description": "Local stdio MCP server that turns npm audit --json into a severity-sorted triage table separating safe fixes, breaking major upgrades, and transitive overrides.",
+  "repository": {
+    "url": "https://github.com/qordjr2037-ctrl/patchpilot-audit-action",
+    "source": "github",
+    "subfolder": "mcp"
+  },
+  "version": "1.0.0",
+  "packages": [
+    {
+      "registryType": "mcpb",
+      "identifier": "https://github.com/qordjr2037-ctrl/patchpilot-audit-action/releases/download/npm-audit-triage-mcp-v1.0.0/npm-audit-triage-mcp-1.0.0.mcpb",
+      "fileSha256": "a357146cba2a805862a1bbf0941ba5716ddf835b5718e8fbc04165026dcb749c",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}

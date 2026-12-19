@@ -3,12 +3,14 @@
   "version": "1.1.0",
   "description": "npm audit as a readable table (severity, fixed version, which fixes need a breaking major upgrade) plus an ordered upgrade plan with --plan",
   "bin": {
-    "patchpilot-audit": "cli.js"
+    "patchpilot-audit": "cli.js",
+    "npm-audit-triage-mcp": "mcp/index.js"
   },
   "files": [
     "cli.js",
     "summary.js",
     "plan.js",
+    "mcp/index.js",
     "README.md",
     "LICENSE"
   ],
