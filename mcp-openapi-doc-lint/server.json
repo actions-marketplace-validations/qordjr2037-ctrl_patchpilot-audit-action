@@ -1,0 +1,22 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.qordjr2037-ctrl/openapi-doc-lint-mcp",
+  "title": "OpenAPI & SDK Documentation Quality Linter MCP",
+  "description": "Local stdio MCP server to lint OpenAPI 3.x/Swagger JSON specs for missing docs, error codes, and examples.",
+  "repository": {
+    "url": "https://github.com/qordjr2037-ctrl/patchpilot-audit-action",
+    "source": "github",
+    "subfolder": "mcp-openapi-doc-lint"
+  },
+  "version": "1.0.0",
+  "packages": [
+    {
+      "registryType": "mcpb",
+      "identifier": "https://github.com/qordjr2037-ctrl/patchpilot-audit-action/releases/download/openapi-doc-lint-mcp-v1.0.0/openapi-doc-lint-mcp-1.0.0.mcpb",
+      "fileSha256": "3be942f2fd4d7e185516984b5bcbb1384a2c9fbcef1af81b354be59860e49ca1",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}

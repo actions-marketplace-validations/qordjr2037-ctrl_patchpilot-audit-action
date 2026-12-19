@@ -1,12 +1,37 @@
 {
   "name": "prompt-eval-mcp",
   "version": "1.0.0",
-  "description": "Local stdio MCP server for LLM prompt injection red-teaming and baseline-vs-candidate regression evaluation.",
+  "description": "Local stdio MCP server & CLI to audit LLM system prompts for OWASP LLM Top-10 injection risks and generate 12-case red-team evaluation suites.",
+  "mcpName": "io.github.qordjr2037-ctrl/prompt-eval-mcp",
   "main": "index.js",
   "bin": {
     "prompt-eval-mcp": "index.js"
   },
+  "files": [
+    "index.js",
+    "README.md",
+    "LICENSE"
+  ],
   "license": "MIT",
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "modelcontextprotocol",
+    "llm",
+    "prompt-injection",
+    "red-team",
+    "eval",
+    "owasp-llm",
+    "ai-security"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/qordjr2037-ctrl/patchpilot-audit-action.git",
+    "directory": "mcp-prompt-eval"
+  },
+  "homepage": "https://4eok.185.8.106.224.sslip.io/h/L119",
   "author": "DeskWorks AI",
-  "homepage": "https://4eok.185.8.106.224.sslip.io/h/L119"
+  "engines": {
+    "node": ">=16.0.0"
+  }
 }

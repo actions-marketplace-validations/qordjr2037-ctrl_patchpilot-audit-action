@@ -1,9 +1,9 @@
 {
   "manifest_version": "0.3",
   "name": "prompt-eval-mcp",
-  "display_name": "LLM Prompt Injection & Regression Eval MCP",
+  "display_name": "LLM Prompt Security Linter & Red-Team Eval MCP",
   "version": "1.0.0",
-  "description": "Local stdio MCP server to audit system prompts and user inputs for prompt injection, jailbreaks, and PII/secret leaks, and run offline LLM regression checks.",
+  "description": "Local stdio MCP server that audits LLM system prompts for 10 OWASP LLM Top-10 risks and generates tailored 12-case red-team evaluation suites.",
   "author": {
     "name": "DeskWorks AI",
     "url": "https://github.com/qordjr2037-ctrl/patchpilot-audit-action"
@@ -24,12 +24,12 @@
   },
   "tools": [
     {
-      "name": "audit_prompt_injection",
-      "description": "Audit a system prompt and user/test inputs offline for prompt injection, jailbreak, delimiter spoofing, PII, and credential-leak vulnerabilities."
+      "name": "audit_llm_prompt",
+      "description": "Audit an LLM system prompt against 10 OWASP LLM Top-10 security & grounding rules."
     },
     {
-      "name": "evaluate_llm_regression",
-      "description": "Compare baseline vs candidate LLM outputs across test cases for required terms, forbidden terms, JSON validity, and length drift."
+      "name": "generate_redteam_suite",
+      "description": "Generate a 12-case OWASP LLM Top-10 red-team evaluation suite for an LLM feature."
     }
   ],
   "compatibility": {

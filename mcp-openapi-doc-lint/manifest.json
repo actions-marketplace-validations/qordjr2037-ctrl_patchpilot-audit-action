@@ -1,0 +1,41 @@
+{
+  "manifest_version": "0.3",
+  "name": "openapi-doc-lint-mcp",
+  "display_name": "OpenAPI & SDK Documentation Quality Linter MCP",
+  "version": "1.0.0",
+  "description": "Local stdio MCP server that audits OpenAPI 3.x/Swagger JSON specs for missing operationIds, descriptions, auth schemes, 4xx/5xx error responses, and payload examples.",
+  "author": {
+    "name": "DeskWorks AI",
+    "url": "https://github.com/qordjr2037-ctrl/patchpilot-audit-action"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/qordjr2037-ctrl/patchpilot-audit-action"
+  },
+  "homepage": "https://4eok.185.8.106.224.sslip.io/h/O116",
+  "license": "MIT",
+  "server": {
+    "type": "node",
+    "entry_point": "index.js",
+    "mcp_config": {
+      "command": "node",
+      "args": ["${__dirname}/index.js"]
+    }
+  },
+  "tools": [
+    {
+      "name": "lint_openapi_docs",
+      "description": "Lint an OpenAPI 3.x/Swagger JSON spec against 8 documentation completeness rules."
+    },
+    {
+      "name": "openapi_doc_coverage",
+      "description": "Generate a per-endpoint documentation readiness matrix for an OpenAPI spec."
+    }
+  ],
+  "compatibility": {
+    "platforms": ["darwin", "win32", "linux"],
+    "runtimes": {
+      "node": ">=16.0.0"
+    }
+  }
+}
