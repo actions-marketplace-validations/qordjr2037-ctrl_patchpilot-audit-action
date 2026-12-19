@@ -1,0 +1,22 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.qordjr2037-ctrl/sso-oidc-lint-mcp",
+  "title": "SAML / OIDC / JWT & SCIM Security Linter MCP",
+  "description": "Local stdio MCP server to audit SAML 2.0 XML, OIDC, JWT & SCIM v2 configs (12 security rules).",
+  "repository": {
+    "url": "https://github.com/qordjr2037-ctrl/patchpilot-audit-action",
+    "source": "github",
+    "subfolder": "mcp-sso-oidc-lint"
+  },
+  "version": "1.0.0",
+  "packages": [
+    {
+      "registryType": "mcpb",
+      "identifier": "https://github.com/qordjr2037-ctrl/patchpilot-audit-action/releases/download/sso-oidc-lint-mcp-v1.0.0/sso-oidc-lint-mcp-1.0.0.mcpb",
+      "fileSha256": "e72dfb1fa1a205edfa12a6f302ea5dfd2ab2f956ab12a73890c2054f366430c6",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}

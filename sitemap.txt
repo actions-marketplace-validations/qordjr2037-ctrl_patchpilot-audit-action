@@ -322,3 +322,4 @@ https://qordjr2037-ctrl.github.io/patchpilot-audit-action/fixes/tar-cve-2026-598
 https://qordjr2037-ctrl.github.io/patchpilot-audit-action/fixes/brace-expansion-cve-2026-13149-fix/
 https://qordjr2037-ctrl.github.io/patchpilot-audit-action/fixes/js-yaml-cve-2026-84375-fix/
 https://qordjr2037-ctrl.github.io/patchpilot-audit-action/ci-failure-triage/
+https://qordjr2037-ctrl.github.io/patchpilot-audit-action/sso-oidc-lint/

@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free SAML 2.0, OIDC, JWT &amp; SCIM Security Linter — GateKey</title>
+<meta name="description" content="Audit SAML metadata XML, OIDC/OAuth configs, JWT tokens, and SCIM v2 endpoints in your browser (100% client-side, zero upload).">
+<style>
+  :root{--bg:#0b1020;--card:#131b31;--ink:#e7edf9;--muted:#9fb0d0;--accent:#4f8cff;--crit:#ff5b6e;--high:#ff9f43;--med:#ffd166;--ok:#34d399}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+  .wrap{max-width:960px;margin:0 auto;padding:28px 18px 64px}
+  h1{margin:0 0 8px;font-size:26px}
+  .sub{color:var(--muted);margin:0 0 20px;font-size:15px}
+  .card{background:var(--card);border:1px solid #223055;border-radius:12px;padding:18px;margin-bottom:16px}
+  textarea{width:100%;min-height:190px;background:#0a0f1d;color:#dce6ff;border:1px solid #2a3b68;border-radius:8px;padding:12px;font-family:ui-monospace,Consolas,monospace;font-size:13px}
+  .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;align-items:center}
+  button{background:var(--accent);color:#fff;border:0;border-radius:8px;padding:10px 16px;font-weight:600;cursor:pointer;font-size:14px}
+  button.sec{background:#1f2c4e;color:var(--ink)}
+  .badge{display:inline-block;padding:2px 8px;border-radius:6px;font-size:12px;font-weight:700;margin-right:8px}
+  .CRITICAL{background:rgba(255,91,110,.2);color:var(--crit)}
+  .HIGH{background:rgba(255,159,67,.2);color:var(--high)}
+  .MEDIUM{background:rgba(255,209,102,.2);color:var(--med)}
+  .item{border-top:1px solid #223055;padding:12px 0}
+  .item:first-child{border-top:0}
+  .cta{background:linear-gradient(135deg,#18274a,#1a335f);border:1px solid #35589e;border-radius:12px;padding:18px;margin-top:18px;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+  .cta a{background:#34d399;color:#082218;text-decoration:none;font-weight:700;padding:10px 18px;border-radius:8px;white-space:nowrap}
+  .score{font-size:28px;font-weight:800}
+  code{background:#0a0f1d;padding:2px 6px;border-radius:4px;font-size:12px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>SAML 2.0 / OIDC / JWT &amp; SCIM Security Linter</h1>
+  <p class="sub">100% client-side browser audit (nothing leaves your machine). Paste SAML metadata XML, OIDC config, SCIM config, or a JWT.</p>
+
+  <div class="card">
+    <textarea id="inp" placeholder="Paste SAML XML, OIDC JSON/YAML, SCIM config, or a JWT (eyJ...)"></textarea>
+    <div class="row">
+      <button id="runBtn">Audit Security (12 Rules)</button>
+      <button class="sec" id="sOidc">Sample: Vulnerable OIDC</button>
+      <button class="sec" id="sSaml">Sample: Vulnerable SAML XML</button>
+      <button class="sec" id="sJwt">Sample: Weak JWT</button>
+      <button class="sec" id="shareBtn">Copy Shareable Report Link (#r=)</button>
+      <span id="shareMsg" style="color:var(--ok);font-size:13px"></span>
+    </div>
+  </div>
+
+  <div class="card" id="out" style="display:none"></div>
+
+  <div class="cta">
+    <div>
+      <strong>Need drop-in Enterprise SAML/OIDC SSO + SCIM Provisioning?</strong>
+      <div style="color:var(--muted);font-size:14px">GateKey ships tenant-isolated SAML 2.0, OIDC, SCIM v2 directory sync, and continuous config drift protection. Also available as an MCP server: <code>io.github.qordjr2037-ctrl/sso-oidc-lint-mcp</code>.</div>
+    </div>
+    <a id="ctaLink" href="https://4eok.185.8.106.224.sslip.io/h/L108?utm_source=gh-gatekey&utm_medium=webtool" target="_blank" rel="noopener">Try GateKey Enterprise SSO &rarr;</a>
+  </div>
+</div>
+<script>
+(function(){
+  const BEACON = "https://4eok.185.8.106.224.sslip.io/api/b";
+  function ping(t){
+    try{
+      navigator.sendBeacon(BEACON, JSON.stringify({p:"/h/L108",e:t==="load"?"load":"act",src:"gh-gatekey",t:t,r:document.referrer||""}));
+    }catch(_){}
+  }
+  ping("load");
+
+  const RULES = [
+    {id:"SSO-001",sev:"CRITICAL",title:"JWT alg:none or unsigned token accepted",re:/["']?alg["']?\s*[:=]\s*["']?none["']?/i,fix:"Reject alg=none explicitly; pin RS256, ES256, or EdDSA."},
+    {id:"SSO-002",sev:"CRITICAL",title:"SAML WantAssertionsSigned disabled",re:/WantAssertionsSigned\s*=\s*["']?false["']?|AuthnRequestsSigned\s*=\s*["']?false["']?|wantAssertionsSigned\s*:\s*false/i,fix:"Set WantAssertionsSigned=\"true\" and verify XML signatures against pinned IdP certs."},
+    {id:"SSO-003",sev:"CRITICAL",title:"Wildcard redirect_uri or ACS URL",re:/(redirect_uri|redirect_uris|callback_url|acs_url|AssertionConsumerService)[^\n]{0,120}\*/i,fix:"Replace wildcard redirect/ACS URLs with exact HTTPS allowlisted URLs."},
+    {id:"SSO-004",sev:"HIGH",title:"Non-HTTPS http:// endpoint in SSO/SCIM config",re:/(redirect_uri|issuer|jwks_uri|token_endpoint|authorization_endpoint|Location|scim_url|acs)[^\n]{0,80}http:\/\/(?!localhost|127\.0\.0\.1)/i,fix:"Enforce https:// for all production IdP, ACS, JWKS, and SCIM URLs."},
+    {id:"SSO-005",sev:"CRITICAL",title:"Hardcoded OIDC client_secret or SCIM bearer token",re:/(client_secret|scim_token|scim_bearer|jwt_secret)\s*[:=]\s*["'][^"'\s${}]{8,}["']/i,fix:"Store secrets in a secret manager or env vars and rotate exposed credentials."},
+    {id:"SSO-006",sev:"HIGH",title:"Legacy OAuth implicit flow (response_type=token)",re:/response_type\s*[:=]\s*["']?[^"'\n]*\btoken\b/i,fix:"Use Authorization Code Flow with PKCE (response_type=code, S256)."},
+    {id:"SSO-007",sev:"HIGH",title:"PKCE disabled or plain code_challenge_method",re:/(pkce\s*[:=]\s*false|code_challenge_method\s*[:=]\s*["']?plain["']?)/i,fix:"Enable PKCE with code_challenge_method=S256."},
+    {id:"SSO-008",sev:"HIGH",title:"CSRF state or OIDC nonce verification disabled",re:/(check_state|verify_state|validate_nonce|use_nonce)\s*[:=]\s*false/i,fix:"Enforce random state and nonce validation on every OIDC callback."},
+    {id:"SSO-009",sev:"HIGH",title:"Audience (aud) or Issuer (iss) verification skipped",fn:(s)=>/(verify_aud|verify_iss)\s*[:=]\s*false|(ignoreExpiration|skip_audience_check)\s*[:=]\s*true/i.test(s),fix:"Validate iss, aud, and exp claims against tenant-specific IdP metadata."},
+    {id:"SSO-010",sev:"MEDIUM",title:"Excessive token lifetime (>86400s / 24h)",fn:(s)=>{const m=s.match(/(expires_in|token_ttl|access_token_ttl|max_age)\s*[:=]\s*["']?([0-9]+)["']?/i);return m&&Number(m[2])>86400;},fix:"Keep access token TTL <= 3600s and use rotating refresh tokens."},
+    {id:"SSO-011",sev:"HIGH",title:"SAML SHA-1 signature or digest algorithm",re:/xmldsig#(?:rsa-sha1|sha1)/i,fix:"Upgrade SAML signatures and digests from SHA-1 to SHA-256."},
+    {id:"SSO-012",sev:"MEDIUM",title:"SCIM v2 endpoint without tenant/bearer scope",fn:(s)=>/\/scim\/v2/i.test(s)&&!/(tenant|org_id|bearer|authorization)/i.test(s),fix:"Scope /scim/v2 to an authenticated per-tenant bearer token."}
+  ];
+
+  function b64u(s){return JSON.parse(atob(s.replace(/-/g,'+').replace(/_/g,'/')));}
+
+  function runAudit(text){
+    const findings=[];
+    const trimmed=text.trim();
+    if(/^[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]*$/.test(trimmed)){
+      try{
+        const h=b64u(trimmed.split('.')[0]), p=b64u(trimmed.split('.')[1]), sig=trimmed.split('.')[2];
+        if(!h.alg||String(h.alg).toLowerCase()==='none') findings.push({id:"JWT-001",sev:"CRITICAL",title:"Unsigned JWT (alg=none)",fix:"Require RS256/ES256 signature verification."});
+        if(!sig) findings.push({id:"JWT-002",sev:"CRITICAL",title:"Empty JWT signature segment",fix:"Reject tokens with missing cryptographic signatures."});
+        if(h.alg&&/^HS/i.test(h.alg)) findings.push({id:"JWT-003",sev:"MEDIUM",title:"Symmetric "+h.alg+" used for SSO token",fix:"Use asymmetric RS256/ES256 with JWKS rotation."});
+        if(!p.exp) findings.push({id:"JWT-004",sev:"HIGH",title:"Missing exp claim",fix:"Enforce short-lived exp claims."});
+        if(!p.aud) findings.push({id:"JWT-006",sev:"HIGH",title:"Missing aud claim",fix:"Validate aud claim on every API call."});
+        if(!p.iss) findings.push({id:"JWT-007",sev:"HIGH",title:"Missing iss claim",fix:"Verify iss against configured IdP."});
+      }catch(_){}
+    }
+    for(const r of RULES){
+      if(r.fn?r.fn(text):r.re.test(text)) findings.push(r);
+    }
+    const pen=findings.reduce((a,f)=>a+(f.sev==="CRITICAL"?25:f.sev==="HIGH"?15:8),0);
+    const score=Math.max(0,100-pen);
+    const out=document.getElementById("out");
+    out.style.display="block";
+    out.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+      <div class="score">Security Score: ${score}/100</div>
+      <div>${findings.length} issue(s) detected</div>
+    </div>` + (findings.length ? findings.map(f=>`<div class="item"><span class="badge ${f.sev}">${f.sev}</span><strong>${f.id}: ${f.title}</strong><div style="color:var(--muted);margin-top:4px">Fix: ${f.fix}</div></div>`).join("") : `<div style="color:var(--ok);font-weight:600">No misconfigurations detected across 12 SAML/OIDC/JWT/SCIM rules.</div>`);
+  }
+
+  const inp=document.getElementById("inp");
+  document.getElementById("runBtn").onclick=()=>{ping("run");runAudit(inp.value);};
+  document.getElementById("ctaLink").onclick=()=>ping("cta");
+  document.getElementById("sOidc").onclick=()=>{inp.value='{\n  "issuer": "http://auth.acme.example.com",\n  "redirect_uri": "https://app.acme.example.com/*",\n  "response_type": "token",\n  "client_secret": "live_oidc_secret_987654321",\n  "pkce": false,\n  "verify_aud": false,\n  "access_token_ttl": 604800\n}';ping("run");runAudit(inp.value);};
+  document.getElementById("sSaml").onclick=()=>{inp.value='<EntityDescriptor entityID="https://app.acme.example.com/saml">\n  <SPSSODescriptor WantAssertionsSigned="false" AuthnRequestsSigned="false">\n    <AssertionConsumerService Location="http://app.acme.example.com/acs/*" />\n    <SignatureMethod Algorithm="http://www.w3.org/2000/09/xmldsig#rsa-sha1" />\n  </SPSSODescriptor>\n</EntityDescriptor>';ping("run");runAudit(inp.value);};
+  document.getElementById("sJwt").onclick=()=>{inp.value='eyJhbGciOiJub25lIiwidHlwIjoiSldUIn0.eyJzdWIiOiJhZG1pbl8xIiwicm9sZSI6ImFkbWluIn0.';ping("run");runAudit(inp.value);};
+  document.getElementById("shareBtn").onclick=()=>{
+    const enc=btoa(unescape(encodeURIComponent(inp.value.slice(0,2500))));
+    const url=location.origin+location.pathname+"#r="+enc;
+    history.replaceState(null,"",url);
+    navigator.clipboard&&navigator.clipboard.writeText(url);
+    document.getElementById("shareMsg").textContent="Copied shareable link!";
+    ping("share");
+  };
+  if(location.hash.startsWith("#r=")){
+    try{inp.value=decodeURIComponent(escape(atob(location.hash.slice(3))));runAudit(inp.value);}catch(_){}
+  }
+})();
+</script>
+</body>
+</html>

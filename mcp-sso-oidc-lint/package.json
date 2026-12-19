@@ -1,0 +1,13 @@
+{
+  "name": "sso-oidc-lint-mcp",
+  "version": "1.0.0",
+  "description": "Local zero-dependency stdio MCP server that audits SAML 2.0 XML, OIDC, JWT, and SCIM v2 configs across 12 enterprise auth security rules.",
+  "main": "index.js",
+  "bin": {
+    "sso-oidc-lint-mcp": "index.js"
+  },
+  "scripts": {
+    "test": "node test.js"
+  },
+  "license": "MIT"
+}

@@ -1,0 +1,47 @@
+{
+  "manifest_version": "0.3",
+  "name": "sso-oidc-lint-mcp",
+  "display_name": "SAML / OIDC / JWT & SCIM Security Linter MCP",
+  "version": "1.0.0",
+  "description": "Local zero-dependency stdio MCP server that audits SAML 2.0 metadata XML, OIDC/OAuth configs, JWTs, and SCIM v2 endpoints across 12 enterprise auth security rules.",
+  "author": {
+    "name": "DeskWorks AI",
+    "url": "https://github.com/qordjr2037-ctrl/patchpilot-audit-action/tree/main/mcp-sso-oidc-lint"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/qordjr2037-ctrl/patchpilot-audit-action"
+  },
+  "homepage": "https://4eok.185.8.106.224.sslip.io/h/L108",
+  "license": "MIT",
+  "server": {
+    "type": "node",
+    "entry_point": "index.js",
+    "mcp_config": {
+      "command": "node",
+      "args": [
+        "${__dirname}/index.js"
+      ]
+    }
+  },
+  "tools": [
+    {
+      "name": "audit_sso_config",
+      "description": "Audit SAML 2.0 XML, OIDC JSON/YAML, OAuth, or SCIM v2 configs against 12 enterprise auth security rules."
+    },
+    {
+      "name": "decode_audit_jwt",
+      "description": "Decode a JWT locally (no network) and audit alg, signature presence, exp TTL, aud, and iss claims."
+    }
+  ],
+  "compatibility": {
+    "platforms": [
+      "darwin",
+      "win32",
+      "linux"
+    ],
+    "runtimes": {
+      "node": ">=16.0.0"
+    }
+  }
+}
