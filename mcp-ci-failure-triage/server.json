@@ -1,0 +1,22 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.qordjr2037-ctrl/ci-failure-triage-mcp",
+  "title": "CI Failure Triage & GitHub Actions Linter MCP",
+  "description": "Local stdio MCP server to triage failing CI logs (12 classes) & lint GitHub Actions YAML.",
+  "repository": {
+    "url": "https://github.com/qordjr2037-ctrl/patchpilot-audit-action",
+    "source": "github",
+    "subfolder": "mcp-ci-failure-triage"
+  },
+  "version": "1.0.0",
+  "packages": [
+    {
+      "registryType": "mcpb",
+      "identifier": "https://github.com/qordjr2037-ctrl/patchpilot-audit-action/releases/download/ci-failure-triage-mcp-v1.0.0/ci-failure-triage-mcp-1.0.0.mcpb",
+      "fileSha256": "e957df96be713fedf4095423c694131127f03ff4cf6fbe857c565867fa594c8c",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}

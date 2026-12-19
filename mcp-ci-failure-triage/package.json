@@ -1,0 +1,28 @@
+{
+  "name": "ci-failure-triage-mcp",
+  "version": "1.0.0",
+  "description": "Local stdio MCP server to triage failing CI logs (12 classes) & lint GitHub Actions YAML (10 rules).",
+  "main": "index.js",
+  "bin": {
+    "ci-failure-triage-mcp": "index.js"
+  },
+  "scripts": {
+    "start": "node index.js",
+    "test": "node test.js"
+  },
+  "keywords": [
+    "mcp",
+    "ci-failure",
+    "github-actions",
+    "gha-lint",
+    "flaky-tests",
+    "devops",
+    "ci-cd",
+    "mcp-server"
+  ],
+  "author": "DeskWorks AI",
+  "license": "MIT",
+  "engines": {
+    "node": ">=16.0.0"
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "manifest_version": "0.3",
+  "name": "ci-failure-triage-mcp",
+  "display_name": "CI Failure Triage & GitHub Actions Linter MCP",
+  "version": "1.0.0",
+  "description": "Local stdio MCP server that triages failing CI logs (OOM 137, flaky timeouts, lockfile drift, 429 rate limits, ENOSPC) and audits GitHub Actions workflow YAML across 10 reliability and security rules.",
+  "author": {
+    "name": "DeskWorks AI",
+    "url": "https://github.com/qordjr2037-ctrl/patchpilot-audit-action/tree/main/mcp-ci-failure-triage"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/qordjr2037-ctrl/patchpilot-audit-action"
+  },
+  "homepage": "https://4eok.185.8.106.224.sslip.io/h/L112",
+  "license": "MIT",
+  "server": {
+    "type": "node",
+    "entry_point": "index.js",
+    "mcp_config": {
+      "command": "node",
+      "args": [
+        "${__dirname}/index.js"
+      ]
+    }
+  },
+  "tools": [
+    {
+      "name": "triage_ci_log",
+      "description": "Classify failing CI logs across 12 root-cause patterns, compute flaky probability, and output exact fixes."
+    },
+    {
+      "name": "lint_gha_workflow",
+      "description": "Lint GitHub Actions workflow YAML against 10 reliability, speed, and security rules."
+    }
+  ],
+  "compatibility": {
+    "platforms": [
+      "darwin",
+      "win32",
+      "linux"
+    ],
+    "runtimes": {
+      "node": ">=16.0.0"
+    }
+  }
+}
