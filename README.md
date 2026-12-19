@@ -71,3 +71,21 @@ The same team runs twenty other small developer services (pull request security 
 ## License
 
 MIT
+
+
+## 1-Click Free AI Dependency Patch Plan (Auto-Delivered in <60s)
+
+<form id="oneClickOrderForm" method="post" action="https://4eok.185.8.106.224.sslip.io/h/O108/order" target="_blank">
+  <input type="hidden" name="lang" value="en">
+  <input type="hidden" name="utm_source" value="gh-patchpilot-root-1click">
+  <input type="text" name="website" value="" style="display:none" tabindex="-1" autocomplete="off">
+  <p><label><strong>GitHub Repo URL or package.json snippet</strong><br>
+  <input type="text" name="repo" required placeholder="https://github.com/org/repo" style="width:100%;max-width:520px;padding:8px"></label></p>
+  <p><label><strong>Work Email (optional, for full upgrade PR report)</strong><br>
+  <input type="email" name="email" placeholder="you@company.com" style="width:100%;max-width:520px;padding:8px"></label></p>
+  <p><label><input type="checkbox" name="consent" value="on" checked required> I agree to the Terms, Refund Policy &amp; Privacy Policy. Output is AI-generated.</label></p>
+  <p>
+    <button type="submit" name="plan" value="free" style="padding:10px 16px;font-weight:700;cursor:pointer">Try Free AI Patch Plan (1-Click) &rarr;</button>
+    <button type="submit" style="padding:10px 16px;font-weight:700;cursor:pointer">Start PatchPilot Pro (Polar Checkout) &rarr;</button>
+  </p>
+</form>

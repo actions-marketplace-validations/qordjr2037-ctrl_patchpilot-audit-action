@@ -54,12 +54,14 @@ a.lnk{color:#60a5fa}
     <h2 style="margin-top:0">1-Click UpgradeIt PR Order (Spring Boot 2 &rarr; 3 Automated Migration)</h2>
     <form id="orderFormL111" method="post" action="https://4eok.185.8.106.224.sslip.io/h/L111/order" target="_blank" onsubmit="ping('cta')">
       <input type="hidden" name="lang" value="en">
+      <input type="hidden" name="utm_source" value="gh-upgradeit-checklist-1click">
       <input type="text" name="website" value="" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;width:1px;height:1px" aria-hidden="true">
       <div class="row">
         <input type="text" name="repo" required maxlength="600" placeholder="https://github.com/org/spring-boot-repo (required)">
         <input type="email" name="email" maxlength="600" placeholder="dev@company.com (optional)">
         <label style="font-size:13px;color:#cbd5e1;display:flex;align-items:center;gap:6px"><input type="checkbox" name="consent" value="on" required checked> Consent</label>
-        <button type="submit">Request Automated Upgrade PR &rarr;</button>
+        <button type="submit" name="plan" value="free" style="background:#22c55e;color:#052e16">Try Free Upgrade Report (&lt;60s) &rarr;</button>
+        <button type="submit" name="plan" value="paid">Start UpgradeIt Pro (Polar) &rarr;</button>
       </div>
     </form>
   </div>
@@ -82,5 +84,6 @@ function ping(t){
 }
 ping("load");
 </script>
+<script data-dwell-beacon="v1">(function(){var t0=Date.now(),acts=0,sentHide=0,sentAct=0;function send(ev){try{var pl=JSON.stringify({p:"/h/L111?src=gh-seo-spring-boot&t="+ev,e:ev,d:Date.now()-t0,a:acts,r:(document.referrer||"").slice(0,200)});if(navigator.sendBeacon){navigator.sendBeacon("https://4eok.185.8.106.224.sslip.io/api/b",new Blob([pl],{type:"text/plain"}));}}catch(_){}}function bump(){acts++;if(!sentAct){sentAct=1;setTimeout(function(){send("act");},1500);}}["pointerdown","keydown","scroll","input","touchstart"].forEach(function(ev){addEventListener(ev,bump,{passive:true});});function onHide(){if(!sentHide){sentHide=1;send("hide");}}addEventListener("pagehide",onHide);document.addEventListener("visibilitychange",function(){if(document.visibilityState==="hidden")onHide();});})();</script>
 </body>
 </html>

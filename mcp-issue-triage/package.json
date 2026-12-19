@@ -1,0 +1,13 @@
+{
+  "name": "issue-triage-mcp",
+  "version": "1.0.0",
+  "description": "Local zero-dependency stdio MCP server that triages GitHub issues & stacktraces across 12 rules and drafts PR fix plans.",
+  "main": "index.js",
+  "bin": {
+    "issue-triage-mcp": "index.js"
+  },
+  "license": "MIT",
+  "engines": {
+    "node": ">=16.0.0"
+  }
+}

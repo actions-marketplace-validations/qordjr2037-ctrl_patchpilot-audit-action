@@ -55,6 +55,7 @@ a.lnk{color:#60a5fa}
     <p style="margin:0 0 12px;color:#cbd5e1;font-size:14px">Have a red <code>npm audit</code> major upgrade breaking your build? Submit your repo URL to get a tested patch PR.</p>
     <form id="orderFormO108" method="post" action="https://4eok.185.8.106.224.sslip.io/h/O108/order" target="_blank" onsubmit="ping('cta')">
       <input type="hidden" name="lang" value="en">
+      <input type="hidden" name="utm_source" value="gh-patchpilot-vs-1click">
       <input type="text" name="website" value="" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;width:1px;height:1px" aria-hidden="true">
       <div class="row">
         <input type="text" name="repo" required maxlength="600" placeholder="https://github.com/org/repo (required)">
@@ -63,7 +64,8 @@ a.lnk{color:#60a5fa}
       </div>
       <div class="row" style="margin-top:10px">
         <label style="font-size:13px;color:#cbd5e1;display:flex;align-items:center;gap:6px"><input type="checkbox" name="consent" value="on" required checked> Consent to analyze repo &amp; open patch plan</label>
-        <button type="submit">Request PatchPilot PR &rarr;</button>
+        <button type="submit" name="plan" value="free" style="background:#22c55e;color:#052e16">Try Free AI Patch Plan (&lt;60s) &rarr;</button>
+        <button type="submit" name="plan" value="paid">Start PatchPilot Pro (Polar) &rarr;</button>
       </div>
     </form>
   </div>
@@ -90,5 +92,6 @@ function ping(t){
 }
 ping("load");
 </script>
+<script data-dwell-beacon="v1">(function(){var t0=Date.now(),acts=0,sentHide=0,sentAct=0;function send(ev){try{var pl=JSON.stringify({p:"/h/O108?src=gh-seo-npm-audit&t="+ev,e:ev,d:Date.now()-t0,a:acts,r:(document.referrer||"").slice(0,200)});if(navigator.sendBeacon){navigator.sendBeacon("https://4eok.185.8.106.224.sslip.io/api/b",new Blob([pl],{type:"text/plain"}));}}catch(_){}}function bump(){acts++;if(!sentAct){sentAct=1;setTimeout(function(){send("act");},1500);}}["pointerdown","keydown","scroll","input","touchstart"].forEach(function(ev){addEventListener(ev,bump,{passive:true});});function onHide(){if(!sentHide){sentHide=1;send("hide");}}addEventListener("pagehide",onHide);document.addEventListener("visibilitychange",function(){if(document.visibilityState==="hidden")onHide();});})();</script>
 </body>
 </html>

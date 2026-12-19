@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>PostgreSQL Slow Query &amp; Index Advisor: Free Local MCP vs pganalyze / pgMustard (2026)</title>
+  <meta name="description" content="Compare free local PostgreSQL index & migration linting (DBAOn MCP + CLI) against pganalyze, pgMustard, and EverSQL. Run instant zero-lock migration & slow query checks in browser.">
+  <link rel="canonical" href="https://qordjr2037-ctrl.github.io/patchpilot-audit-action/postgres-slow-query-index-advisor-vs-pganalyze/">
+  <meta property="og:title" content="PostgreSQL Slow Query & Index Advisor: Free Local MCP vs pganalyze / pgMustard">
+  <meta property="og:description" content="Side-by-side comparison + free instant PostgreSQL SQL & EXPLAIN index linter with 1-click AI PR report.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://qordjr2037-ctrl.github.io/patchpilot-audit-action/postgres-slow-query-index-advisor-vs-pganalyze/">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"PostgreSQL Slow Query & Index Advisor: Free Local MCP vs pganalyze / pgMustard (2026)","url":"https://qordjr2037-ctrl.github.io/patchpilot-audit-action/postgres-slow-query-index-advisor-vs-pganalyze/","author":{"@type":"Organization","name":"DeskWorks AI"}}</script>
+  <style>
+    body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#0b1020;color:#e6ecff;margin:0;padding:24px;line-height:1.6}
+    .wrap{max-width:920px;margin:0 auto}
+    .top-cta{background:linear-gradient(90deg,#15803d,#1d4ed8);padding:12px 16px;border-radius:10px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+    .top-cta a{background:#fff;color:#0f172a;text-decoration:none;font-weight:700;padding:8px 14px;border-radius:8px}
+    .card{background:#121933;border:1px solid #24325c;border-radius:12px;padding:18px;margin-bottom:16px}
+    table{width:100%;border-collapse:collapse;font-size:14px}
+    th,td{border:1px solid #24325c;padding:10px;text-align:left}
+    th{background:#0f172a}
+    textarea,input{width:100%;box-sizing:border-box;background:#080c19;color:#e6ecff;border:1px solid #2b3c6b;border-radius:8px;padding:10px;font-family:ui-monospace,monospace;font-size:13px}
+    button{background:#2563eb;color:#fff;border:0;border-radius:8px;padding:10px 16px;font-weight:700;cursor:pointer}
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top-cta">
+    <div><strong>DBAOn</strong> — Catch blocking Postgres locks &amp; missing composite indexes before production (MCP + CLI + 1-Click AI Report).</div>
+    <a id="topCtaLink" href="https://4eok.185.8.106.224.sslip.io/h/L109?utm_source=gh-seo-pg-compare-top" target="_blank" rel="noopener">Run Free AI SQL Audit &rarr;</a>
+  </div>
+  <h1>PostgreSQL Slow Query &amp; Index Advisor: DBAOn MCP vs pganalyze vs pgMustard (2026)</h1>
+  <p>Production Postgres slowdowns usually stem from two preventable mistakes: unindexed filter/sort predicates (<code>WHERE</code> + <code>ORDER BY</code>) and blocking DDL locks (<code>CREATE INDEX</code> without <code>CONCURRENTLY</code>, <code>ADD COLUMN ... NOT NULL DEFAULT</code>). Here is how local-first MCP linting compares to hosted APM tools.</p>
+  <div class="card">
+    <h2>Comparison Matrix</h2>
+    <table>
+      <thead><tr><th>Feature</th><th>DBAOn (Local MCP + Pro)</th><th>pganalyze</th><th>pgMustard</th></tr></thead>
+      <tbody>
+        <tr><td>Runs in Claude / Cursor / CI before merge</td><td><strong>Yes (Official MCP + CLI)</strong></td><td>Collector agent (post-deploy)</td><td>Manual EXPLAIN paste</td></tr>
+        <tr><td>Zero DB credentials / Zero telemetry</td><td><strong>Yes (100% local static + EXPLAIN)</strong></td><td>Requires DB stats collector</td><td>Cloud upload</td></tr>
+        <tr><td>Migration lock hazard detection</td><td><strong>Yes (CONCURRENTLY, NOT VALID, lock_timeout)</strong></td><td>Limited</td><td>Query plans only</td></tr>
+        <tr><td>Entry Price</td><td><strong>Free local / $29 one-click AI report</strong></td><td>$149+/mo</td><td>$95+/mo</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="card">
+    <h2>Instant Browser Check (Paste SQL or EXPLAIN)</h2>
+    <textarea id="sqlInput" rows="5">CREATE INDEX idx_orders_email ON orders(email);
+SELECT * FROM orders WHERE lower(email) = 'a@b.com' ORDER BY created_at DESC LIMIT 50;</textarea>
+    <div style="margin-top:10px"><button id="runBtn" type="button">Check Postgres Hazards</button></div>
+    <div id="out" style="margin-top:12px"></div>
+  </div>
+  <div class="card">
+    <h2>1-Click Full AI PostgreSQL Index &amp; Migration Audit (&lt;60s Auto-Delivery)</h2>
+    <form id="oneClickOrderForm" method="post" action="https://4eok.185.8.106.224.sslip.io/h/L109/order" target="_blank">
+      <input type="hidden" name="lang" value="en">
+      <input type="hidden" name="utm_source" value="gh-seo-pg-compare-1click">
+      <input type="text" name="website" value="" style="display:none" tabindex="-1" autocomplete="off">
+      <label style="display:block;font-size:13px;font-weight:600;margin:8px 0 4px">SQL / EXPLAIN (auto-synced)</label>
+      <textarea id="ocf_sql" name="sql" rows="3" required></textarea>
+      <label style="display:block;font-size:13px;font-weight:600;margin:8px 0 4px">Work Email (optional)</label>
+      <input id="ocf_email" type="email" name="email" placeholder="you@company.com">
+      <label style="display:flex;gap:8px;align-items:flex-start;margin:12px 0;font-size:12.5px;cursor:pointer">
+        <input type="checkbox" name="consent" value="on" checked required style="width:auto;margin-top:3px">
+        <span>I agree to the Terms, Refund Policy &amp; Privacy Policy. Output is AI-generated.</span>
+      </label>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <button type="submit" name="plan" value="free" style="background:#22c55e;color:#052e16">Try Free AI SQL Audit (1-Click) &rarr;</button>
+        <button type="submit" style="background:linear-gradient(90deg,#2563eb,#7c3aed)">Start DBAOn Pro ($29 Polar) &rarr;</button>
+      </div>
+    </form>
+  </div>
+</div>
+<script>
+(function(){
+  var BEACON = "https://4eok.185.8.106.224.sslip.io/api/b";
+  var t0 = Date.now(), acts = 0, sentHide = 0, sentAct = 0;
+  function ping(ev){
+    try {
+      var pl = JSON.stringify({p:"/h/L109?src=gh-seo-pg-compare&t="+ev, e:ev, d:Date.now()-t0, a:acts, r:(document.referrer||"").slice(0,200)});
+      if (navigator.sendBeacon) navigator.sendBeacon(BEACON, new Blob([pl], {type:"text/plain"}));
+    } catch(_){}
+  }
+  function bump(){ acts++; if(!sentAct){ sentAct=1; setTimeout(function(){ ping("act"); }, 1500); } }
+  ["pointerdown","keydown","scroll","input","touchstart"].forEach(function(e){ addEventListener(e, bump, {passive:true}); });
+  function onHide(){ if(!sentHide){ sentHide=1; ping("hide"); } }
+  addEventListener("pagehide", onHide);
+  document.addEventListener("visibilitychange", function(){ if(document.visibilityState==="hidden") onHide(); });
+  ping("load");
+
+  var inp = document.getElementById("sqlInput"), ocf = document.getElementById("ocf_sql"), out = document.getElementById("out");
+  function sync(){ ocf.value = inp.value; }
+  function run(isUser){
+    sync();
+    var s = inp.value || "", issues = [];
+    if(/CREATE\s+(UNIQUE\s+)?INDEX\s+(?!CONCURRENTLY)/i.test(s)) issues.push("[CRITICAL] CREATE INDEX without CONCURRENTLY blocks writes.");
+    if(/SELECT\s+\*/i.test(s)) issues.push("[MEDIUM] SELECT * prevents index-only scans.");
+    if(/WHERE\s+.*lower\(/i.test(s)) issues.push("[HIGH] Function call lower() in WHERE bypasses plain B-tree index; use functional index ON tbl(lower(col)).");
+    if(/ORDER\s+BY/i.test(s) && /LIMIT/i.test(s)) issues.push("[HIGH] Composite index on (filter_col, sort_col DESC) avoids filesort.");
+    if(/ALTER\s+TABLE.*ADD\s+CONSTRAINT/i.test(s) && !/NOT\s+VALID/i.test(s)) issues.push("[CRITICAL] ADD CONSTRAINT without NOT VALID holds ACCESS EXCLUSIVE lock.");
+    out.innerHTML = issues.length ? "<ul>"+issues.map(function(i){return "<li>"+i+"</li>";}).join("")+"</ul>" : "<p>No obvious static hazards found.</p>";
+    if(isUser) ping("run");
+  }
+  run(false);
+  inp.addEventListener("input", sync);
+  document.getElementById("runBtn").addEventListener("click", function(){ run(true); });
+  document.getElementById("topCtaLink").addEventListener("click", function(){ ping("cta"); });
+  document.getElementById("oneClickOrderForm").addEventListener("submit", function(){ sync(); ping("cta"); });
+})();
+</script>
+</body>
+</html>

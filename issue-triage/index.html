@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Free GitHub Issue Triage &amp; PR Fix Plan Linter (Local &amp; MCP) — IssueCloser</title>
+  <meta name="description" content="Paste any GitHub issue or stacktrace to extract suspected files, run 12 engineering triage checks, and generate a PR regression-test plan instantly in your browser or via MCP.">
+  <link rel="canonical" href="https://qordjr2037-ctrl.github.io/patchpilot-audit-action/issue-triage/">
+  <meta property="og:title" content="Free GitHub Issue Triage & PR Fix Plan Linter (Local & MCP)">
+  <meta property="og:description" content="12-rule GitHub issue & stacktrace analyzer with suspected file extraction and 1-click AI fix PR plan.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://qordjr2037-ctrl.github.io/patchpilot-audit-action/issue-triage/">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"IssueCloser GitHub Issue Triage & Fix Plan Linter","applicationCategory":"DeveloperApplication","operatingSystem":"Web, macOS, Linux, Windows","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"url":"https://qordjr2037-ctrl.github.io/patchpilot-audit-action/issue-triage/"}</script>
+  <style>
+    body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#0b1020;color:#e6ecff;margin:0;padding:24px;line-height:1.55}
+    .wrap{max-width:920px;margin:0 auto}
+    .top-cta{background:linear-gradient(90deg,#1d4ed8,#6d28d9);padding:12px 16px;border-radius:10px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+    .top-cta a{background:#fff;color:#111827;text-decoration:none;font-weight:700;padding:8px 14px;border-radius:8px}
+    .card{background:#121933;border:1px solid #24325c;border-radius:12px;padding:18px;margin-bottom:16px}
+    textarea,input{width:100%;box-sizing:border-box;background:#080c19;color:#e6ecff;border:1px solid #2b3c6b;border-radius:8px;padding:10px;font-family:ui-monospace,monospace;font-size:13px}
+    button{background:#2563eb;color:#fff;border:0;border-radius:8px;padding:10px 16px;font-weight:700;cursor:pointer}
+    .sev-CRITICAL{color:#f87171;font-weight:700}.sev-HIGH{color:#fb923c;font-weight:700}.sev-MEDIUM{color:#facc15;font-weight:700}.sev-LOW{color:#94a3b8}
+    code{background:#080c19;padding:2px 6px;border-radius:4px}
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top-cta">
+    <div><strong>IssueCloser Pro</strong> — Turn GitHub Issues into verified, test-passing Fix PRs automatically (auto-delivered in &lt;60s).</div>
+    <a id="topCtaLink" href="https://4eok.185.8.106.224.sslip.io/h/L101?utm_source=gh-issuecloser-top" target="_blank" rel="noopener">Try Free AI Fix Plan &rarr;</a>
+  </div>
+  <h1>GitHub Issue Triage &amp; PR Fix Plan Linter</h1>
+  <p>Runs 100% locally in your browser (or via official MCP Registry <code>io.github.qordjr2037-ctrl/issue-triage-mcp</code>). Paste a GitHub issue body or stacktrace below.</p>
+  <div class="card">
+    <textarea id="issueInput" rows="7">TypeError: Cannot read properties of undefined (reading 'userId')
+    at verifySession (src/auth/session.ts:88:19)
+    at SSEStream.onReconnect (src/api/stream.ts:142:11)
+Happens after JWT expires on Node v20.11. Expected clean 401 refresh; actual unhandled crash.</textarea>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px">
+      <button id="runBtn" type="button">Analyze Issue (12 Rules)</button>
+      <button id="shareBtn" type="button" style="background:#334155">Copy Shareable #r= Link</button>
+    </div>
+    <div id="out" style="margin-top:14px"></div>
+  </div>
+  <div class="card">
+    <h2>1-Click Full AI Fix Plan &amp; PR Patch (Auto-Delivered in &lt;60s)</h2>
+    <form id="oneClickOrderForm" method="post" action="https://4eok.185.8.106.224.sslip.io/h/L101/order" target="_blank">
+      <input type="hidden" name="lang" value="en">
+      <input type="hidden" name="utm_source" value="gh-issuecloser-1click">
+      <input type="text" name="website" value="" style="display:none" tabindex="-1" autocomplete="off">
+      <label style="display:block;font-size:13px;font-weight:600;margin:8px 0 4px">GitHub Issue / Stacktrace (auto-synced from above)</label>
+      <textarea id="ocf_issue" name="issue" rows="3" required></textarea>
+      <label style="display:block;font-size:13px;font-weight:600;margin:8px 0 4px">Work Email (optional)</label>
+      <input id="ocf_email" type="email" name="email" placeholder="you@company.com">
+      <label style="display:flex;gap:8px;align-items:flex-start;margin:12px 0;font-size:12.5px;cursor:pointer">
+        <input type="checkbox" name="consent" value="on" checked required style="width:auto;margin-top:3px">
+        <span>I agree to the Terms, Refund Policy &amp; Privacy Policy. Output is AI-generated.</span>
+      </label>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <button type="submit" name="plan" value="free" style="background:#22c55e;color:#052e16">Try Free AI Fix Plan (1-Click) &rarr;</button>
+        <button type="submit" style="background:linear-gradient(90deg,#2563eb,#7c3aed)">Start IssueCloser Pro (Polar) &rarr;</button>
+      </div>
+    </form>
+  </div>
+</div>
+<script>
+(function(){
+  var BEACON = "https://4eok.185.8.106.224.sslip.io/api/b";
+  var t0 = Date.now(), acts = 0, sentHide = 0, sentAct = 0;
+  function ping(ev){
+    try {
+      var pl = JSON.stringify({p:"/h/L101?src=gh-issuecloser&t="+ev, e:ev, d:Date.now()-t0, a:acts, r:(document.referrer||"").slice(0,200)});
+      if (navigator.sendBeacon) navigator.sendBeacon(BEACON, new Blob([pl], {type:"text/plain"}));
+    } catch(_){}
+  }
+  function bump(){ acts++; if(!sentAct){ sentAct=1; setTimeout(function(){ ping("act"); }, 1500); } }
+  ["pointerdown","keydown","scroll","input","touchstart"].forEach(function(e){ addEventListener(e, bump, {passive:true}); });
+  function onHide(){ if(!sentHide){ sentHide=1; ping("hide"); } }
+  addEventListener("pagehide", onHide);
+  document.addEventListener("visibilitychange", function(){ if(document.visibilityState==="hidden") onHide(); });
+  ping("load");
+
+  var RULES = [
+    {id:"IS001",sev:"HIGH",name:"Missing Reproduction Steps",test:function(t){return !/(steps to reproduce|repro|how to reproduce|1\.\s)/i.test(t);},fix:"Add deterministic 3-step reproduction."},
+    {id:"IS002",sev:"HIGH",name:"Null/Undefined Dereference",test:function(t){return /(TypeError:\s*Cannot read propert|NullPointerException|AttributeError:\s*'NoneType'|nil pointer)/i.test(t);},fix:"Guard nullable boundary and add regression test."},
+    {id:"IS003",sev:"HIGH",name:"Unhandled Async/Promise Rejection",test:function(t){return /(UnhandledPromiseRejection|unhandled rejection|deadlock|race condition|ECONNRESET|ETIMEDOUT)/i.test(t);},fix:"Wrap async boundary with try/catch + timeout."},
+    {id:"IS004",sev:"CRITICAL",name:"Auth / Session / Token Expiry Bug",test:function(t){return /(jwt|token|session|oauth|401|403|unauthorized|csrf|cors)/i.test(t);},fix:"Validate token refresh/expiry path with integration test."},
+    {id:"IS005",sev:"HIGH",name:"Database / Query Failure",test:function(t){return /(sql|postgres|mysql|prisma|deadlock|constraint|migration)/i.test(t);},fix:"Inspect query plan and add idempotent rollback test."},
+    {id:"IS006",sev:"MEDIUM",name:"Missing Runtime/OS Version",test:function(t){return !/(node|python|java|go|rust|chrome|os|version|v\d+\.\d+)/i.test(t);},fix:"Pin runtime/OS versions for CI matrix reproduction."},
+    {id:"IS007",sev:"HIGH",name:"Stacktrace File & Line Found",test:function(t){return /(\.[jt]sx?|\.py|\.go|\.rs|\.java):\d+/i.test(t);},fix:"Inspect top in-repo frame first."},
+    {id:"IS008",sev:"MEDIUM",name:"Missing Expected vs Actual",test:function(t){return !/(expected|actual|should|instead)/i.test(t);},fix:"State expected vs actual output for test assertion."},
+    {id:"IS009",sev:"CRITICAL",name:"Memory / OOM / Resource Leak",test:function(t){return /(heap out of memory|OOMKilled|ENOMEM|memory leak|EMFILE)/i.test(t);},fix:"Profile allocations and enforce stream backpressure."},
+    {id:"IS010",sev:"MEDIUM",name:"Dependency Upgrade Regression",test:function(t){return /(after upgrading|since v\d|breaking change|regression|worked in)/i.test(t);},fix:"Bisect lockfile diff and add contract test."},
+    {id:"IS011",sev:"HIGH",name:"JSON / Schema Mismatch",test:function(t){return /(SyntaxError:\s*Unexpected token|JSON\.parse|ValidationError|ZodError|422|400)/i.test(t);},fix:"Validate payload at ingress with strict schema."},
+    {id:"IS012",sev:"LOW",name:"Missing Test Verification",test:function(t){return !/(unit test|integration test|e2e|jest|pytest|vitest|playwright)/i.test(t);},fix:"Commit failing regression test before patching."}
+  ];
+  var inp = document.getElementById("issueInput");
+  var ocf = document.getElementById("ocf_issue");
+  var out = document.getElementById("out");
+  function sync(){ ocf.value = inp.value; }
+  function run(isUser){
+    sync();
+    var txt = inp.value || "";
+    var findings = RULES.filter(function(r){ return r.test(txt); });
+    var files = (txt.match(/[A-Za-z0-9_./-]+\.(?:[jt]sx?|py|go|rs|java|rb|php|cs)(?::\d+)?/g) || []).slice(0,8);
+    var html = "<p><strong>Triggered:</strong> "+findings.length+" checks | <strong>Suspected files:</strong> "+(files.length ? files.map(function(f){return "<code>"+f+"</code>";}).join(" ") : "none")+"</p><ul>";
+    findings.forEach(function(f){ html += "<li><span class=\"sev-"+f.sev+"\">["+f.sev+"] "+f.id+" "+f.name+"</span> — "+f.fix+"</li>"; });
+    html += "</ul>";
+    out.innerHTML = html;
+    if(isUser) ping("run");
+  }
+  if(location.hash.indexOf("#r=")===0){
+    try { inp.value = decodeURIComponent(escape(atob(location.hash.slice(3)))); } catch(_){}
+  }
+  run(false);
+  inp.addEventListener("input", sync);
+  document.getElementById("runBtn").addEventListener("click", function(){ run(true); });
+  document.getElementById("shareBtn").addEventListener("click", function(){
+    var u = location.origin + location.pathname + "#r=" + btoa(unescape(encodeURIComponent(inp.value.slice(0,1500))));
+    history.replaceState(null, "", u);
+    if(navigator.clipboard) navigator.clipboard.writeText(u);
+    ping("share");
+  });
+  document.getElementById("topCtaLink").addEventListener("click", function(){ ping("cta"); });
+  document.getElementById("oneClickOrderForm").addEventListener("submit", function(){ sync(); ping("cta"); });
+})();
+</script>
+</body>
+</html>

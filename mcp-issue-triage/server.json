@@ -1,0 +1,22 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.qordjr2037-ctrl/issue-triage-mcp",
+  "title": "GitHub Issue Triage & Fix Plan MCP",
+  "description": "Local stdio MCP server to triage GitHub issues & stacktraces across 12 rules and draft PR fix plans.",
+  "repository": {
+    "url": "https://github.com/qordjr2037-ctrl/patchpilot-audit-action",
+    "source": "github",
+    "subfolder": "mcp-issue-triage"
+  },
+  "version": "1.0.0",
+  "packages": [
+    {
+      "registryType": "mcpb",
+      "identifier": "https://github.com/qordjr2037-ctrl/patchpilot-audit-action/releases/download/issue-triage-mcp-v1.0.0/issue-triage-mcp-1.0.0.mcpb",
+      "fileSha256": "31b47ed10d0279a6339f3d9a533b893c607ec45887c7934bc637d9b45dd65467",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}
