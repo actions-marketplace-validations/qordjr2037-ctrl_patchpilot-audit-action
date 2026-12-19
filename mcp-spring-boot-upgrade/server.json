@@ -1,0 +1,22 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.qordjr2037-ctrl/spring-boot-upgrade-mcp",
+  "title": "Spring Boot 2 to 3 Upgrade Lint MCP (UpgradeIt)",
+  "description": "Local stdio MCP server to audit Spring Boot 2->3, Jakarta EE, and Security 6 blockers.",
+  "repository": {
+    "url": "https://github.com/qordjr2037-ctrl/patchpilot-audit-action",
+    "source": "github",
+    "subfolder": "mcp-spring-boot-upgrade"
+  },
+  "version": "1.0.0",
+  "packages": [
+    {
+      "registryType": "mcpb",
+      "identifier": "https://github.com/qordjr2037-ctrl/patchpilot-audit-action/releases/download/spring-boot-upgrade-mcp-v1.0.0/spring-boot-upgrade-mcp-1.0.0.mcpb",
+      "fileSha256": "bb3db36fee1bc0dd309e1c651b5259f810d3e059b4095429f8bd6bd31fb496b7",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}

@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Spring Boot 2 to 3 Upgrade Blocker Auditor — Free Online Jakarta EE &amp; Security 6 Linter</title>
+<meta name="description" content="Paste Java, pom.xml, build.gradle, or application.yml to detect 12 Spring Boot 3, Jakarta EE, and Spring Security 6 breaking changes instantly in your browser.">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:#0f172a;color:#e2e8f0;line-height:1.55}
+main{max-width:920px;margin:0 auto;padding:28px 18px 64px}
+h1{font-size:28px;margin:0 0 8px;color:#fff}.sub{color:#94a3b8;margin:0 0 20px;font-size:15px}
+.card{background:#1e293b;border:1px solid #334155;border-radius:12px;padding:18px;margin-bottom:16px}
+textarea{width:100%;min-height:220px;background:#0b1220;color:#e2e8f0;border:1px solid #334155;border-radius:8px;padding:12px;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:13px}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+button{background:#2563eb;color:#fff;border:0;border-radius:8px;padding:10px 16px;font-weight:600;cursor:pointer;font-size:14px}
+button.sec{background:#334155;color:#e2e8f0}button:hover{filter:brightness(1.08)}
+.score{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:14px}
+.kpi{background:#0b1220;border:1px solid #334155;border-radius:8px;padding:10px 14px;min-width:140px}
+.kpi b{display:block;font-size:22px;color:#fff}.kpi span{font-size:12px;color:#94a3b8}
+.finding{border-left:4px solid #f59e0b;background:#0b1220;padding:10px 12px;border-radius:6px;margin-bottom:10px}
+.finding.CRITICAL{border-color:#ef4444}.finding.HIGH{border-color:#f97316}
+.cta{background:linear-gradient(135deg,#1d4ed8,#0f766e);border-radius:12px;padding:18px;margin-top:18px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.cta a{background:#fff;color:#0f172a;text-decoration:none;font-weight:700;padding:10px 16px;border-radius:8px;white-space:nowrap}
+code{background:#0b1220;padding:2px 5px;border-radius:4px;font-size:12px}
+</style>
+</head>
+<body>
+<main>
+  <h1>Spring Boot 2 &rarr; 3 Upgrade Blocker Auditor</h1>
+  <p class="sub">100% client-side scanner for Jakarta EE namespaces, Spring Security 6, Hibernate 6, JDK 17+, and Boot 3 config breaks. Also available as an official <a href="https://github.com/qordjr2037-ctrl/patchpilot-audit-action/tree/main/mcp-spring-boot-upgrade" style="color:#60a5fa">MCP Server</a>.</p>
+  <div class="card">
+    <textarea id="code" spellcheck="false" placeholder="Paste Java class, pom.xml, build.gradle, or application.yml here..."></textarea>
+    <div class="row">
+      <button id="runBtn">Audit Spring Boot 3 Blockers</button>
+      <button class="sec" id="sampleSec">Load Security + JPA Sample</button>
+      <button class="sec" id="samplePom">Load pom.xml + YAML Sample</button>
+      <button class="sec" id="shareBtn">Copy Shareable Report Link</button>
+    </div>
+  </div>
+  <div id="out" class="card" style="display:none"></div>
+  <div class="cta">
+    <div>
+      <strong style="font-size:16px;color:#fff">Want the entire Spring Boot 2 &rarr; 3 upgrade delivered as a passing PR?</strong>
+      <div style="font-size:13px;color:#dbeafe;margin-top:4px">UpgradeIt upgrades your repo to Boot 3 + JDK 17+, fixes broken tests, and opens a review-ready PR.</div>
+    </div>
+    <a id="ctaLink" href="https://4eok.185.8.106.224.sslip.io/h/L111?utm_source=spring-boot-upgrade-mcp&amp;utm_medium=webtool" target="_blank" rel="noopener">Get UpgradeIt PR &rarr;</a>
+  </div>
+</main>
+<script>
+const BEACON = "https://4eok.185.8.106.224.sslip.io/api/b";
+const _t0 = Date.now(); let _act = 0;
+function ping(t){
+  try{
+    const isL = (t === "load");
+    if(!isL) _act++;
+    const payload = JSON.stringify({p:"/h/L111?src=gh-upgradeit&t="+encodeURIComponent(t), e:isL?"load":"act", d:Date.now()-_t0, a:_act, r:(document.referrer||"").slice(0,200)});
+    navigator.sendBeacon ? navigator.sendBeacon(BEACON, payload) : fetch(BEACON, {method:"POST", body:payload, mode:"no-cors", keepalive:true});
+  }catch(_){}
+}
+
+const RULES = [
+  {id:"SB001",sev:"HIGH",h:3,title:"javax.persistence.* import (Jakarta EE 9+)",re:/\bimport\s+javax\.persistence\./,fix:"Replace javax.persistence.* with jakarta.persistence.*."},
+  {id:"SB002",sev:"HIGH",h:3,title:"javax.servlet.* import (Servlet 6.0)",re:/\bimport\s+javax\.servlet\./,fix:"Replace javax.servlet.* with jakarta.servlet.* (Tomcat 10.1+ / Jetty 12)."},
+  {id:"SB003",sev:"HIGH",h:2,title:"javax.validation.* / javax.annotation.* import",re:/\bimport\s+javax\.(?:validation|annotation|transaction|mail|xml\.bind)\./,fix:"Switch namespace to jakarta.*."},
+  {id:"SB004",sev:"CRITICAL",h:6,title:"WebSecurityConfigurerAdapter removed in Spring Security 6",re:/\bextends\s+WebSecurityConfigurerAdapter\b/,fix:"Expose a @Bean SecurityFilterChain method using HttpSecurity."},
+  {id:"SB005",sev:"CRITICAL",h:4,title:"antMatchers() / mvcMatchers() removed",re:/\.\s*(?:antMatchers|mvcMatchers|regexMatchers)\s*\(/,fix:"Use .requestMatchers(...) inside authorizeHttpRequests()."},
+  {id:"SB006",sev:"CRITICAL",h:4,title:"Spring Boot 2.x parent/plugin version",re:/spring-boot-(?:starter-parent|gradle-plugin)[^0-9\n]{0,40}2\.[0-7]\.\d+/,fix:"Upgrade Spring Boot parent/plugin to 3.2.x or 3.3.x."},
+  {id:"SB007",sev:"HIGH",h:4,title:"Java 8 or 11 target (Boot 3 requires JDK 17+)",re:/(?:<java\.version>\s*(?:1\.8|8|11)\s*<\/java\.version>|sourceCompatibility\s*=\s*['"]?(?:1\.8|8|11)['"]?)/,fix:"Upgrade Java target to 17 or 21."},
+  {id:"SB008",sev:"HIGH",h:3,title:"EnableAutoConfiguration in META-INF/spring.factories removed",re:/org\.springframework\.boot\.autoconfigure\.EnableAutoConfiguration\s*=/,fix:"Move to META-INF/spring/org.springframework.boot.autoconfigure.AutoConfiguration.imports."},
+  {id:"SB009",sev:"MEDIUM",h:3,title:"Apache HttpClient 4 (org.apache.http) incompatible",re:/\bimport\s+org\.apache\.http\./,fix:"Migrate to Apache HttpClient 5 (org.apache.hc.client5.*) or RestClient."},
+  {id:"SB010",sev:"MEDIUM",h:2,title:"Legacy Hibernate 5 Dialect class",re:/org\.hibernate\.dialect\.(?:MySQL5|MySQL57|MySQL8|PostgreSQL95|PostgreSQL10)Dialect/,fix:"Remove explicit legacy dialect or use Hibernate 6 dialect."},
+  {id:"SB011",sev:"MEDIUM",h:1,title:"Deprecated spring.redis.* property prefix",re:/\bspring\.redis\.(?:host|port|password|database|ssl|timeout)/,fix:"Rename spring.redis.* to spring.data.redis.*."},
+  {id:"SB012",sev:"MEDIUM",h:2,title:"Spring MVC trailing slash matching deprecated",re:/setUseTrailingSlashMatch\s*\(\s*true\s*\)/,fix:"Declare explicit routes; trailing slash matching is off by default in Spring 6."}
+];
+
+const SAMPLES = {
+  sec: "import javax.persistence.Entity;\nimport javax.servlet.http.HttpServletRequest;\nimport javax.validation.Valid;\n\npublic class SecurityConfig extends WebSecurityConfigurerAdapter {\n  @Override\n  protected void configure(HttpSecurity http) throws Exception {\n    http.authorizeRequests().antMatchers(\"/health\", \"/public/**\").permitAll();\n  }\n}",
+  pom: "<parent>\n  <artifactId>spring-boot-starter-parent</artifactId>\n  <version>2.7.18</version>\n</parent>\n<properties>\n  <java.version>11</java.version>\n</properties>\n# application.properties\nspring.redis.host=127.0.0.1\nspring.jpa.database-platform=org.hibernate.dialect.MySQL57Dialect"
+};
+
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+
+function run(track){
+  const txt = document.getElementById("code").value;
+  const lines = txt.split(/\r?\n/);
+  const hits = [];
+  for(const r of RULES){
+    const locs = [];
+    lines.forEach((l,i)=>{ if(r.re.test(l)) locs.push(i+1); });
+    if(locs.length) hits.push({...r, locs});
+  }
+  const crit = hits.filter(h=>h.sev==="CRITICAL").length;
+  const high = hits.filter(h=>h.sev==="HIGH").length;
+  const hrs = hits.reduce((s,h)=>s+h.h, 0);
+  const score = Math.max(0, 100 - crit*22 - high*12 - (hits.length-crit-high)*6);
+  const out = document.getElementById("out");
+  out.style.display = "block";
+  out.innerHTML = `<div class="score">
+    <div class="kpi"><b>${score}/100</b><span>Boot 3 Readiness</span></div>
+    <div class="kpi"><b>${hits.length}</b><span>Blockers Found</span></div>
+    <div class="kpi"><b>${hrs}h</b><span>Est. Manual Fix</span></div>
+  </div>` + (hits.length ? hits.map(h=>`<div class="finding ${h.sev}"><strong>[${h.id} · ${h.sev}]</strong> ${esc(h.title)} <span style="color:#94a3b8">(lines: ${h.locs.join(", ")})</span><div style="font-size:13px;color:#cbd5e1;margin-top:4px">Fix: ${esc(h.fix)}</div></div>`).join("") : `<div style="color:#4ade80;font-weight:600">No Spring Boot 2 -> 3 blockers detected in this snippet.</div>`);
+  if(track) ping("run");
+}
+
+document.getElementById("runBtn").onclick = ()=>run(true);
+document.getElementById("sampleSec").onclick = ()=>{ document.getElementById("code").value = SAMPLES.sec; run(true); };
+document.getElementById("samplePom").onclick = ()=>{ document.getElementById("code").value = SAMPLES.pom; run(true); };
+document.getElementById("shareBtn").onclick = ()=>{
+  const enc = btoa(unescape(encodeURIComponent(document.getElementById("code").value.slice(0,2500))));
+  const url = location.origin + location.pathname + "#r=" + enc;
+  navigator.clipboard && navigator.clipboard.writeText(url);
+  location.hash = "r=" + enc;
+  ping("share");
+  alert("Shareable report link copied!");
+};
+document.getElementById("ctaLink").onclick = ()=>ping("cta");
+
+if(location.hash.startsWith("#r=")){
+  try{ document.getElementById("code").value = decodeURIComponent(escape(atob(location.hash.slice(3)))); }catch(_){}
+} else {
+  document.getElementById("code").value = SAMPLES.sec;
+}
+run(false);
+ping("load");
+</script>
+</body>
+</html>

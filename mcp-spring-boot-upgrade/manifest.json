@@ -1,0 +1,22 @@
+{
+  "dxt_version": "0.1",
+  "name": "spring-boot-upgrade-mcp",
+  "display_name": "Spring Boot 2->3 Upgrade Lint MCP (UpgradeIt)",
+  "version": "1.0.0",
+  "description": "Audit Spring Boot 2.x Java/XML/YAML/Gradle files against 12 Spring Boot 3 & Jakarta EE migration blockers locally over stdio.",
+  "author": {
+    "name": "UpgradeIt",
+    "url": "https://4eok.185.8.106.224.sslip.io/h/L111?utm_source=spring-boot-upgrade-mcp"
+  },
+  "license": "MIT",
+  "server": {
+    "type": "node",
+    "entry_point": "index.js",
+    "mcp_config": {
+      "command": "node",
+      "args": [
+        "${__dirname}/index.js"
+      ]
+    }
+  }
+}

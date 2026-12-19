@@ -1,0 +1,26 @@
+{
+  "name": "spring-boot-upgrade-mcp",
+  "version": "1.0.0",
+  "description": "Local stdio MCP server & CLI to audit Spring Boot 2 to 3 / Jakarta EE / Java 17+ upgrade blockers across 12 migration rules.",
+  "main": "index.js",
+  "bin": {
+    "spring-boot-upgrade-mcp": "index.js"
+  },
+  "scripts": {
+    "test": "node test.js"
+  },
+  "keywords": [
+    "mcp",
+    "spring-boot",
+    "java",
+    "jakarta-ee",
+    "migration",
+    "upgrade",
+    "static-analysis"
+  ],
+  "author": "UpgradeIt",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
