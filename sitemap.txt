@@ -326,3 +326,4 @@ https://qordjr2037-ctrl.github.io/patchpilot-audit-action/sso-oidc-lint/
 https://qordjr2037-ctrl.github.io/patchpilot-audit-action/spring-boot-upgrade/
 https://qordjr2037-ctrl.github.io/patchpilot-audit-action/k8s-helm-lint/
 https://qordjr2037-ctrl.github.io/patchpilot-audit-action/terraform-plan-guard/
+https://qordjr2037-ctrl.github.io/patchpilot-audit-action/incident-triage/

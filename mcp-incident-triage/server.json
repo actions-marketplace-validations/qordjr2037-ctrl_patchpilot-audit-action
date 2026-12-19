@@ -1,0 +1,22 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.qordjr2037-ctrl/incident-triage-mcp",
+  "title": "SRE Incident Triage & Postmortem MCP",
+  "description": "Local stdio MCP server to triage SRE incident logs & draft postmortems across 12 failure rules.",
+  "repository": {
+    "url": "https://github.com/qordjr2037-ctrl/patchpilot-audit-action",
+    "source": "github",
+    "subfolder": "mcp-incident-triage"
+  },
+  "version": "1.0.0",
+  "packages": [
+    {
+      "registryType": "mcpb",
+      "identifier": "https://github.com/qordjr2037-ctrl/patchpilot-audit-action/releases/download/incident-triage-mcp-v1.0.0/incident-triage-mcp-1.0.0.mcpb",
+      "fileSha256": "dcbb0028e151f8382f7303c5937f13608549836adbc03d1f35d3ece6e270233a",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}

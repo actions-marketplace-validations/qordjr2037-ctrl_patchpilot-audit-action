@@ -1,0 +1,47 @@
+{
+  "manifest_version": "0.3",
+  "name": "incident-triage-mcp",
+  "display_name": "SRE Incident Triage & Postmortem MCP",
+  "version": "1.0.0",
+  "description": "Local zero-dependency stdio MCP server that diagnoses production incident logs, K8s events, and alert payloads across 12 SRE failure patterns (OOMKilled, CrashLoop, DB pool exhaustion, 502/504, TLS expiry, DNS, ENOSPC, deadlocks, 429, Redis OOM, Auth, CPU/GC) and drafts blameless postmortems.",
+  "author": {
+    "name": "DeskWorks AI",
+    "url": "https://github.com/qordjr2037-ctrl/patchpilot-audit-action/tree/main/mcp-incident-triage"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/qordjr2037-ctrl/patchpilot-audit-action"
+  },
+  "homepage": "https://4eok.185.8.106.224.sslip.io/h/L103",
+  "license": "MIT",
+  "server": {
+    "type": "node",
+    "entry_point": "index.js",
+    "mcp_config": {
+      "command": "node",
+      "args": [
+        "${__dirname}/index.js"
+      ]
+    }
+  },
+  "tools": [
+    {
+      "name": "triage_incident_log",
+      "description": "Diagnose production error logs, stack traces, K8s events, or alert payloads across 12 SRE failure patterns and output severity + remediation commands."
+    },
+    {
+      "name": "draft_postmortem",
+      "description": "Generate a blameless Markdown incident postmortem with root cause, immediate mitigation steps, and follow-up action items."
+    }
+  ],
+  "compatibility": {
+    "platforms": [
+      "darwin",
+      "win32",
+      "linux"
+    ],
+    "runtimes": {
+      "node": ">=16.0.0"
+    }
+  }
+}

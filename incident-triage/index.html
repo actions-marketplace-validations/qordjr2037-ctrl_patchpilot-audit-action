@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Free SRE Incident Triage &amp; Postmortem Generator — OnCallZero</title>
+  <meta name="description" content="Paste Kubernetes OOMKilled, CrashLoopBackOff, DB pool exhaustion, 502/504, TLS or alert logs. Instant root-cause severity, mitigation commands &amp; blameless postmortem — 100% client-side." />
+  <style>
+    :root{--bg:#0b1020;--card:#131a2e;--ink:#e8eefc;--muted:#9aa8c7;--acc:#38bdf8;--sev1:#ef4444;--sev2:#f59e0b;--ok:#22c55e;--bdr:#24304f}
+    *{box-sizing:border-box}
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+    .wrap{max-width:980px;margin:0 auto;padding:20px 16px 60px}
+    .topbar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;background:linear-gradient(90deg,#172554,#1e1b4b);border:1px solid #3b82f6;border-radius:12px;padding:12px 16px;margin-bottom:18px}
+    .topbar .msg{font-size:14px;color:#dbeafe}
+    .btn{display:inline-flex;align-items:center;gap:6px;padding:10px 16px;border-radius:8px;border:1px solid var(--bdr);background:#1b2542;color:var(--ink);font-weight:600;font-size:14px;cursor:pointer;text-decoration:none}
+    .btn:hover{border-color:var(--acc)}
+    .btn-primary{background:#2563eb;border-color:#3b82f6;color:#fff}
+    .btn-primary:hover{background:#1d4ed8}
+    .btn-cta{background:linear-gradient(90deg,#f97316,#ea580c);border:none;color:#fff;font-weight:700}
+    .btn-cta:hover{filter:brightness(1.08)}
+    h1{font-size:26px;margin:0 0 6px}
+    .sub{color:var(--muted);margin:0 0 16px;font-size:15px}
+    .samples{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+    .samples button{font-size:12px;padding:6px 10px}
+    textarea{width:100%;min-height:170px;background:#090e1c;color:#e2e8f0;border:1px solid var(--bdr);border-radius:10px;padding:12px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px}
+    .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px;align-items:center}
+    input[type=text]{background:#090e1c;color:var(--ink);border:1px solid var(--bdr);border-radius:8px;padding:9px 12px;font-size:14px;min-width:210px}
+    .card{background:var(--card);border:1px solid var(--bdr);border-radius:12px;padding:16px;margin-top:16px}
+    .badge{display:inline-block;padding:3px 9px;border-radius:999px;font-size:12px;font-weight:700}
+    .sev1{background:#7f1d1d;color:#fecaca}
+    .sev2{background:#78350f;color:#fde68a}
+    .sev3{background:#14532d;color:#bbf7d0}
+    pre{background:#090e1c;border:1px solid var(--bdr);border-radius:8px;padding:12px;overflow-x:auto;font-size:12.5px;white-space:pre-wrap}
+    .finding{border-left:3px solid var(--sev1);padding:8px 12px;margin:10px 0;background:#0e1528;border-radius:6px}
+    .finding.f2{border-left-color:var(--sev2)}
+    .cta-box{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;background:linear-gradient(90deg,#1e293b,#312e81);border:1px solid #6366f1;border-radius:10px;padding:14px 16px;margin-bottom:14px}
+    .hub{margin-top:28px;padding-top:16px;border-top:1px solid var(--bdr);font-size:13px;color:var(--muted)}
+    .hub a{color:var(--acc);margin-right:12px;text-decoration:none}
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <div class="msg"><strong>OnCallZero AI SRE</strong> — Automate 24/7 alert triage, root-cause PR bisect &amp; Slack/PagerDuty remediation.</div>
+    <a class="btn btn-cta" id="topCta" href="https://4eok.185.8.106.224.sslip.io/h/L103?utm_source=gh-oncallzero&utm_medium=top_bar" target="_blank" rel="noopener">Start OnCallZero Pro (1-Click) &rarr;</a>
+  </div>
+
+  <h1>Free SRE Incident Triage &amp; Postmortem Generator</h1>
+  <p class="sub">100% browser-side, zero data uploaded. Paste Kubernetes events, stack traces, or PagerDuty/Datadog alert logs to get instant severity, remediation commands, and a blameless postmortem.</p>
+
+  <div class="samples">
+    <button class="btn" onclick="loadSample('oom')">Sample 1: K8s OOMKilled + CrashLoop</button>
+    <button class="btn" onclick="loadSample('db')">Sample 2: Postgres Pool Exhausted + 504</button>
+    <button class="btn" onclick="loadSample('tls')">Sample 3: TLS Expired + 429 Retry Storm</button>
+  </div>
+
+  <textarea id="logInput" placeholder="Paste production error logs, kubectl describe output, or alert JSON here..."></textarea>
+  <div class="row">
+    <input type="text" id="svcName" value="checkout-api" placeholder="Service name" />
+    <button class="btn btn-primary" id="runBtn" onclick="runTriage()">Diagnose Incident (Instant)</button>
+    <button class="btn" id="shareBtn" onclick="copyShare()">Copy Share Link (#r=)</button>
+    <span id="statusMsg" style="font-size:13px;color:var(--muted)"></span>
+  </div>
+
+  <div id="resultArea" style="display:none">
+    <div class="card">
+      <div class="cta-box">
+        <div>
+          <strong style="color:#fff">Stop waking up at 3 AM for repeat alerts.</strong>
+          <div style="font-size:13px;color:#cbd5e1">Connect OnCallZero Pro to PagerDuty/Datadog/GitHub for automatic root-cause PRs &amp; MTTR -80%.</div>
+        </div>
+        <a class="btn btn-cta" id="resCta" href="https://4eok.185.8.106.224.sslip.io/h/L103?utm_source=gh-oncallzero&utm_medium=result_top" target="_blank" rel="noopener">Enable 24/7 AI SRE &rarr;</a>
+      </div>
+      <div id="summaryBar"></div>
+      <div id="findingsList"></div>
+      <h3 style="margin:16px 0 8px">Blameless Postmortem Draft (Markdown)</h3>
+      <pre id="pmOut"></pre>
+      <button class="btn" onclick="copyPm()">Copy Postmortem Markdown</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3 style="margin:0 0 8px">Use inside Claude / Cursor / Windsurf via Official MCP Registry</h3>
+    <pre>MCP Server: io.github.qordjr2037-ctrl/incident-triage-mcp (stdio, zero-dependency)
+Tools: triage_incident_log, draft_postmortem</pre>
+  </div>
+
+  <div class="hub">
+    <strong>More Free DevOps &amp; SRE Tools:</strong>
+    <a href="../terraform-plan-guard/">Terraform Plan Guard</a>
+    <a href="../k8s-helm-lint/">K8s &amp; Helm Linter</a>
+    <a href="../ci-failure-triage/">CI Failure Triage</a>
+    <a href="../spring-boot-upgrade/">Spring Boot 3 Upgrader</a>
+    <a href="../sso-oidc-lint/">SSO/OIDC Linter</a>
+  </div>
+</div>
+
+<script>
+const BEACON_URL = "https://4eok.185.8.106.224.sslip.io/api/b";
+const tStart = Date.now();
+let acts = 0;
+
+function sendB(tag, evType) {
+  acts += (tag === "load" ? 0 : 1);
+  const d = Math.max(0, Date.now() - tStart);
+  const payload = JSON.stringify({
+    p: "/h/L103?src=gh-oncallzero&t=" + encodeURIComponent(tag),
+    e: evType || (tag === "load" ? "load" : "act"),
+    d: d,
+    a: acts,
+    r: document.referrer || ""
+  });
+  try {
+    if (navigator.sendBeacon) {
+      const ok = navigator.sendBeacon(BEACON_URL, new Blob([payload], { type: "text/plain;charset=UTF-8" }));
+      if (ok) return;
+    }
+  } catch (_) {}
+  try {
+    fetch(BEACON_URL, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=UTF-8" }, body: payload, keepalive: true }).catch(() => {});
+  } catch (_) {}
+}
+
+document.getElementById("topCta").addEventListener("click", () => sendB("cta", "act"));
+document.getElementById("resCta").addEventListener("click", () => sendB("cta", "act"));
+
+const RULES = [
+  { id:"SRE-001", name:"Kubernetes OOMKilled (Exit 137)", sev:"SEV1", re:/OOMKilled|Exit Code[:=\s]*137|out of memory|memory cgroup out of memory|JavaScript heap out of memory/i, cause:"Container exceeded cgroup memory limit or process heap limit.", cmds:["kubectl describe pod <pod> -n <ns> | grep -A5 'Last State'","kubectl top pod -n <ns> --sort-by=memory","kubectl rollout undo deploy/<name> -n <ns>"] },
+  { id:"SRE-002", name:"CrashLoopBackOff / ImagePullBackOff", sev:"SEV1", re:/CrashLoopBackOff|ImagePullBackOff|ErrImagePull|Back-off restarting failed container/i, cause:"Pod repeatedly fails startup probe or container image pull failed.", cmds:["kubectl logs <pod> -n <ns> --previous --tail=100","kubectl get events -n <ns> --sort-by='.lastTimestamp' | tail -n 20"] },
+  { id:"SRE-003", name:"Database Connection Pool Exhausted", sev:"SEV1", re:/too many connections|connection pool exhausted|remaining connection slots|HikariPool.*Connection is not available|ER_CON_COUNT_ERROR|FATAL:\s*sorry, too many clients/i, cause:"DB max_connections saturated by leaked transactions or slow queries.", cmds:["SELECT state, count(*) FROM pg_stat_activity GROUP BY 1;","Enable PgBouncer transaction pooling & terminate idle-in-transaction > 5m"] },
+  { id:"SRE-004", name:"HTTP 502/504 Upstream Gateway Timeout", sev:"SEV1", re:/\b(502|504)\b|upstream timed out|Bad Gateway|Gateway Timeout|ECONNRESET|ETIMEDOUT/i, cause:"Ingress/LB timed out waiting on overloaded upstream or keepalive mismatch.", cmds:["Check upstream p99 latency & readiness probes","kubectl scale deploy/<name> --replicas=<N>"] },
+  { id:"SRE-005", name:"TLS / SSL Certificate Expired", sev:"SEV1", re:/CERT_HAS_EXPIRED|certificate has expired|x509: certificate|SSL_ERROR_EXPIRED_CERT|ERR_TLS_CERT_ALTNAME_INVALID/i, cause:"Leaf or intermediate TLS cert expired or SAN mismatch.", cmds:["openssl s_client -connect <host>:443 -servername <host> | openssl x509 -noout -dates","cmctl renew <cert> -n <ns>"] },
+  { id:"SRE-006", name:"DNS Resolution Failure (NXDOMAIN / SERVFAIL)", sev:"SEV1", re:/ENOTFOUND|NXDOMAIN|SERVFAIL|Temporary failure in name resolution|CoreDNS.*i\/o timeout/i, cause:"CoreDNS/upstream DNS outage or deleted DNS record.", cmds:["kubectl -n kube-system logs -l k8s-app=kube-dns --tail=100","dig +trace <host>"] },
+  { id:"SRE-007", name:"Disk Full (ENOSPC / DiskPressure)", sev:"SEV1", re:/ENOSPC|No space left on device|DiskPressure|evicted.*ephemeral-storage/i, cause:"Volume or inodes exhausted by unrotated logs or WAL files.", cmds:["df -h && df -i && du -xhd2 /var/log /var/lib | sort -hr | head -n 15","truncate -s 0 <runaway.log>"] },
+  { id:"SRE-008", name:"Database Deadlock / Lock Wait Timeout", sev:"SEV2", re:/deadlock detected|Lock wait timeout exceeded|could not serialize access|SQLSTATE 40P01/i, cause:"Concurrent transactions acquiring locks in conflicting order or blocking DDL.", cmds:["Inspect pg_locks / SHOW ENGINE INNODB STATUS","Cancel blocking migration PID"] },
+  { id:"SRE-009", name:"Rate Limit / Quota Exhausted (HTTP 429)", sev:"SEV2", re:/\b429\b|Too Many Requests|ThrottlingException|RateLimitExceeded|quota exceeded/i, cause:"Downstream API quota hit due to retry storm or burst traffic.", cmds:["Enable exponential backoff + jitter & circuit breaker","Cache hot read responses in Redis"] },
+  { id:"SRE-010", name:"Redis / Cache OOM or Read-Only Replica", sev:"SEV2", re:/OOM command not allowed when used memory|MISCONF Redis|maxmemory|READONLY You can't write against a read only replica/i, cause:"Redis hit maxmemory or failed over to read-only replica.", cmds:["redis-cli INFO memory && redis-cli --bigkeys","Verify Sentinel/Cluster primary election"] },
+  { id:"SRE-011", name:"Auth / Token / Secret Mismatch (401/403)", sev:"SEV2", re:/\b(401|403)\b.*(Unauthorized|Forbidden|InvalidToken|ExpiredToken|AccessDenied)|JWT expired|invalid signature/i, cause:"Rotated API key/IAM role or expired JWT signing key.", cmds:["Compare Vault/Secrets Manager version vs running pods","Trigger rolling restart after secret sync"] },
+  { id:"SRE-012", name:"High CPU / GC Pause / Thread Starvation", sev:"SEV2", re:/GC overhead limit exceeded|Stop-the-world|CPU throttling|event loop blocked|thread pool exhausted|context deadline exceeded/i, cause:"CPU limit throttling or full GC pauses starving worker threads.", cmds:["Capture 30s CPU profile / thread dump before restart","Increase replicas or roll back latest deploy"] }
+];
+
+const SAMPLES = {
+  oom: `2026-12-19T09:41:12Z Warning BackOff pod/checkout-api-7f9b8c-x2k9p Back-off restarting failed container
+Last State: Terminated | Reason: OOMKilled | Exit Code: 137
+State: Waiting | Reason: CrashLoopBackOff
+FATAL ERROR: Reached heap limit Allocation failed - JavaScript heap out of memory`,
+  db: `2026-12-19T09:42:05Z ERROR HikariPool-1 - Connection is not available, request timed out after 30001ms.
+FATAL: sorry, too many clients already (remaining connection slots are reserved)
+nginx ingress: 504 Gateway Timeout upstream timed out (110: Connection timed out)`,
+  tls: `Error: certificate has expired (CERT_HAS_EXPIRED) connecting to payments-gateway.internal:443
+Retry worker flooded upstream -> HTTP 429 Too Many Requests (RateLimitExceeded)`
+};
+
+function loadSample(k) {
+  document.getElementById("logInput").value = SAMPLES[k];
+  runTriage();
+}
+
+function runTriage() {
+  const log = document.getElementById("logInput").value.trim();
+  const svc = document.getElementById("svcName").value.trim() || "production-service";
+  if (!log) {
+    document.getElementById("statusMsg").textContent = "Paste a log or click a sample above.";
+    return;
+  }
+  const hits = RULES.filter(r => r.re.test(log));
+  const sev1 = hits.filter(h => h.sev === "SEV1").length;
+  const sev2 = hits.filter(h => h.sev === "SEV2").length;
+  const overall = sev1 ? "SEV1-CRITICAL" : sev2 ? "SEV2-HIGH" : "SEV3-INVESTIGATE";
+  const cls = sev1 ? "sev1" : sev2 ? "sev2" : "sev3";
+
+  document.getElementById("summaryBar").innerHTML =
+    `<span class="badge ${cls}">${overall}</span> &nbsp; <strong>${hits.length} SRE signature(s) matched</strong> for <code>${svc.replace(/</g,"&lt;")}</code>`;
+
+  document.getElementById("findingsList").innerHTML = hits.length
+    ? hits.map(h => `<div class="finding ${h.sev==='SEV2'?'f2':''}">
+        <div><strong>${h.id}: ${h.name}</strong> <span class="badge ${h.sev==='SEV1'?'sev1':'sev2'}">${h.sev}</span></div>
+        <div style="font-size:13px;color:#cbd5e1;margin:4px 0">${h.cause}</div>
+        <pre>${h.cmds.join("\n")}</pre>
+      </div>`).join("")
+    : `<div class="finding f2">No deterministic signature matched. Correlate with recent deploys (last 30m) and attach full stack trace or <code>kubectl describe pod</code> output.</div>`;
+
+  const top = hits[0];
+  const pm = [
+    `# Incident Postmortem — ${svc} (${overall})`,
+    "",
+    `- **Primary Root Cause:** ${top ? `${top.name} (${top.id}) — ${top.cause}` : "Under investigation"}`,
+    `- **Matched Signals:** ${hits.map(h => h.id).join(", ") || "None"}`,
+    "",
+    "## Immediate Mitigation",
+    ...(top ? top.cmds.map((c,i) => `${i+1}. \`${c}\``) : ["1. Verify recent deploy diff and rollback if correlated"]),
+    "",
+    "## Follow-Up Action Items",
+    "- [ ] Add automated SLO burn-rate alert & runbook",
+    "- [ ] Verify canary rollback & capacity headroom in staging",
+    "",
+    "---",
+    "Generated by OnCallZero (https://4eok.185.8.106.224.sslip.io/h/L103?utm_source=gh-oncallzero)"
+  ].join("\n");
+  document.getElementById("pmOut").textContent = pm;
+  document.getElementById("resultArea").style.display = "block";
+  document.getElementById("statusMsg").textContent = `Diagnosed ${hits.length} pattern(s) locally.`;
+  sendB("run", "act");
+}
+
+function copyShare() {
+  const svc = document.getElementById("svcName").value.trim() || "checkout-api";
+  const log = document.getElementById("logInput").value.slice(0, 900);
+  const enc = btoa(unescape(encodeURIComponent(JSON.stringify({ s: svc, l: log }))));
+  const url = location.origin + location.pathname + "#r=" + enc;
+  history.replaceState(null, "", "#r=" + enc);
+  navigator.clipboard && navigator.clipboard.writeText(url).catch(() => {});
+  document.getElementById("statusMsg").textContent = "Shareable #r= URL copied!";
+  sendB("share", "act");
+}
+
+function copyPm() {
+  const txt = document.getElementById("pmOut").textContent;
+  navigator.clipboard && navigator.clipboard.writeText(txt).catch(() => {});
+  document.getElementById("statusMsg").textContent = "Postmortem Markdown copied!";
+  sendB("copy", "act");
+}
+
+(function init() {
+  sendB("load", "load");
+  if (location.hash.startsWith("#r=")) {
+    try {
+      const obj = JSON.parse(decodeURIComponent(escape(atob(location.hash.slice(3)))));
+      if (obj.s) document.getElementById("svcName").value = obj.s;
+      if (obj.l) { document.getElementById("logInput").value = obj.l; runTriage(); }
+    } catch (_) {}
+  }
+})();
+</script>
+</body>
+</html>

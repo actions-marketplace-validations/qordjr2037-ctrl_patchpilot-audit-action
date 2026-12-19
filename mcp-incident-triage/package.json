@@ -1,0 +1,13 @@
+{
+  "name": "incident-triage-mcp",
+  "version": "1.0.0",
+  "description": "Local zero-dependency stdio MCP server for SRE incident log triage & blameless postmortem drafting across 12 production failure patterns.",
+  "main": "index.js",
+  "bin": {
+    "incident-triage-mcp": "index.js"
+  },
+  "license": "MIT",
+  "engines": {
+    "node": ">=16.0.0"
+  }
+}
