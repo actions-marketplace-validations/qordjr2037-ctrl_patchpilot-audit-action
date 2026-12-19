@@ -2,7 +2,7 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.qordjr2037-ctrl/i18n-lint-mcp",
   "title": "i18n Locale JSON Linter & Glossary QA MCP",
-  "description": "Local stdio MCP server to lint i18n JSON locales for missing keys, broken placeholders, and glossary violations.",
+  "description": "Local stdio MCP server to lint i18n JSON locales for missing keys, placeholders, and glossary QA.",
   "repository": {
     "url": "https://github.com/qordjr2037-ctrl/patchpilot-audit-action",
     "source": "github",
