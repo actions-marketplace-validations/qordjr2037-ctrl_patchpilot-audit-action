@@ -63,10 +63,12 @@
 
 <script>
 const BEACON_BASE = 'https://4eok.185.8.106.224.sslip.io/api/b';
+const _t0 = Date.now(); let _act = 0;
 function sendBeaconEvent(ev) {
   try {
-    const img = new Image();
-    img.src = BEACON_BASE + '?h=L112&e=' + encodeURIComponent(ev) + '&u=' + encodeURIComponent(location.href) + '&t=' + Date.now();
+    const isL = (ev === 'web_tool_view' || ev === 'load');
+    if (!isL) _act++;
+    navigator.sendBeacon(BEACON_BASE, JSON.stringify({p:'/h/L112?src=gh-greenbuild&t='+encodeURIComponent(ev), e:isL?'load':'act', d:Date.now()-_t0, a:_act, r:(document.referrer||'').slice(0,200)}));
   } catch (_) {}
 }
 sendBeaconEvent('web_tool_view');
