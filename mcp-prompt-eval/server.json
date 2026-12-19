@@ -8,11 +8,11 @@
     "source": "github",
     "subfolder": "mcp-prompt-eval"
   },
-  "version": "1.0.0",
+  "version": "1.0.1",
   "packages": [
     {
       "registryType": "mcpb",
-      "identifier": "https://github.com/qordjr2037-ctrl/patchpilot-audit-action/releases/download/prompt-eval-mcp-v1.0.0/prompt-eval-mcp-1.0.0.mcpb",
+      "identifier": "https://github.com/qordjr2037-ctrl/patchpilot-audit-action/releases/download/prompt-eval-mcp-v1.0.1/prompt-eval-mcp-1.0.1.mcpb",
       "fileSha256": "377ac8b0a7ca6420cbd6a1a1395570c8e089d7ed82f8c8a0c735b1fe5c934167",
       "transport": {
         "type": "stdio"
