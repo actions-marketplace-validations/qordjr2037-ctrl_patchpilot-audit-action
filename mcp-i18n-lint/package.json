@@ -1,0 +1,14 @@
+{
+  "name": "i18n-lint-mcp",
+  "version": "1.0.0",
+  "description": "Local stdio MCP server to lint i18n locale JSON files for missing keys, broken placeholders, untranslated strings, and glossary violations.",
+  "main": "index.js",
+  "bin": {
+    "i18n-lint-mcp": "index.js"
+  },
+  "license": "MIT",
+  "keywords": ["mcp", "i18n", "localization", "l10n", "json", "linter", "glossary"],
+  "engines": {
+    "node": ">=16.0.0"
+  }
+}

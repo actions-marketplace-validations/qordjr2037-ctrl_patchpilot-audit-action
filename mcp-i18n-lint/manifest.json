@@ -1,0 +1,41 @@
+{
+  "manifest_version": "0.3",
+  "name": "i18n-lint-mcp",
+  "display_name": "i18n Locale JSON Linter & Glossary QA MCP",
+  "version": "1.0.0",
+  "description": "Local stdio MCP server that audits i18n JSON locale files for missing keys, extra orphan keys, broken interpolation placeholders ({var}, {{var}}, %s), untranslated strings, and glossary violations.",
+  "author": {
+    "name": "DeskWorks AI",
+    "url": "https://github.com/qordjr2037-ctrl/patchpilot-audit-action"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/qordjr2037-ctrl/patchpilot-audit-action"
+  },
+  "homepage": "https://4eok.185.8.106.224.sslip.io/h/L118",
+  "license": "MIT",
+  "server": {
+    "type": "node",
+    "entry_point": "index.js",
+    "mcp_config": {
+      "command": "node",
+      "args": ["${__dirname}/index.js"]
+    }
+  },
+  "tools": [
+    {
+      "name": "audit_i18n_locales",
+      "description": "Audit a target locale JSON file against a base locale JSON file for missing keys, empty values, extra keys, placeholder mismatches, and untranslated strings."
+    },
+    {
+      "name": "check_i18n_glossary",
+      "description": "Verify glossary term consistency across base and target locale JSON files."
+    }
+  ],
+  "compatibility": {
+    "platforms": ["darwin", "win32", "linux"],
+    "runtimes": {
+      "node": ">=16.0.0"
+    }
+  }
+}

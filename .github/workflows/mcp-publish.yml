@@ -1,6 +1,11 @@
 name: publish-mcp-registry
 on:
   workflow_dispatch:
+    inputs:
+      subfolder:
+        description: 'Subfolder containing server.json'
+        required: false
+        default: 'mcp'
 permissions:
   id-token: write
   contents: read
@@ -14,5 +19,5 @@ jobs:
       - name: login
         run: ./mcp-publisher login github-oidc
       - name: publish
-        working-directory: mcp
+        working-directory: ${{ github.event.inputs.subfolder || 'mcp' }}
         run: ../mcp-publisher publish

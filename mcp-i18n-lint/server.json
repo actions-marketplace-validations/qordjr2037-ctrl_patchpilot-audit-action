@@ -1,0 +1,22 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.qordjr2037-ctrl/i18n-lint-mcp",
+  "title": "i18n Locale JSON Linter & Glossary QA MCP",
+  "description": "Local stdio MCP server to lint i18n JSON locales for missing keys, broken placeholders, and glossary violations.",
+  "repository": {
+    "url": "https://github.com/qordjr2037-ctrl/patchpilot-audit-action",
+    "source": "github",
+    "subfolder": "mcp-i18n-lint"
+  },
+  "version": "1.0.0",
+  "packages": [
+    {
+      "registryType": "mcpb",
+      "identifier": "https://github.com/qordjr2037-ctrl/patchpilot-audit-action/releases/download/i18n-lint-mcp-v1.0.0/i18n-lint-mcp-1.0.0.mcpb",
+      "fileSha256": "a93f611e782aefff48701c8100bea963483e740bc775f2ab66b0bb612612a9e3",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}
