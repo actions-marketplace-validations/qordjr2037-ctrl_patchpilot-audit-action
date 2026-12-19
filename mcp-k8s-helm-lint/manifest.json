@@ -1,0 +1,22 @@
+{
+  "dxt_version": "0.1",
+  "name": "k8s-helm-lint-mcp",
+  "display_name": "Kubernetes & Helm Platform Lint MCP (PlatformOne)",
+  "version": "1.0.0",
+  "description": "Audit Kubernetes YAML, Helm templates, and Dockerfiles against 12 platform security & reliability rules locally over stdio.",
+  "author": {
+    "name": "PlatformOne",
+    "url": "https://4eok.185.8.106.224.sslip.io/h/L113?utm_source=k8s-helm-lint-mcp"
+  },
+  "license": "MIT",
+  "server": {
+    "type": "node",
+    "entry_point": "index.js",
+    "mcp_config": {
+      "command": "node",
+      "args": [
+        "${__dirname}/index.js"
+      ]
+    }
+  }
+}

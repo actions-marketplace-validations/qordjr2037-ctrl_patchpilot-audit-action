@@ -1,0 +1,27 @@
+{
+  "name": "k8s-helm-lint-mcp",
+  "version": "1.0.0",
+  "description": "Zero-dependency local stdio MCP server & CLI to audit Kubernetes YAML, Helm templates, and Dockerfiles across 12 platform security and reliability rules.",
+  "main": "index.js",
+  "bin": {
+    "k8s-helm-lint-mcp": "index.js"
+  },
+  "scripts": {
+    "test": "node test.js"
+  },
+  "keywords": [
+    "mcp",
+    "kubernetes",
+    "helm",
+    "dockerfile",
+    "iac",
+    "platform-engineering",
+    "security",
+    "linter"
+  ],
+  "author": "PlatformOne",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

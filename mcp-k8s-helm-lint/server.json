@@ -1,0 +1,22 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.qordjr2037-ctrl/k8s-helm-lint-mcp",
+  "title": "Kubernetes & Helm Platform Lint MCP (PlatformOne)",
+  "description": "Local stdio MCP server to audit K8s YAML, Helm templates, and Dockerfiles (12 rules).",
+  "repository": {
+    "url": "https://github.com/qordjr2037-ctrl/patchpilot-audit-action",
+    "source": "github",
+    "subfolder": "mcp-k8s-helm-lint"
+  },
+  "version": "1.0.0",
+  "packages": [
+    {
+      "registryType": "mcpb",
+      "identifier": "https://github.com/qordjr2037-ctrl/patchpilot-audit-action/releases/download/k8s-helm-lint-mcp-v1.0.0/k8s-helm-lint-mcp-1.0.0.mcpb",
+      "fileSha256": "a4e755c113326bd87f0a5a45de18e14ce8b25569cb11ec196f5a33364db9d820",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}
