@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Spring Boot 2 to 3 &amp; Jakarta EE Migration Checklist (2026 Free Template + Linter)</title>
+<meta name="description" content="Complete Spring Boot 2.7 to 3.3 migration checklist covering javax to jakarta, Spring Security 6 SecurityFilterChain, Hibernate 6, JDK 17/21, and pom.xml upgrades.">
+<link rel="canonical" href="https://qordjr2037-ctrl.github.io/patchpilot-audit-action/spring-boot-2-to-3-migration-checklist/">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"HowTo","name":"Spring Boot 2 to 3 & Jakarta EE Migration Checklist","description":"Step-by-step checklist for upgrading Spring Boot 2.x to 3.x with JDK 17+, Jakarta EE, and Spring Security 6.","url":"https://qordjr2037-ctrl.github.io/patchpilot-audit-action/spring-boot-2-to-3-migration-checklist/"}
+</script>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:#0f172a;color:#e2e8f0;line-height:1.6}
+main{max-width:940px;margin:0 auto;padding:24px 16px 64px}
+h1{font-size:28px;margin:0 0 8px;color:#fff}h2{font-size:20px;margin:22px 0 10px;color:#fff}
+.sub{color:#94a3b8;margin:0 0 18px}
+.cta{background:linear-gradient(135deg,#1d4ed8,#0f766e);border-radius:12px;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:18px}
+.cta a{background:#fff;color:#0f172a;text-decoration:none;font-weight:700;padding:10px 16px;border-radius:8px;white-space:nowrap}
+.card{background:#1e293b;border:1px solid #334155;border-radius:12px;padding:18px;margin-bottom:16px}
+.chk{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid #334155}
+.chk:last-child{border-bottom:0}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+input[type=text],input[type=email]{background:#0b1220;color:#e2e8f0;border:1px solid #334155;border-radius:8px;padding:9px 12px;font-size:13px;flex:1;min-width:200px}
+button{background:#2563eb;color:#fff;border:0;border-radius:8px;padding:10px 16px;font-weight:600;cursor:pointer}
+code{background:#0b1220;padding:2px 6px;border-radius:4px;font-size:13px;color:#93c5fd}
+a.lnk{color:#60a5fa}
+</style>
+</head>
+<body>
+<main>
+  <div class="cta">
+    <div style="font-size:14px;color:#fff"><strong>UpgradeIt AI (L111)</strong> — Skip 40+ hours of manual Jakarta EE &amp; Security 6 refactoring. Get a green-CI Spring Boot 3 PR.</div>
+    <a id="topCtaLink" onclick="ping('cta')" href="https://4eok.185.8.106.224.sslip.io/h/L111?utm_source=gh-upgradeit-checklist&amp;utm_medium=top_bar" target="_blank" rel="noopener">Automate My Upgrade PR &rarr;</a>
+  </div>
+
+  <h1>Spring Boot 2 &rarr; 3 &amp; Jakarta EE Migration Checklist (2026)</h1>
+  <p class="sub">Interactive production checklist for moving Java 8/11 + Spring Boot 2.7 apps to JDK 17/21 + Spring Boot 3.3 without missing hidden runtime breaks.</p>
+
+  <div class="card">
+    <h2 style="margin-top:0">10 High-Risk Blockers to Verify Before Merging</h2>
+    <div class="chk"><input type="checkbox" onchange="ping('run')"><div><strong>1. Baseline JDK 17 or 21</strong> — Update <code>&lt;java.version&gt;17&lt;/java.version&gt;</code> or Gradle <code>sourceCompatibility = '17'</code> and CI Docker images.</div></div>
+    <div class="chk"><input type="checkbox" onchange="ping('run')"><div><strong>2. Bump Spring Boot Parent to 3.2+ / 3.3+</strong> — Upgrade <code>spring-boot-starter-parent</code> and align Spring Cloud / Spring Data BOMs.</div></div>
+    <div class="chk"><input type="checkbox" onchange="ping('run')"><div><strong>3. Rename <code>javax.*</code> &rarr; <code>jakarta.*</code></strong> — Migrate <code>persistence</code>, <code>servlet</code>, <code>validation</code>, <code>annotation</code>, <code>transaction</code>, <code>xml.bind</code>.</div></div>
+    <div class="chk"><input type="checkbox" onchange="ping('run')"><div><strong>4. Replace <code>WebSecurityConfigurerAdapter</code></strong> — Expose a <code>@Bean SecurityFilterChain</code> using <code>authorizeHttpRequests()</code> and <code>requestMatchers()</code>.</div></div>
+    <div class="chk"><input type="checkbox" onchange="ping('run')"><div><strong>5. Move <code>spring.factories</code> Auto-Config</strong> — Migrate <code>EnableAutoConfiguration</code> entries to <code>META-INF/spring/org.springframework.boot.autoconfigure.AutoConfiguration.imports</code>.</div></div>
+    <div class="chk"><input type="checkbox" onchange="ping('run')"><div><strong>6. Hibernate 6 Dialect &amp; Criteria Fixes</strong> — Remove legacy <code>MySQL5Dialect</code>/<code>PostgreSQL95Dialect</code> and replace deprecated <code>@TypeDef</code>.</div></div>
+    <div class="chk"><input type="checkbox" onchange="ping('run')"><div><strong>7. Replace Springfox with springdoc-openapi 2.x</strong> — Springfox Swagger 2 fails on Boot 3 / Jakarta Servlet 6.</div></div>
+    <div class="chk"><input type="checkbox" onchange="ping('run')"><div><strong>8. Migrate Apache HttpClient 4 &rarr; 5</strong> — Update <code>org.apache.http.*</code> imports to <code>org.apache.hc.client5.*</code> or Spring 6 <code>RestClient</code>.</div></div>
+    <div class="chk"><input type="checkbox" onchange="ping('run')"><div><strong>9. Rename Deprecated Properties</strong> — Change <code>spring.redis.*</code> to <code>spring.data.redis.*</code> and <code>server.max-http-header-size</code> to <code>server.max-http-request-header-size</code>.</div></div>
+    <div class="chk"><input type="checkbox" onchange="ping('run')"><div><strong>10. Check Trailing-Slash Route Matching</strong> — Spring MVC 6 disables trailing slash fallback by default; declare explicit paths on controllers.</div></div>
+  </div>
+
+  <div class="card">
+    <h2 style="margin-top:0">1-Click UpgradeIt PR Order (Spring Boot 2 &rarr; 3 Automated Migration)</h2>
+    <form id="orderFormL111" method="post" action="https://4eok.185.8.106.224.sslip.io/h/L111/order" target="_blank" onsubmit="ping('cta')">
+      <input type="hidden" name="lang" value="en">
+      <input type="text" name="website" value="" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;width:1px;height:1px" aria-hidden="true">
+      <div class="row">
+        <input type="text" name="repo" required maxlength="600" placeholder="https://github.com/org/spring-boot-repo (required)">
+        <input type="email" name="email" maxlength="600" placeholder="dev@company.com (optional)">
+        <label style="font-size:13px;color:#cbd5e1;display:flex;align-items:center;gap:6px"><input type="checkbox" name="consent" value="on" required checked> Consent</label>
+        <button type="submit">Request Automated Upgrade PR &rarr;</button>
+      </div>
+    </form>
+  </div>
+
+  <div class="card">
+    <h2 style="margin-top:0">Run the Free Online Blocker Scanner</h2>
+    <p style="margin:0"><a class="lnk" href="https://qordjr2037-ctrl.github.io/patchpilot-audit-action/spring-boot-upgrade/">Open Free Browser Scanner (Paste Java / pom.xml / YAML) &rarr;</a> &middot; Official MCP: <code>io.github.qordjr2037-ctrl/spring-boot-upgrade-mcp</code></p>
+  </div>
+</main>
+<script>
+const BEACON = "https://4eok.185.8.106.224.sslip.io/api/b";
+const _t0 = Date.now(); let _act = 0;
+function ping(t){
+  try{
+    const isL = (t === "load");
+    if(!isL) _act++;
+    const pl = JSON.stringify({p:"/h/L111?src=gh-upgradeit-checklist&t="+encodeURIComponent(t), e:isL?"load":"act", d:Date.now()-_t0, a:_act, r:(document.referrer||"").slice(0,200)});
+    navigator.sendBeacon ? navigator.sendBeacon(BEACON, pl) : fetch(BEACON, {method:"POST", body:pl, mode:"no-cors", keepalive:true});
+  }catch(_){}
+}
+ping("load");
+</script>
+</body>
+</html>

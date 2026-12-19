@@ -37,6 +37,14 @@
     .hub{margin-top:28px;padding-top:16px;border-top:1px solid var(--bdr);font-size:13px;color:var(--muted)}
     .hub a{color:var(--acc);margin-right:12px;text-decoration:none}
   </style>
+<link rel="canonical" href="https://qordjr2037-ctrl.github.io/patchpilot-audit-action/incident-triage/">
+<meta property="og:title" content="OnCallZero — Production Incident Log Triage & Root-Cause Analyzer">
+<meta property="og:description" content="Free browser SRE incident log analyzer for OOMKilled, CrashLoopBackOff, 502/504 spikes, and DB pool exhaustion.">
+<meta property="og:url" content="https://qordjr2037-ctrl.github.io/patchpilot-audit-action/incident-triage/">
+<meta property="og:type" content="website">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "OnCallZero — Production Incident Log Triage & Root-Cause Analyzer", "description": "Free browser SRE incident log analyzer for OOMKilled, CrashLoopBackOff, 502/504 spikes, and DB pool exhaustion.", "applicationCategory": "DeveloperApplication", "operatingSystem": "Web, CLI, MCP", "url": "https://qordjr2037-ctrl.github.io/patchpilot-audit-action/incident-triage/", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}
+</script>
 </head>
 <body>
 <div class="wrap">
@@ -232,5 +240,38 @@ function copyPm() {
   }
 })();
 </script>
+
+<!-- ONE_CLICK_ORDER_FORM_V1 -->
+<section id="oneClickOrderBox" style="max-width:960px;margin:18px auto 24px;background:linear-gradient(135deg,#111c3a,#1b1742);border:1px solid #4f8cff;border-radius:12px;padding:18px;color:#e6ecff;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif">
+  <h2 style="margin:0 0 6px;font-size:1.1rem;color:#fff">1-Click Automated Fix &amp; Full AI Deliverable (L103)</h2>
+  <p style="margin:0 0 10px;font-size:13.5px;color:#cbd5ff">Submit your input directly below — start with a free AI report or jump straight to Pro checkout (Polar).</p>
+  <form id="oneClickOrderForm" method="post" action="https://4eok.185.8.106.224.sslip.io/h/L103/order" target="_blank">
+    <input type="hidden" name="lang" value="en">
+    <input type="hidden" name="utm_source" value="gh-oncallzero-1click">
+    <input type="text" name="website" value="" style="display:none" tabindex="-1" autocomplete="off">
+    <label for="ocf_repo" style="display:block;font-size:13px;font-weight:600;margin:8px 0 4px;color:#cbd5ff">GitHub Service Repo URL (required)</label><input id="ocf_repo" type="text" name="repo" placeholder="https://github.com/org/api-service" required style="width:100%;background:#080c19;color:#e6ecff;border:1px solid #2b3c6b;border-radius:8px;padding:9px 10px;font-size:13.5px"><label for="ocf_log" style="display:block;font-size:13px;font-weight:600;margin:8px 0 4px;color:#cbd5ff">Incident Log / Alert Payload (auto-filled from editor)</label><textarea id="ocf_log" name="log" rows="3" placeholder="Paste production error logs or alert JSON" required style="width:100%;min-height:68px;background:#080c19;color:#e6ecff;border:1px solid #2b3c6b;border-radius:8px;padding:8px 10px;font-family:ui-monospace,monospace;font-size:12.5px"></textarea><label for="ocf_email" style="display:block;font-size:13px;font-weight:600;margin:8px 0 4px;color:#cbd5ff">Work Email (optional)</label><input id="ocf_email" type="email" name="email" placeholder="you@company.com" style="width:100%;background:#080c19;color:#e6ecff;border:1px solid #2b3c6b;border-radius:8px;padding:9px 10px;font-size:13.5px">
+    <label style="display:flex;gap:8px;align-items:flex-start;margin:12px 0;font-size:12.5px;color:#cbd5ff;cursor:pointer">
+      <input type="checkbox" name="consent" value="on" checked required style="margin-top:3px">
+      <span>I agree to the Terms, Refund Policy &amp; Privacy Policy. Output is AI-generated.</span>
+    </label>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px">
+      <button type="submit" name="plan" value="free" style="background:#22c55e;color:#052e16;border:0;border-radius:8px;padding:10px 16px;font-weight:700;cursor:pointer;font-size:14px">Try Free AI Report (1-Click) &rarr;</button>
+      <button type="submit" style="background:linear-gradient(90deg,#2563eb,#7c3aed);color:#fff;border:0;border-radius:8px;padding:10px 16px;font-weight:700;cursor:pointer;font-size:14px">Pay &amp; Start Pro (Polar Checkout) &rarr;</button>
+    </div>
+  </form>
+</section>
+<script>
+(function(){
+  var fm=document.getElementById("oneClickOrderForm");
+  if(!fm)return;
+  function syncFields(){var _f=document.getElementById("ocf_log");if(_f && !_f.value.trim()){var _ta=document.querySelector("textarea:not(#ocf_log)");if(_ta && _ta.value.trim())_f.value=_ta.value.slice(0,5500);}}
+  syncFields();
+  fm.addEventListener("submit",function(){
+    syncFields();
+    try{navigator.sendBeacon("https://4eok.185.8.106.224.sslip.io/api/b",JSON.stringify({p:"/h/L103?src=gh-oncallzero&t=order_form_submit",e:"cta",d:Math.round(performance.now()),a:1,r:(document.referrer||"").slice(0,200)}));}catch(_){}
+  });
+})();
+</script>
+
 </body>
 </html>

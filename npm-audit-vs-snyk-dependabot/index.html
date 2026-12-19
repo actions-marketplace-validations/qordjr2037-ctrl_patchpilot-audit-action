@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>npm audit vs Snyk vs Dependabot (2026) — Breaking Major Upgrade Triage &amp; Auto-Patch Comparison</title>
+<meta name="description" content="Compare npm audit, Snyk, Dependabot, and PatchPilot on breaking major-version CVE upgrades, transitive overrides, CI noise, and green-test PR delivery.">
+<link rel="canonical" href="https://qordjr2037-ctrl.github.io/patchpilot-audit-action/npm-audit-vs-snyk-dependabot/">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Article","headline":"npm audit vs Snyk vs Dependabot: Handling Breaking Major CVE Upgrades","author":{"@type":"Organization","name":"PatchPilot"},"url":"https://qordjr2037-ctrl.github.io/patchpilot-audit-action/npm-audit-vs-snyk-dependabot/","about":"npm audit vulnerability triage and automated breaking dependency upgrade PRs"}
+</script>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:#0b1020;color:#e2e8f0;line-height:1.6}
+main{max-width:940px;margin:0 auto;padding:24px 16px 64px}
+h1{font-size:28px;margin:0 0 8px;color:#fff}h2{font-size:20px;margin:24px 0 10px;color:#fff}
+.sub{color:#94a3b8;margin:0 0 18px}
+.cta{background:linear-gradient(135deg,#1d4ed8,#7c3aed);border-radius:12px;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:18px}
+.cta a{background:#fff;color:#0f172a;text-decoration:none;font-weight:700;padding:10px 16px;border-radius:8px;white-space:nowrap}
+.card{background:#121a30;border:1px solid #243256;border-radius:12px;padding:18px;margin-bottom:16px}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{border:1px solid #243256;padding:10px;text-align:left}th{background:#172240;color:#fff}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+input[type=text],input[type=email]{background:#080c19;color:#e2e8f0;border:1px solid #243256;border-radius:8px;padding:9px 12px;font-size:13px;flex:1;min-width:190px}
+button{background:#2563eb;color:#fff;border:0;border-radius:8px;padding:10px 16px;font-weight:600;cursor:pointer}
+code{background:#080c19;padding:2px 6px;border-radius:4px;font-size:13px;color:#93c5fd}
+a.lnk{color:#60a5fa}
+</style>
+</head>
+<body>
+<main>
+  <div class="cta">
+    <div style="font-size:14px;color:#fff"><strong>PatchPilot AI (O108)</strong> — Turns breaking <code>npm audit</code> major upgrades into tested, green-CI Pull Requests automatically.</div>
+    <a id="topCtaLink" onclick="ping('cta')" href="https://4eok.185.8.106.224.sslip.io/h/O108?utm_source=gh-patchpilot-vs&amp;utm_medium=top_bar" target="_blank" rel="noopener">Fix Breaking CVEs (1-Click) &rarr;</a>
+  </div>
+
+  <h1>npm audit vs Snyk vs Dependabot (2026 Comparison)</h1>
+  <p class="sub">Why teams still drown in red CI alerts even with Dependabot &amp; Snyk enabled — and how to triage safe patches vs. breaking major upgrades in 60 seconds.</p>
+
+  <div class="card">
+    <table>
+      <thead>
+        <tr><th>Capability</th><th>npm audit</th><th>Dependabot</th><th>Snyk</th><th>PatchPilot (Free + Pro)</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Detects direct &amp; transitive CVEs</td><td>Yes (noisy)</td><td>Yes</td><td>Yes</td><td>Yes (via GitHub Action + MCP)</td></tr>
+        <tr><td>Separates safe vs. breaking major upgrades</td><td>No (flags <code>--force</code>)</td><td>Opens failing PR</td><td>Partial</td><td><strong>Yes (Free Triage Table + Plan)</strong></td></tr>
+        <tr><td>Generates transitive <code>overrides</code> block</td><td>No</td><td>No</td><td>Paid tier</td><td><strong>Yes (Free CLI / MCP)</strong></td></tr>
+        <tr><td>Rewrites broken app code after major bump</td><td>No</td><td>No (red CI PR)</td><td>No</td><td><strong>Yes (Pro AI Patch PR + CI pass)</strong></td></tr>
+        <tr><td>Free browser + MCP agent triage</td><td>CLI only</td><td>GitHub only</td><td>Account required</td><td><strong>Yes, zero login</strong></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2 style="margin-top:0">1-Click PatchPilot PR Order (Breaking npm CVE Fix)</h2>
+    <p style="margin:0 0 12px;color:#cbd5e1;font-size:14px">Have a red <code>npm audit</code> major upgrade breaking your build? Submit your repo URL to get a tested patch PR.</p>
+    <form id="orderFormO108" method="post" action="https://4eok.185.8.106.224.sslip.io/h/O108/order" target="_blank" onsubmit="ping('cta')">
+      <input type="hidden" name="lang" value="en">
+      <input type="text" name="website" value="" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;width:1px;height:1px" aria-hidden="true">
+      <div class="row">
+        <input type="text" name="repo" required maxlength="600" placeholder="https://github.com/org/repo (required)">
+        <input type="text" name="branch" maxlength="600" placeholder="main (optional branch)">
+        <input type="email" name="email" maxlength="600" placeholder="dev@company.com (optional)">
+      </div>
+      <div class="row" style="margin-top:10px">
+        <label style="font-size:13px;color:#cbd5e1;display:flex;align-items:center;gap:6px"><input type="checkbox" name="consent" value="on" required checked> Consent to analyze repo &amp; open patch plan</label>
+        <button type="submit">Request PatchPilot PR &rarr;</button>
+      </div>
+    </form>
+  </div>
+
+  <div class="card">
+    <h2 style="margin-top:0">Free Instant Tools &amp; Official MCP Server</h2>
+    <ul>
+      <li><a class="lnk" href="https://qordjr2037-ctrl.github.io/patchpilot-audit-action/audit-report/">Paste <code>npm audit --json</code> in Browser (Free Triage Table)</a></li>
+      <li><a class="lnk" href="https://qordjr2037-ctrl.github.io/patchpilot-audit-action/fixes/">Browse 1,000+ npm CVE Fix Notes &amp; Safe Upgrade Commands</a></li>
+      <li>Install Official MCP Server in Claude Code / Cursor: <code>claude mcp add npm-audit-triage -- npx -y -p github:qordjr2037-ctrl/patchpilot-audit-action npm-audit-triage-mcp</code></li>
+    </ul>
+  </div>
+</main>
+<script>
+const BEACON = "https://4eok.185.8.106.224.sslip.io/api/b";
+const _t0 = Date.now(); let _act = 0;
+function ping(t){
+  try{
+    const isL = (t === "load");
+    if(!isL) _act++;
+    const pl = JSON.stringify({p:"/h/O108?src=gh-patchpilot-vs&t="+encodeURIComponent(t), e:isL?"load":"act", d:Date.now()-_t0, a:_act, r:(document.referrer||"").slice(0,200)});
+    navigator.sendBeacon ? navigator.sendBeacon(BEACON, pl) : fetch(BEACON, {method:"POST", body:pl, mode:"no-cors", keepalive:true});
+  }catch(_){}
+}
+ping("load");
+</script>
+</body>
+</html>
