@@ -9,6 +9,8 @@ permalink: /audit-report/
 
 How to get the JSON: run `npm audit --json > audit.json` in the project folder (npm 7 or newer; the npm 6 format also works) and paste the file contents.
 
+Can't run `npm audit` (no node, or the project no longer installs)? Paste the `package-lock.json` into [npm audit online](https://4eok.185.8.106.224.sslip.io/tools/npm-audit-online/) instead.
+
 <div id="ar">
 <textarea id="ar-in" rows="12" style="width:100%;font-family:monospace;font-size:13px" placeholder='{"auditReportVersion": 2, "vulnerabilities": { ... } }'></textarea>
 <p><button id="ar-go" type="button">Summarize</button> <button id="ar-sample" type="button">Try a real sample (lodash 4.17.15 + minimist 0.0.8)</button></p>

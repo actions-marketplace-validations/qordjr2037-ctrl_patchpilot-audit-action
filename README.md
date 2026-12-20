@@ -6,6 +6,8 @@ Runs `npm audit` in your workflow and writes a readable table to the job summary
 
 No workflow yet? Paste your `npm audit --json` output into the [free audit summary page](https://qordjr2037-ctrl.github.io/patchpilot-audit-action/audit-report/) and get the same table in your browser. Per-advisory fix commands are in the [npm vulnerability fix notes](https://qordjr2037-ctrl.github.io/patchpilot-audit-action/fixes/).
 
+No node or npm install at hand? [npm audit online](https://4eok.185.8.106.224.sslip.io/tools/npm-audit-online/) takes a pasted `package-lock.json` and lists the vulnerable packages with the version that fixes each one (OSV.dev data).
+
 ## Usage
 
 ```yaml
